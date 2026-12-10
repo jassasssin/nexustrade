@@ -1,0 +1,6 @@
+workflow-aggregator
+git
+junit
+htmlpublisher
+timestamper
+pipeline-stage-view

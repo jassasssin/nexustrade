@@ -1,0 +1,84 @@
+{
+  "tool": "python-backend-suites",
+  "results": [
+    {
+      "suite": "test_matching_engine.py",
+      "what": "Price-time priority, partial fills, cancel, market orders",
+      "requirements": [
+        "REQ-TRADE-01",
+        "REQ-TRADE-03"
+      ],
+      "status": "PASS",
+      "duration_s": 0.0,
+      "checks": null,
+      "summary": "ALL TESTS PASSED \u2014 price-time priority verified correct"
+    },
+    {
+      "suite": "test_consistency.py",
+      "what": "40 concurrent threads - shares/cash conserved, no overfill, cash == trade value",
+      "requirements": [
+        "REQ-TRADE-02",
+        "REQ-REL-01"
+      ],
+      "status": "PASS",
+      "duration_s": 0.6,
+      "checks": null,
+      "summary": "ALL CONSISTENCY CHECKS PASSED under 40-thread concurrent load"
+    },
+    {
+      "suite": "test_throughput.py",
+      "what": "Matching-engine throughput (orders/second)",
+      "requirements": [
+        "REQ-PERF-02"
+      ],
+      "status": "PASS",
+      "duration_s": 0.5,
+      "checks": null,
+      "summary": "single faster loop, is what gets you from ~10^5 to 10^6+ ops/sec."
+    },
+    {
+      "suite": "test_api.py",
+      "what": "Every REST endpoint end to end",
+      "requirements": [
+        "REQ-TRADE-01",
+        "REQ-TRADE-02",
+        "REQ-AUTH-01"
+      ],
+      "status": "PASS",
+      "duration_s": 0.3,
+      "checks": 24,
+      "summary": "ALL API ENDPOINTS VERIFIED WORKING END-TO-END"
+    },
+    {
+      "suite": "test_integration.py",
+      "what": "The exact call sequence the web UI makes (contract)",
+      "requirements": [
+        "REQ-AUTH-01",
+        "REQ-TRADE-01"
+      ],
+      "status": "PASS",
+      "duration_s": 0.3,
+      "checks": 14,
+      "summary": "Frontend <-> backend contract verified compatible."
+    },
+    {
+      "suite": "test_auth_employees.py",
+      "what": "Login errors, JWT, RBAC, employee CRUD/search, sign-up validation + race",
+      "requirements": [
+        "REQ-AUTH-01",
+        "REQ-AUTH-02",
+        "REQ-AUTH-04",
+        "REQ-SEC-01",
+        "REQ-SEC-02",
+        "REQ-EMP-01",
+        "REQ-EMP-02",
+        "REQ-EMP-03",
+        "REQ-EMP-04"
+      ],
+      "status": "PASS",
+      "duration_s": 0.4,
+      "checks": 69,
+      "summary": "ALL V2 CHECKS PASSED"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+__pycache__/
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+.pytest_cache/
+.venv/
+node_modules/
+frontend/dist/
+tests_selenium/reports/
+
+# build output of the test tools - the final copies are kept in deliverables/reports/
+selenium-java/target/
+jmeter/results/
+jmeter/results-stress/
+jmeter/results-stress-BEFORE-fix/
+jenkins/last-run/artifacts.zip
+
+# macOS
+.DS_Store
+
+# generated test output (rebuilt by the test runs; deliverables/tools/collect_reports.py copies the finals)
+deliverables/reports/
+cypress/reports/
+cypress/screenshots/
+cypress/videos/
+cypress/logs/

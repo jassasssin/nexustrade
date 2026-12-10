@@ -1,0 +1,326 @@
+{
+  "tool": "jmeter",
+  "scenarios": [
+    {
+      "id": "LT-01_login_load",
+      "status": "FAIL",
+      "sla": {
+        "max_error_pct": 1.0,
+        "p95_ms": 1500,
+        "why": "bcrypt (cost 12) is deliberately slow; login is the heaviest request"
+      },
+      "problems": [
+        "p95 2035 ms > 1500 ms"
+      ],
+      "total": {
+        "samples": 1000,
+        "errors": 0,
+        "error_pct": 0.0,
+        "avg_ms": 1373.5,
+        "min_ms": 182,
+        "p50_ms": 1605,
+        "p90_ms": 1910,
+        "p95_ms": 2035,
+        "p99_ms": 2383,
+        "max_ms": 2654,
+        "throughput_rps": 41.1,
+        "duration_s": 24.4
+      },
+      "labels": {
+        "POST /auth/login (valid credentials)": {
+          "samples": 500,
+          "errors": 0,
+          "error_pct": 0.0,
+          "avg_ms": 1421.1,
+          "min_ms": 182,
+          "p50_ms": 1653,
+          "p90_ms": 2007,
+          "p95_ms": 2174,
+          "p99_ms": 2435,
+          "max_ms": 2578,
+          "throughput_rps": 20.8,
+          "duration_s": 24.0
+        },
+        "POST /auth/login (wrong password)": {
+          "samples": 500,
+          "errors": 0,
+          "error_pct": 0.0,
+          "avg_ms": 1325.8,
+          "min_ms": 182,
+          "p50_ms": 1553,
+          "p90_ms": 1827,
+          "p95_ms": 1933,
+          "p99_ms": 2156,
+          "max_ms": 2654,
+          "throughput_rps": 20.8,
+          "duration_s": 24.0
+        }
+      },
+      "failure_breakdown": {}
+    },
+    {
+      "id": "LT-02_order_placement_load",
+      "status": "PASS",
+      "sla": {
+        "max_error_pct": 1.0,
+        "p95_ms": 1000,
+        "why": "order placement runs the matching engine + database writes"
+      },
+      "problems": [],
+      "total": {
+        "samples": 6100,
+        "errors": 0,
+        "error_pct": 0.0,
+        "avg_ms": 29.0,
+        "min_ms": 0,
+        "p50_ms": 9,
+        "p90_ms": 62,
+        "p95_ms": 142,
+        "p99_ms": 336,
+        "max_ms": 1423,
+        "throughput_rps": 338.8,
+        "duration_s": 18.0
+      },
+      "labels": {
+        "DELETE /orders/{id} - cancel the resting order": {
+          "samples": 1000,
+          "errors": 0,
+          "error_pct": 0.0,
+          "avg_ms": 16.3,
+          "min_ms": 1,
+          "p50_ms": 7,
+          "p90_ms": 30,
+          "p95_ms": 58,
+          "p99_ms": 145,
+          "max_ms": 606,
+          "throughput_rps": 58.2,
+          "duration_s": 17.2
+        },
+        "GET /orders - my order history": {
+          "samples": 1000,
+          "errors": 0,
+          "error_pct": 0.0,
+          "avg_ms": 12.4,
+          "min_ms": 0,
+          "p50_ms": 8,
+          "p90_ms": 29,
+          "p95_ms": 43,
+          "p99_ms": 69,
+          "max_ms": 106,
+          "throughput_rps": 58.2,
+          "duration_s": 17.2
+        },
+        "GET /users/me/balance": {
+          "samples": 1000,
+          "errors": 0,
+          "error_pct": 0.0,
+          "avg_ms": 5.3,
+          "min_ms": 0,
+          "p50_ms": 4,
+          "p90_ms": 10,
+          "p95_ms": 13,
+          "p99_ms": 25,
+          "max_ms": 34,
+          "throughput_rps": 58.1,
+          "duration_s": 17.2
+        },
+        "POST /auth/register (new trader per virtual user)": {
+          "samples": 100,
+          "errors": 0,
+          "error_pct": 0.0,
+          "avg_ms": 216.3,
+          "min_ms": 181,
+          "p50_ms": 195,
+          "p90_ms": 233,
+          "p95_ms": 327,
+          "p99_ms": 449,
+          "max_ms": 1109,
+          "throughput_rps": 9.5,
+          "duration_s": 10.5
+        },
+        "POST /orders - LIMIT BUY 1 @ 150 (rests in the book)": {
+          "samples": 1000,
+          "errors": 0,
+          "error_pct": 0.0,
+          "avg_ms": 29.7,
+          "min_ms": 1,
+          "p50_ms": 10,
+          "p90_ms": 58,
+          "p95_ms": 135,
+          "p99_ms": 397,
+          "max_ms": 1125,
+          "throughput_rps": 58.3,
+          "duration_s": 17.1
+        },
+        "POST /orders - MARKET BUY 1 AAPL": {
+          "samples": 1000,
+          "errors": 0,
+          "error_pct": 0.0,
+          "avg_ms": 47.0,
+          "min_ms": 3,
+          "p50_ms": 16,
+          "p90_ms": 120,
+          "p95_ms": 175,
+          "p99_ms": 521,
+          "max_ms": 1423,
+          "throughput_rps": 58.6,
+          "duration_s": 17.1
+        },
+        "POST /orders - MARKET SELL 1 AAPL": {
+          "samples": 1000,
+          "errors": 0,
+          "error_pct": 0.0,
+          "avg_ms": 44.7,
+          "min_ms": 3,
+          "p50_ms": 17,
+          "p90_ms": 117,
+          "p95_ms": 161,
+          "p99_ms": 411,
+          "max_ms": 1110,
+          "throughput_rps": 58.5,
+          "duration_s": 17.1
+        }
+      },
+      "failure_breakdown": {}
+    },
+    {
+      "id": "LT-03_market_data_read_load",
+      "status": "PASS",
+      "sla": {
+        "max_error_pct": 1.0,
+        "p95_ms": 500,
+        "why": "read-only market data should feel instant"
+      },
+      "problems": [],
+      "total": {
+        "samples": 48000,
+        "errors": 0,
+        "error_pct": 0.0,
+        "avg_ms": 2.1,
+        "min_ms": 0,
+        "p50_ms": 2,
+        "p90_ms": 4,
+        "p95_ms": 5,
+        "p99_ms": 14,
+        "max_ms": 38,
+        "throughput_rps": 1762.6,
+        "duration_s": 27.2
+      },
+      "labels": {
+        "GET /health": {
+          "samples": 6000,
+          "errors": 0,
+          "error_pct": 0.0,
+          "avg_ms": 1.6,
+          "min_ms": 0,
+          "p50_ms": 1,
+          "p90_ms": 3,
+          "p95_ms": 3,
+          "p99_ms": 14,
+          "max_ms": 33,
+          "throughput_rps": 227.2,
+          "duration_s": 26.4
+        },
+        "GET /market/history/AAPL (candles)": {
+          "samples": 6000,
+          "errors": 0,
+          "error_pct": 0.0,
+          "avg_ms": 2.7,
+          "min_ms": 0,
+          "p50_ms": 2,
+          "p90_ms": 4,
+          "p95_ms": 6,
+          "p99_ms": 17,
+          "max_ms": 38,
+          "throughput_rps": 226.2,
+          "duration_s": 26.5
+        },
+        "GET /market/orderbook/AAPL": {
+          "samples": 6000,
+          "errors": 0,
+          "error_pct": 0.0,
+          "avg_ms": 2.5,
+          "min_ms": 0,
+          "p50_ms": 2,
+          "p90_ms": 4,
+          "p95_ms": 5,
+          "p99_ms": 16,
+          "max_ms": 37,
+          "throughput_rps": 226.6,
+          "duration_s": 26.5
+        },
+        "GET /market/orderbook/NOPE (unknown symbol)": {
+          "samples": 6000,
+          "errors": 0,
+          "error_pct": 0.0,
+          "avg_ms": 1.6,
+          "min_ms": 0,
+          "p50_ms": 1,
+          "p90_ms": 3,
+          "p95_ms": 3,
+          "p99_ms": 12,
+          "max_ms": 33,
+          "throughput_rps": 226.5,
+          "duration_s": 26.5
+        },
+        "GET /market/overview": {
+          "samples": 6000,
+          "errors": 0,
+          "error_pct": 0.0,
+          "avg_ms": 2.7,
+          "min_ms": 0,
+          "p50_ms": 2,
+          "p90_ms": 4,
+          "p95_ms": 6,
+          "p99_ms": 16,
+          "max_ms": 36,
+          "throughput_rps": 226.7,
+          "duration_s": 26.5
+        },
+        "GET /market/symbols": {
+          "samples": 6000,
+          "errors": 0,
+          "error_pct": 0.0,
+          "avg_ms": 1.6,
+          "min_ms": 0,
+          "p50_ms": 1,
+          "p90_ms": 3,
+          "p95_ms": 3,
+          "p99_ms": 13,
+          "max_ms": 32,
+          "throughput_rps": 226.8,
+          "duration_s": 26.5
+        },
+        "GET /market/tape/MSFT (recent prints)": {
+          "samples": 6000,
+          "errors": 0,
+          "error_pct": 0.0,
+          "avg_ms": 2.5,
+          "min_ms": 0,
+          "p50_ms": 2,
+          "p90_ms": 4,
+          "p95_ms": 5,
+          "p99_ms": 16,
+          "max_ms": 35,
+          "throughput_rps": 226.6,
+          "duration_s": 26.5
+        },
+        "GET /market/ticker/TSLA": {
+          "samples": 6000,
+          "errors": 0,
+          "error_pct": 0.0,
+          "avg_ms": 1.6,
+          "min_ms": 0,
+          "p50_ms": 1,
+          "p90_ms": 3,
+          "p95_ms": 3,
+          "p99_ms": 13,
+          "max_ms": 33,
+          "throughput_rps": 226.6,
+          "duration_s": 26.5
+        }
+      },
+      "failure_breakdown": {}
+    }
+  ]
+}

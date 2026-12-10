@@ -1,0 +1,6 @@
+{
+  "_comment": "Service-level targets, fixed BEFORE measuring. A run passes only if every scenario meets both numbers. p95 = 95% of requests completed at least this fast.",
+  "LT-01_login_load":            {"max_error_pct": 1.0, "p95_ms": 1500, "why": "bcrypt (cost 12) is deliberately slow; login is the heaviest request"},
+  "LT-02_order_placement_load":  {"max_error_pct": 1.0, "p95_ms": 1000, "why": "order placement runs the matching engine + database writes"},
+  "LT-03_market_data_read_load": {"max_error_pct": 1.0, "p95_ms": 500,  "why": "read-only market data should feel instant"}
+}

@@ -129,17 +129,39 @@ class OrderBookSide:
     def pop_front(self, price: float) -> Optional[RestingOrder]:
         level = self._levels.get(price)
         if level and len(level):
-            return level.queue.popleft()
+            order = level.queue.popleft()
+            if not level.queue:
+                del self._levels[price]  # heap entry goes stale and is discarded lazily by best_price()
+            return order
         return None
 
     def remove_order(self, order_id: str) -> bool:
         """Cancel: scan all levels (cancellations are rare relative to matches)."""
-        for level in self._levels.values():
+        for price, level in self._levels.items():
             for i, o in enumerate(level.queue):
                 if o.order_id == order_id:
                     del level.queue[i]
+                    if not level.queue:
+                        del self._levels[price]
                     return True
         return False
+
+    def remove_user_orders(self, user_id: str) -> int:
+        """Pull every resting order of one user (used to refresh market-maker quotes)."""
+        removed = 0
+        for price in list(self._levels):
+            level = self._levels[price]
+            kept = deque(o for o in level.queue if o.user_id != user_id)
+            removed += len(level.queue) - len(kept)
+            if kept:
+                level.queue = kept
+            else:
+                del self._levels[price]
+        if removed:
+            # rebuild the heap so stale entries from deleted levels cannot pile up
+            self._heap = [(self._heap_key(p), p) for p in self._levels]
+            heapq.heapify(self._heap)
+        return removed
 
     def depth(self, n: int = 8) -> List[Tuple[float, int, int]]:
         """Top-n price levels as (price, total_qty, order_count), best price first."""
@@ -162,6 +184,7 @@ class SymbolBook:
         self.bids = OrderBookSide("BUY")
         self.asks = OrderBookSide("SELL")
         self.last_traded_price: Optional[float] = None
+        self.fresh_trade = False  # True when a real match happened since the simulator last looked
 
     def best_bid(self) -> Optional[float]:
         return self.bids.best_price()
@@ -180,7 +203,7 @@ class MatchingEngine:
 
     def __init__(self):
         self._books: Dict[str, SymbolBook] = {}
-        self._lock = threading.Lock()  # demo-level safety; real system shards by symbol
+        self._lock = threading.RLock()  # demo-level safety; real system shards by symbol (re-entrant so requote() is atomic)
 
     def _book(self, symbol: str) -> SymbolBook:
         if symbol not in self._books:
@@ -244,6 +267,7 @@ class MatchingEngine:
                 result.remaining_qty -= trade_qty
                 resting.quantity -= trade_qty
                 book.last_traded_price = exec_price
+                book.fresh_trade = True
 
                 if resting.quantity == 0:
                     opposite.pop_front(best_price)
@@ -262,6 +286,31 @@ class MatchingEngine:
                     ))
 
             return result
+
+    def requote(self, symbol: str, maker_id: str, asks, bids) -> List[Fill]:
+        """
+        Atomically replace a market maker's resting quotes.
+
+        Old quotes are removed and the new ones are submitted THROUGH match(), so a quote
+        that would cross a customer's resting order trades with it instead of sitting on
+        top of it (that is what produced a crossed book before). Returns the fills against
+        customer orders; the caller settles them.
+
+        asks / bids: iterables of (price, quantity).
+        """
+        fills: List[Fill] = []
+        with self._lock:
+            book = self._book(symbol)
+            book.bids.remove_user_orders(maker_id)
+            book.asks.remove_user_orders(maker_id)
+            for side, levels in (("SELL", asks), ("BUY", bids)):
+                for price, qty in levels:
+                    res = self.match(
+                        order_id=f"mm-{symbol}-{next_seq()}", user_id=maker_id, symbol=symbol,
+                        side=side, order_type="LIMIT", price=price, quantity=qty,
+                    )
+                    fills.extend(res.fills)
+        return fills
 
     def depth_snapshot(self, symbol: str, levels: int = 8) -> dict:
         book = self._book(symbol)

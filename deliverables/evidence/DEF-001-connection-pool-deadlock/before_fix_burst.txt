@@ -1,0 +1,2 @@
+# DEF-001 burst test - 09 Dec 2026 20:06 - app under test: /private/tmp/claude-501/s/381614015087/scratchpad/prefix
+  100 simultaneous logins: wall  31.4s | p50 30.55s | max 31.34s | outcomes {200: 62, 500: 38} | server-log 'QueuePool limit reached' errors: 38

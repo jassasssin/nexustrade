@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Properties>
+    <Property name="pattern">%d{HH:mm:ss.SSS} %-5level [%X{test}] %c{1} - %msg%n</Property>
+    <Property name="logdir">${sys:log.dir:-target/logs}</Property>
+  </Properties>
+  <Appenders>
+    <Console name="Console" target="SYSTEM_OUT"><PatternLayout pattern="${pattern}"/></Console>
+    <RollingFile name="File" append="false" fileName="${logdir}/nexustrade-selenium.log" filePattern="${logdir}/nexustrade-selenium-%i.log.gz">
+      <PatternLayout pattern="${pattern}"/>
+      <Policies><SizeBasedTriggeringPolicy size="5 MB"/></Policies>
+      <DefaultRolloverStrategy max="5"/>
+    </RollingFile>
+  </Appenders>
+  <Loggers>
+    <Logger name="org.openqa.selenium" level="warn"/>
+    <Root level="info"><AppenderRef ref="Console"/><AppenderRef ref="File"/></Root>
+  </Loggers>
+</Configuration>

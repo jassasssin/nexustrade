@@ -1,0 +1,7 @@
+# DEF-006 probe - 09 Dec 2026 20:05 - current code (v2)
+
+60 consecutive WRONG-password logins for admin@nexustrade.com in 0.1s: {401: 60}
+...then the CORRECT password: HTTP 200  (account was NOT locked)
+30 sign-ups in 0.0s from one client: {201: 30}
+
+RESULT: NO throttling / lock-out: unlimited password guesses and unlimited account creation

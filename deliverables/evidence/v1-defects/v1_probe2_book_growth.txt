@@ -1,0 +1,7 @@
+# v1 probe 2 - unbounded order-book growth (DEF-004), in-process, original v1 code
+# run: 09 Dec 2026 20:03
+v1 reseed_all() runs once per second in production. AAPL book:
+  at start         {'resting_orders': 16, 'price_levels': 16}
+  after  1 min       {'resting_orders': 376, 'price_levels': 240}
+  after 10 min       {'resting_orders': 3616, 'price_levels': 1402}
+  after 60 min       {'resting_orders': 21616, 'price_levels': 3339}

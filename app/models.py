@@ -5,15 +5,18 @@ Uses SQLite for zero-setup local/UAT demo; swap DATABASE_URL for Postgres in pro
 """
 from __future__ import annotations
 
+import asyncio
 import enum
 import uuid
+import weakref
 from datetime import datetime, timezone
 
 from sqlalchemy import (
-    Column, String, Float, Integer, DateTime, Enum, ForeignKey, BigInteger,
+    Column, String, Float, Integer, DateTime, Date, Enum, ForeignKey, BigInteger,
     UniqueConstraint, Index, create_engine
 )
 from sqlalchemy.orm import declarative_base, relationship, sessionmaker
+from fastapi import HTTPException   # only for the 503 raised by get_db() under overload
 
 Base = declarative_base()
 
@@ -50,12 +53,32 @@ class User(Base):
 
     id = Column(String, primary_key=True, default=new_id)
     email = Column(String, unique=True, nullable=False)
+    name = Column(String, nullable=True)
+    password_hash = Column(String, nullable=True)        # null => cannot log in (system accounts)
+    role = Column(String, nullable=False, default="trader")   # "admin" | "trader"
+    is_active = Column(Integer, nullable=False, default=1)
     cash_balance = Column(Float, nullable=False, default=0.0)
     reserved_balance = Column(Float, nullable=False, default=0.0)  # locked by open buy orders
     created_at = Column(DateTime, default=utcnow)
 
     orders = relationship("Order", back_populates="user")
     portfolios = relationship("Portfolio", back_populates="user")
+
+
+class Employee(Base):
+    """Exchange staff directory (traders, risk, compliance, engineering ...)."""
+    __tablename__ = "employees"
+
+    id = Column(String, primary_key=True, default=new_id)
+    name = Column(String(60), nullable=False, index=True)
+    email = Column(String, unique=True, nullable=False)
+    position = Column(String(40), nullable=False)
+    desk = Column(String(40), nullable=False)
+    status = Column(String(20), nullable=False, default="Active")
+    phone = Column(String(20), nullable=True)
+    joined_on = Column(Date, nullable=False, default=lambda: utcnow().date())
+    created_at = Column(DateTime, default=utcnow)
+    updated_at = Column(DateTime, default=utcnow, onupdate=utcnow)
 
 
 class Order(Base):
@@ -136,7 +159,28 @@ DATABASE_URL = os.environ.get("DATABASE_URL", "sqlite:///./nexustrade.db")
 # scalability strategy doc), where row-level locking (SELECT ... FOR UPDATE) and
 # MVCC handle this natively.
 connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
-engine = create_engine(DATABASE_URL, connect_args=connect_args)
+
+# Connection pool + admission control  (defect DEF-001, found by the JMeter stress run).
+# Root cause: FastAPI runs sync endpoints, the validation/serialisation of their response AND the clean-up of
+# `yield` dependencies in one thread pool of 40 workers. A request keeps its pooled connection until that clean-up
+# has run - so under a burst, connections are held by requests that are queued behind handlers which are themselves
+# blocked waiting for a connection. The pool deadlocks until `pool_timeout`: 100 simultaneous logins -> 5 succeeded,
+# the rest HTTP 500 ("QueuePool limit ... reached") or hung. A bigger pool only moves the cliff.
+# Fix: (1) a pool with headroom and (2) admission control in get_db() - at most DB_SLOTS requests may hold a session
+# at any moment (DB_SLOTS < pool capacity), the rest wait in the event loop holding neither a thread nor a connection,
+# so work that is already admitted can always finish. Beyond DB_WAIT seconds of waiting the client gets 503 + Retry-After
+# instead of a hang. (In-memory SQLite uses its own pool type, which takes no pool arguments.)
+_in_memory_sqlite = DATABASE_URL == "sqlite://" or ":memory:" in DATABASE_URL
+POOL_SIZE = int(os.getenv("NEXUS_DB_POOL_SIZE", "20"))
+MAX_OVERFLOW = int(os.getenv("NEXUS_DB_MAX_OVERFLOW", "40"))
+# 10 connections are left over for background work (market maker, WebSocket feed) that uses SessionLocal() directly
+DB_SLOTS = max(1, int(os.getenv("NEXUS_DB_SLOTS", str(POOL_SIZE + MAX_OVERFLOW - 10))))
+DB_WAIT = float(os.getenv("NEXUS_DB_WAIT_SECONDS", "10"))
+_pool_args = {}
+if not _in_memory_sqlite:
+    _pool_args = {"pool_size": POOL_SIZE, "max_overflow": MAX_OVERFLOW,
+                  "pool_timeout": int(os.getenv("NEXUS_DB_POOL_TIMEOUT", "10"))}
+engine = create_engine(DATABASE_URL, connect_args=connect_args, **_pool_args)
 
 if DATABASE_URL.startswith("sqlite"):
     @event.listens_for(engine, "connect")
@@ -152,11 +196,58 @@ SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 def init_db():
     Base.metadata.create_all(bind=engine)
+    _add_missing_columns()
 
 
-def get_db():
-    db = SessionLocal()
+def _add_missing_columns():
+    """Additive, idempotent migration: older nexustrade.db files predate login support."""
+    from sqlalchemy import inspect, text
+    wanted = {
+        "users": {
+            "name": "VARCHAR",
+            "password_hash": "VARCHAR",
+            "role": "VARCHAR NOT NULL DEFAULT 'trader'",
+            "is_active": "INTEGER NOT NULL DEFAULT 1",
+        }
+    }
+    insp = inspect(engine)
+    with engine.begin() as conn:
+        for table, cols in wanted.items():
+            if table not in insp.get_table_names():
+                continue
+            have = {c["name"] for c in insp.get_columns(table)}
+            for col, ddl in cols.items():
+                if col not in have:
+                    conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {col} {ddl}"))
+
+
+_slots_by_loop: "weakref.WeakKeyDictionary" = weakref.WeakKeyDictionary()
+
+
+def _db_slots() -> asyncio.Semaphore:
+    """One semaphore per running event loop (created lazily, so it binds to the loop that actually serves requests)."""
+    loop = asyncio.get_running_loop()
+    sem = _slots_by_loop.get(loop)
+    if sem is None:
+        sem = _slots_by_loop[loop] = asyncio.Semaphore(DB_SLOTS)
+    return sem
+
+
+async def get_db():
+    """One database session per request, with admission control (see the note above the engine).
+
+    `async def` on purpose: both the waiting for a slot and the clean-up run on the event loop, never in the
+    worker thread pool, so neither can be starved by blocked handlers."""
+    slots = _db_slots()
     try:
-        yield db
+        await asyncio.wait_for(slots.acquire(), timeout=DB_WAIT)
+    except asyncio.TimeoutError:
+        raise HTTPException(status_code=503, detail="Server is busy, please retry shortly", headers={"Retry-After": "2"})
+    try:
+        db = SessionLocal()
+        try:
+            yield db
+        finally:
+            db.close()
     finally:
-        db.close()
+        slots.release()

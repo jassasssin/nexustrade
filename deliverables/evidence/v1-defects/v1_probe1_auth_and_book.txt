@@ -1,0 +1,13 @@
+# v1 probe 1 - authentication (DEF-002) + order-book health over time (DEF-003)
+# run: 09 Dec 2026 20:03 against the ORIGINAL v1 code
+=== D-A  authentication ===
+alice places a resting order via ?x_user_email=alice: 201 2b091e91
+anyone reading ?x_user_email=alice (no password, no token): 200 orders visible: 1
+same request with the documented X-User-Email HEADER: 200 orders visible: 0 (header ignored => shared demo user)
+impersonating a brand-new e-mail auto-creates an account: 200
+  new account balance: {'cash_balance': 1000000.0, 'reserved_balance': 0.0, 'available': 1000000.0}
+=== D-B/D-C  order book health over time ===
+t= 0s  bid levels=  8 ask levels=  8  best bid=185.31 best ask=185.66  CROSSED=False
+t=10s  bid levels=  8 ask levels=  8  best bid=185.31 best ask=184.66  CROSSED=True
+t=20s  bid levels=  8 ask levels=  8  best bid=185.31 best ask=184.08  CROSSED=True
+t=30s  bid levels=  8 ask levels=  8  best bid=185.49 best ask=184.05  CROSSED=True

@@ -1,0 +1,5 @@
+# DEF-001 burst test - 09 Dec 2026 20:07 - app under test: /Users/jasonrajiv/Downloads/soft_testing/nexustrade
+  100 simultaneous logins: wall   2.1s | p50  1.66s | max  1.98s | outcomes {200: 100} | server-log 'QueuePool limit reached' errors: 0
+  200 simultaneous logins: wall   4.2s | p50  2.43s | max  4.02s | outcomes {200: 200} | server-log 'QueuePool limit reached' errors: 0
+  400 simultaneous logins: wall   8.4s | p50  4.64s | max  8.13s | outcomes {200: 400} | server-log 'QueuePool limit reached' errors: 0
+ 1000 simultaneous logins: wall  12.1s | p50 10.21s | max 11.87s | outcomes {200: 566, 503: 434} | server-log 'QueuePool limit reached' errors: 0

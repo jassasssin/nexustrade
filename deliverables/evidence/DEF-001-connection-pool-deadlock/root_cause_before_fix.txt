@@ -1,0 +1,20 @@
+# DEF-001 root-cause evidence - 09 Dec 2026 20:08 - 100 simultaneous logins against: /private/tmp/claude-501/s/381614015087/scratchpad/prefix
+outcomes: {200: 8, 500: 37, 'TimeoutError': 55} 
+
+DB pool, checked-out connections over time (sampled):
+   MON t=  0.0s checked_out=  0 pool_capacity=15 threads=2
+   MON t=  4.6s checked_out= 15 pool_capacity=15 threads=45
+   MON t=  9.1s checked_out= 15 pool_capacity=15 threads=45
+   MON t= 13.7s checked_out= 15 pool_capacity=15 threads=45
+   MON t= 18.2s checked_out= 15 pool_capacity=15 threads=45
+   MON t= 22.8s checked_out= 15 pool_capacity=15 threads=45
+   MON t= 27.3s checked_out= 15 pool_capacity=15 threads=45
+   MON t= 31.9s checked_out= 15 pool_capacity=15 threads=63
+   MON t= 36.4s checked_out= 15 pool_capacity=15 threads=63
+   MON t= 41.0s checked_out= 15 pool_capacity=15 threads=63
+   MON t= 45.5s checked_out= 15 pool_capacity=15 threads=63
+
+Thread dump taken 3 s into the burst (each worker thread classified by its stack):
+   40 threads  WAITING for a pooled connection  <-  authenticate <- login
+    3 threads  other (idle worker / event loop)
+    1 threads  WAITING for a pooled connection  <-  login <- authenticate <- login

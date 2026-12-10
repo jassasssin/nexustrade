@@ -5,6 +5,7 @@ two real long-lived processes + real network sockets in this sandbox.
 """
 import sys, os
 sys.path.insert(0, ".")
+os.environ["NEXUS_BCRYPT_ROUNDS"] = "4"   # fast hashing for tests
 os.environ["DATABASE_URL"] = "sqlite:///./integration_test.db"
 if os.path.exists("./integration_test.db"):
     os.remove("./integration_test.db")
@@ -13,7 +14,7 @@ from fastapi.testclient import TestClient
 from app.main import app
 
 client = TestClient(app)
-HEADERS = {"x-user-email": "jason@nexustrade.dev"}
+HEADERS = {}  # filled with a real Bearer token right after the lifespan starts (see login below)
 
 def check(label, cond):
     print(f"[{'PASS' if cond else 'FAIL'}] {label}")
@@ -23,6 +24,9 @@ def check(label, cond):
 print("Simulating frontend poll cycle + order placement, exactly as src/api.js calls them:\n")
 
 with client:
+    _login = client.post("/api/v1/auth/login", json={"email": "trader@nexustrade.com", "password": "Trader@123"})
+    assert _login.status_code == 200, _login.text
+    HEADERS.update({"Authorization": "Bearer " + _login.json()["access_token"]})
     # Frontend poll #1: health check (api.health())
     r = client.get("/health")
     check("api.health()", r.status_code == 200)

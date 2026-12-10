@@ -1,0 +1,12 @@
+Build #1: SUCCESS   total 243s
+  SUCCESS          1.4s  Declarative: Checkout SCM
+  SUCCESS          0.5s  Checkout
+  SUCCESS          1.2s  Tool versions
+  SUCCESS         10.3s  Setup
+  SUCCESS          2.2s  Backend test suites
+  SUCCESS        126.4s  Selenium (Java) - POM, TestNG, Extent, Log4j2
+  SUCCESS         28.3s  Cypress - trader journey
+  SUCCESS         69.6s  JMeter - 3 load scenarios (SLA gate)
+  NOT_EXECUTED     0.1s  JMeter - stress (informational)
+  SUCCESS          0.3s  Defect report + traceability matrix
+  SUCCESS          0.2s  Declarative: Post Actions

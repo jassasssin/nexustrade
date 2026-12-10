@@ -1,0 +1,33 @@
+# retest of the v1 defects on the CURRENT code - 09 Dec 2026 20:04
+
+=== DEF-002  authentication (v1: identity came from ?x_user_email=, no password) ===
+order with ?x_user_email=alice and no token      -> HTTP 401   (v1: 201 Created)
+read orders with ?x_user_email=alice, no token   -> HTTP 401   (v1: 200 + alice's orders)
+read orders with X-User-Email header, no token   -> HTTP 401   (v1: 200)
+balance of an invented e-mail                    -> HTTP 401   (v1: 200, account auto-created with Rs 10,00,000)
+login as the invented e-mail                     -> HTTP 401   (no account exists)
+alice's own token                                -> HTTP 200
+
+=== DEF-003  order book must never be crossed (v1: crossed within 10 s) ===
+t= 0s  bid levels=  8 ask levels=  8  best bid=185.25 best ask=185.33  CROSSED=False
+t=10s  bid levels=  8 ask levels=  8  best bid=185.0 best ask=185.08  CROSSED=False
+t=20s  bid levels=  8 ask levels=  8  best bid=184.88 best ask=184.96  CROSSED=False
+t=30s  bid levels=  8 ask levels=  8  best bid=184.96 best ask=185.04  CROSSED=False
+
+=== DEF-005  a fully filled resting order must read FILLED (v1: stayed OPEN, 5/5) ===
+AAPL: best bid 184.96 / ask 185.04. Alice rests a limit BUY 5 @ 185.02: status=OPEN
+       Bob market-sells 5: status=FILLED filled=5
+       Alice's order afterwards: status=FILLED filled_qty=5/5
+
+=== DEF-004  the order book must not grow without bound (v1: 21,616 resting orders after 1 h) ===
+tick_all() runs once per second in production. AAPL book:
+  at start         {'resting_orders': 16, 'price_levels': 16}
+  after  1 min       {'resting_orders': 16, 'price_levels': 16}
+  after 10 min       {'resting_orders': 16, 'price_levels': 16}
+  after 60 min       {'resting_orders': 16, 'price_levels': 16}
+
+=== SUMMARY ===
+DEF-002: FIXED - verified
+DEF-003: FIXED - verified
+DEF-004: FIXED - verified
+DEF-005: FIXED - verified

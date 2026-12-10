@@ -6,6 +6,7 @@ import sys
 import os
 
 sys.path.insert(0, ".")
+os.environ["NEXUS_BCRYPT_ROUNDS"] = "4"   # fast hashing for tests
 os.environ["DATABASE_URL"] = "sqlite:///./api_test.db"
 if os.path.exists("./api_test.db"):
     os.remove("./api_test.db")
@@ -14,7 +15,7 @@ from fastapi.testclient import TestClient
 from app.main import app
 
 client = TestClient(app)
-HEADERS = {"x-user-email": "jason@nexustrade.dev"}
+HEADERS = {}  # filled with a real Bearer token right after the lifespan starts (see login below)
 
 
 def check(label, condition):
@@ -29,6 +30,9 @@ print("API SMOKE TEST — every endpoint from the documented API design")
 print("="*70)
 
 with client:
+    _login = client.post("/api/v1/auth/login", json={"email": "trader@nexustrade.com", "password": "Trader@123"})
+    assert _login.status_code == 200, _login.text
+    HEADERS.update({"Authorization": "Bearer " + _login.json()["access_token"]})
     # Health
     r = client.get("/health")
     check("GET /health -> 200", r.status_code == 200)

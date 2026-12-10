@@ -1,0 +1,1292 @@
+Started by user unknown or anonymous
+Checking out git file:///repo into /var/jenkins_home/workspace/nexustrade@script/3945773bd1b34af230cfd4bd44468903b0ea51d81b61dcce280c7ec6b47e082a to read Jenkinsfile
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning repository file:///repo
+ > git init /var/jenkins_home/workspace/nexustrade@script/3945773bd1b34af230cfd4bd44468903b0ea51d81b61dcce280c7ec6b47e082a # timeout=10
+Fetching upstream changes from file:///repo
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- file:///repo +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url file:///repo # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision d97efe578a8d4f19139c8b50bfc11056a7293f65 (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f d97efe578a8d4f19139c8b50bfc11056a7293f65 # timeout=10
+Commit message: "NexusTrade working-tree snapshot"
+First time build. Skipping changelog.
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/nexustrade
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning repository file:///repo
+ > git init /var/jenkins_home/workspace/nexustrade # timeout=10
+Fetching upstream changes from file:///repo
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- file:///repo +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url file:///repo # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision d97efe578a8d4f19139c8b50bfc11056a7293f65 (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f d97efe578a8d4f19139c8b50bfc11056a7293f65 # timeout=10
+Commit message: "NexusTrade working-tree snapshot"
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] timeout
+[2026-12-10T05:57:30.560Z] Timeout set to expire in 1 hr 0 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] checkout
+[2026-12-10T05:57:30.596Z] The recommended git tool is: NONE
+[2026-12-10T05:57:30.596Z] No credentials specified
+[2026-12-10T05:57:30.596Z]  > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/nexustrade/.git # timeout=10
+[2026-12-10T05:57:30.597Z] Fetching changes from the remote Git repository
+[2026-12-10T05:57:30.598Z]  > git config remote.origin.url file:///repo # timeout=10
+[2026-12-10T05:57:30.600Z] Fetching upstream changes from file:///repo
+[2026-12-10T05:57:30.600Z]  > git --version # timeout=10
+[2026-12-10T05:57:30.601Z]  > git --version # 'git version 2.47.3'
+[2026-12-10T05:57:30.601Z]  > git fetch --tags --force --progress -- file:///repo +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-10T05:57:30.606Z]  > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+[2026-12-10T05:57:30.607Z] Checking out Revision d97efe578a8d4f19139c8b50bfc11056a7293f65 (refs/remotes/origin/main)
+[2026-12-10T05:57:30.607Z]  > git config core.sparsecheckout # timeout=10
+[2026-12-10T05:57:30.608Z]  > git checkout -f d97efe578a8d4f19139c8b50bfc11056a7293f65 # timeout=10
+[2026-12-10T05:57:30.774Z] Commit message: "NexusTrade working-tree snapshot"
+[Pipeline] sh
+[2026-12-10T05:57:31.045Z] + git log -1 --pretty=commit %h  %s
+[2026-12-10T05:57:31.045Z] commit d97efe5  NexusTrade working-tree snapshot
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Tool versions)
+[Pipeline] sh
+[2026-12-10T05:57:31.342Z] + java -version
+[2026-12-10T05:57:31.342Z] + head -1
+[2026-12-10T05:57:31.342Z] openjdk version "21.0.11" 2026-04-21 LTS
+[2026-12-10T05:57:31.342Z] + mvn -v
+[2026-12-10T05:57:31.342Z] + head -1
+[2026-12-10T05:57:31.342Z] Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)
+[2026-12-10T05:57:31.342Z] + jmeter -v
+[2026-12-10T05:57:31.342Z] + grep -i apache jmeter
+[2026-12-10T05:57:31.342Z] + head -1
+[2026-12-10T05:57:32.256Z] + node -v
+[2026-12-10T05:57:32.256Z] v22.12.0
+[2026-12-10T05:57:32.256Z] + npm -v
+[2026-12-10T05:57:32.256Z] 10.9.0
+[2026-12-10T05:57:32.256Z] + python3 --version
+[2026-12-10T05:57:32.256Z] Python 3.13.5
+[2026-12-10T05:57:32.256Z] + /usr/bin/chromium --version
+[2026-12-10T05:57:32.256Z] Chromium 156.0.8078.129 built on Debian GNU/Linux 13 (trixie)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Setup)
+[Pipeline] sh
+[2026-12-10T05:57:32.558Z] + python3 -m venv .venv
+[2026-12-10T05:57:33.471Z] + .venv/bin/pip install --quiet --upgrade pip
+[2026-12-10T05:57:34.385Z] + .venv/bin/pip install --quiet -r requirements.txt openpyxl
+[2026-12-10T05:57:39.591Z] + cd frontend
+[2026-12-10T05:57:39.591Z] + npm install --no-audit --no-fund
+[2026-12-10T05:57:40.937Z] 
+[2026-12-10T05:57:40.938Z] added 65 packages in 2s
+[2026-12-10T05:57:40.938Z] + npm run build
+[2026-12-10T05:57:41.188Z] 
+[2026-12-10T05:57:41.188Z] > nexustrade-frontend@2.0.0 build
+[2026-12-10T05:57:41.188Z] > vite build
+[2026-12-10T05:57:41.188Z] 
+[2026-12-10T05:57:41.188Z] [36mvite v5.4.21 [32mbuilding for production...[36m[39m
+[2026-12-10T05:57:41.188Z] transforming...
+[2026-12-10T05:57:42.535Z] [32m✓[39m 1592 modules transformed.
+[2026-12-10T05:57:42.535Z] rendering chunks...
+[2026-12-10T05:57:42.535Z] computing gzip size...
+[2026-12-10T05:57:42.535Z] [2mdist/[22m[32mindex.html                 [39m[1m[2m  1.18 kB[22m[1m[22m[2m │ gzip:   0.63 kB[22m
+[2026-12-10T05:57:42.535Z] [2mdist/[22m[2massets/[22m[35mindex-BfJblI35.css  [39m[1m[2m 27.88 kB[22m[1m[22m[2m │ gzip:   6.79 kB[22m
+[2026-12-10T05:57:42.535Z] [2mdist/[22m[2massets/[22m[36mindex-uNgETe8f.js   [39m[1m[2m116.32 kB[22m[1m[22m[2m │ gzip:  33.12 kB[22m
+[2026-12-10T05:57:42.535Z] [2mdist/[22m[2massets/[22m[36mreact-nf7bT_Uh.js   [39m[1m[2m140.87 kB[22m[1m[22m[2m │ gzip:  45.26 kB[22m
+[2026-12-10T05:57:42.535Z] [2mdist/[22m[2massets/[22m[36mthree-BMGCKIap.js   [39m[1m[2m687.61 kB[22m[1m[22m[2m │ gzip: 177.25 kB[22m
+[2026-12-10T05:57:42.535Z] [32m✓ built in 1.34s[39m
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Backend test suites)
+[Pipeline] sh
+[2026-12-10T05:57:42.905Z] + .venv/bin/python deliverables/tools/run_backend_suites.py
+[2026-12-10T05:57:44.773Z] test_matching_engine.py    PASS     0.0s  checks=None  | ALL TESTS PASSED — price-time priority verified correct
+[2026-12-10T05:57:44.773Z] test_consistency.py        PASS     0.6s  checks=None  | ALL CONSISTENCY CHECKS PASSED under 40-thread concurrent load
+[2026-12-10T05:57:44.773Z] test_throughput.py         PASS     0.5s  checks=None  | single faster loop, is what gets you from ~10^5 to 10^6+ ops/sec.
+[2026-12-10T05:57:44.773Z] test_api.py                PASS     0.3s  checks=24  | ALL API ENDPOINTS VERIFIED WORKING END-TO-END
+[2026-12-10T05:57:44.773Z] test_integration.py        PASS     0.3s  checks=14  | Frontend <-> backend contract verified compatible.
+[2026-12-10T05:57:44.773Z] test_auth_employees.py     PASS     0.4s  checks=69  | ALL V2 CHECKS PASSED
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Selenium (Java) - POM, TestNG, Extent, Log4j2)
+[Pipeline] sh
+[2026-12-10T05:57:45.058Z] + cd selenium-java
+[2026-12-10T05:57:45.058Z] + mvn -B test
+[2026-12-10T05:57:45.309Z] [INFO] Scanning for projects...
+[2026-12-10T05:57:45.560Z] [INFO] 
+[2026-12-10T05:57:45.560Z] [INFO] -----------------< com.nexustrade:nexustrade-selenium >-----------------
+[2026-12-10T05:57:45.560Z] [INFO] Building NexusTrade - Selenium POM framework 1.0.0
+[2026-12-10T05:57:45.560Z] [INFO]   from pom.xml
+[2026-12-10T05:57:45.560Z] [INFO] --------------------------------[ jar ]---------------------------------
+[2026-12-10T05:57:45.560Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-resources-plugin/3.4.0/maven-resources-plugin-3.4.0.pom
+[2026-12-10T05:57:45.816Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-resources-plugin/3.4.0/maven-resources-plugin-3.4.0.pom (7.9 kB at 44 kB/s)
+[2026-12-10T05:57:45.816Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-plugins/45/maven-plugins-45.pom
+[2026-12-10T05:57:45.816Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-plugins/45/maven-plugins-45.pom (8.4 kB at 310 kB/s)
+[2026-12-10T05:57:45.816Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/45/maven-parent-45.pom
+[2026-12-10T05:57:45.816Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/45/maven-parent-45.pom (53 kB at 1.4 MB/s)
+[2026-12-10T05:57:45.816Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/apache/35/apache-35.pom
+[2026-12-10T05:57:45.816Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/apache/35/apache-35.pom (24 kB at 898 kB/s)
+[2026-12-10T05:57:45.816Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.13.1/junit-bom-5.13.1.pom
+[2026-12-10T05:57:45.816Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.13.1/junit-bom-5.13.1.pom (5.6 kB at 188 kB/s)
+[2026-12-10T05:57:45.816Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-resources-plugin/3.4.0/maven-resources-plugin-3.4.0.jar
+[2026-12-10T05:57:45.816Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-resources-plugin/3.4.0/maven-resources-plugin-3.4.0.jar (31 kB at 734 kB/s)
+[2026-12-10T05:57:45.816Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-compiler-plugin/3.16.0/maven-compiler-plugin-3.16.0.pom
+[2026-12-10T05:57:45.816Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-compiler-plugin/3.16.0/maven-compiler-plugin-3.16.0.pom (9.7 kB at 302 kB/s)
+[2026-12-10T05:57:45.816Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-plugins/49/maven-plugins-49.pom
+[2026-12-10T05:57:46.067Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-plugins/49/maven-plugins-49.pom (7.2 kB at 232 kB/s)
+[2026-12-10T05:57:46.067Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/49/maven-parent-49.pom
+[2026-12-10T05:57:46.067Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/49/maven-parent-49.pom (51 kB at 1.5 MB/s)
+[2026-12-10T05:57:46.067Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/apache/39/apache-39.pom
+[2026-12-10T05:57:46.067Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/apache/39/apache-39.pom (27 kB at 820 kB/s)
+[2026-12-10T05:57:46.067Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.14.4/junit-bom-5.14.4.pom
+[2026-12-10T05:57:46.067Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.14.4/junit-bom-5.14.4.pom (5.7 kB at 189 kB/s)
+[2026-12-10T05:57:46.067Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-compiler-plugin/3.16.0/maven-compiler-plugin-3.16.0.jar
+[2026-12-10T05:57:46.067Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-compiler-plugin/3.16.0/maven-compiler-plugin-3.16.0.jar (98 kB at 2.3 MB/s)
+[2026-12-10T05:57:46.067Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-surefire-plugin/3.5.6/maven-surefire-plugin-3.5.6.pom
+[2026-12-10T05:57:46.067Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-surefire-plugin/3.5.6/maven-surefire-plugin-3.5.6.pom (4.9 kB at 195 kB/s)
+[2026-12-10T05:57:46.067Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire/3.5.6/surefire-3.5.6.pom
+[2026-12-10T05:57:46.067Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire/3.5.6/surefire-3.5.6.pom (19 kB at 549 kB/s)
+[2026-12-10T05:57:46.067Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/47/maven-parent-47.pom
+[2026-12-10T05:57:46.319Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/47/maven-parent-47.pom (54 kB at 1.6 MB/s)
+[2026-12-10T05:57:46.319Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/apache/37/apache-37.pom
+[2026-12-10T05:57:46.319Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/apache/37/apache-37.pom (26 kB at 949 kB/s)
+[2026-12-10T05:57:46.319Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.12.2/junit-bom-5.12.2.pom
+[2026-12-10T05:57:46.319Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.12.2/junit-bom-5.12.2.pom (5.6 kB at 177 kB/s)
+[2026-12-10T05:57:46.319Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-surefire-plugin/3.5.6/maven-surefire-plugin-3.5.6.jar
+[2026-12-10T05:57:46.319Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-surefire-plugin/3.5.6/maven-surefire-plugin-3.5.6.jar (47 kB at 1.6 MB/s)
+[2026-12-10T05:57:46.319Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-java/4.54.0/selenium-java-4.54.0.pom
+[2026-12-10T05:57:46.319Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-java/4.54.0/selenium-java-4.54.0.pom (4.4 kB at 147 kB/s)
+[2026-12-10T05:57:46.319Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-api/4.54.0/selenium-api-4.54.0.pom
+[2026-12-10T05:57:46.319Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-api/4.54.0/selenium-api-4.54.0.pom (2.3 kB at 65 kB/s)
+[2026-12-10T05:57:46.319Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.pom
+[2026-12-10T05:57:46.570Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.pom (1.9 kB at 28 kB/s)
+[2026-12-10T05:57:46.571Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-chrome-driver/4.54.0/selenium-chrome-driver-4.54.0.pom
+[2026-12-10T05:57:46.571Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-chrome-driver/4.54.0/selenium-chrome-driver-4.54.0.pom (3.6 kB at 151 kB/s)
+[2026-12-10T05:57:46.571Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/auto/service/auto-service-annotations/1.1.1/auto-service-annotations-1.1.1.pom
+[2026-12-10T05:57:46.571Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/auto/service/auto-service-annotations/1.1.1/auto-service-annotations-1.1.1.pom (2.3 kB at 91 kB/s)
+[2026-12-10T05:57:46.571Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/auto/service/auto-service-aggregator/1.1.1/auto-service-aggregator-1.1.1.pom
+[2026-12-10T05:57:46.571Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/auto/service/auto-service-aggregator/1.1.1/auto-service-aggregator-1.1.1.pom (4.3 kB at 142 kB/s)
+[2026-12-10T05:57:46.571Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/sonatype/oss/oss-parent/7/oss-parent-7.pom
+[2026-12-10T05:57:46.571Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/sonatype/oss/oss-parent/7/oss-parent-7.pom (4.8 kB at 138 kB/s)
+[2026-12-10T05:57:46.571Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-chromium-driver/4.54.0/selenium-chromium-driver-4.54.0.pom
+[2026-12-10T05:57:46.571Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-chromium-driver/4.54.0/selenium-chromium-driver-4.54.0.pom (3.0 kB at 82 kB/s)
+[2026-12-10T05:57:46.571Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-json/4.54.0/selenium-json-4.54.0.pom
+[2026-12-10T05:57:46.571Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-json/4.54.0/selenium-json-4.54.0.pom (2.5 kB at 90 kB/s)
+[2026-12-10T05:57:46.571Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-remote-driver/4.54.0/selenium-remote-driver-4.54.0.pom
+[2026-12-10T05:57:46.571Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-remote-driver/4.54.0/selenium-remote-driver-4.54.0.pom (5.5 kB at 189 kB/s)
+[2026-12-10T05:57:46.571Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.pom
+[2026-12-10T05:57:46.822Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.pom (9.8 kB at 424 kB/s)
+[2026-12-10T05:57:46.822Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/33.8.0-jre/guava-parent-33.8.0-jre.pom
+[2026-12-10T05:57:46.822Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/33.8.0-jre/guava-parent-33.8.0-jre.pom (30 kB at 861 kB/s)
+[2026-12-10T05:57:46.822Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.pom
+[2026-12-10T05:57:46.822Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.pom (5.6 kB at 214 kB/s)
+[2026-12-10T05:57:46.822Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/33.4.0-android/guava-parent-33.4.0-android.pom
+[2026-12-10T05:57:46.822Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/33.4.0-android/guava-parent-33.4.0-android.pom (22 kB at 633 kB/s)
+[2026-12-10T05:57:46.822Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.pom
+[2026-12-10T05:57:46.822Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.pom (2.3 kB at 73 kB/s)
+[2026-12-10T05:57:46.822Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/26.0-android/guava-parent-26.0-android.pom
+[2026-12-10T05:57:46.822Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/26.0-android/guava-parent-26.0-android.pom (10 kB at 318 kB/s)
+[2026-12-10T05:57:46.822Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/sonatype/oss/oss-parent/9/oss-parent-9.pom
+[2026-12-10T05:57:46.822Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/sonatype/oss/oss-parent/9/oss-parent-9.pom (6.6 kB at 243 kB/s)
+[2026-12-10T05:57:46.822Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.52.0/error_prone_annotations-2.52.0.pom
+[2026-12-10T05:57:46.822Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.52.0/error_prone_annotations-2.52.0.pom (4.3 kB at 99 kB/s)
+[2026-12-10T05:57:46.822Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.52.0/error_prone_parent-2.52.0.pom
+[2026-12-10T05:57:47.073Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.52.0/error_prone_parent-2.52.0.pom (16 kB at 613 kB/s)
+[2026-12-10T05:57:47.073Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.pom
+[2026-12-10T05:57:47.073Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.pom (5.4 kB at 181 kB/s)
+[2026-12-10T05:57:47.073Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-api/1.68.0/opentelemetry-api-1.68.0.pom
+[2026-12-10T05:57:47.073Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-api/1.68.0/opentelemetry-api-1.68.0.pom (1.8 kB at 81 kB/s)
+[2026-12-10T05:57:47.073Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-context/1.68.0/opentelemetry-context-1.68.0.pom
+[2026-12-10T05:57:47.073Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-context/1.68.0/opentelemetry-context-1.68.0.pom (1.8 kB at 62 kB/s)
+[2026-12-10T05:57:47.073Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-common/1.68.0/opentelemetry-common-1.68.0.pom
+[2026-12-10T05:57:47.073Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-common/1.68.0/opentelemetry-common-1.68.0.pom (1.6 kB at 63 kB/s)
+[2026-12-10T05:57:47.073Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-exporter-logging/1.68.0/opentelemetry-exporter-logging-1.68.0.pom
+[2026-12-10T05:57:47.073Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-exporter-logging/1.68.0/opentelemetry-exporter-logging-1.68.0.pom (1.8 kB at 58 kB/s)
+[2026-12-10T05:57:47.073Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk/1.68.0/opentelemetry-sdk-1.68.0.pom
+[2026-12-10T05:57:47.073Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk/1.68.0/opentelemetry-sdk-1.68.0.pom (2.5 kB at 62 kB/s)
+[2026-12-10T05:57:47.073Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk-common/1.68.0/opentelemetry-sdk-common-1.68.0.pom
+[2026-12-10T05:57:47.073Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk-common/1.68.0/opentelemetry-sdk-common-1.68.0.pom (1.8 kB at 75 kB/s)
+[2026-12-10T05:57:47.073Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk-trace/1.68.0/opentelemetry-sdk-trace-1.68.0.pom
+[2026-12-10T05:57:47.326Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk-trace/1.68.0/opentelemetry-sdk-trace-1.68.0.pom (2.0 kB at 71 kB/s)
+[2026-12-10T05:57:47.326Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk-metrics/1.68.0/opentelemetry-sdk-metrics-1.68.0.pom
+[2026-12-10T05:57:47.326Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk-metrics/1.68.0/opentelemetry-sdk-metrics-1.68.0.pom (2.0 kB at 68 kB/s)
+[2026-12-10T05:57:47.326Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk-logs/1.68.0/opentelemetry-sdk-logs-1.68.0.pom
+[2026-12-10T05:57:47.326Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk-logs/1.68.0/opentelemetry-sdk-logs-1.68.0.pom (2.0 kB at 57 kB/s)
+[2026-12-10T05:57:47.326Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk-extension-autoconfigure-spi/1.68.0/opentelemetry-sdk-extension-autoconfigure-spi-1.68.0.pom
+[2026-12-10T05:57:47.326Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk-extension-autoconfigure-spi/1.68.0/opentelemetry-sdk-extension-autoconfigure-spi-1.68.0.pom (1.8 kB at 76 kB/s)
+[2026-12-10T05:57:47.326Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk-extension-autoconfigure/1.68.0/opentelemetry-sdk-extension-autoconfigure-1.68.0.pom
+[2026-12-10T05:57:47.326Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk-extension-autoconfigure/1.68.0/opentelemetry-sdk-extension-autoconfigure-1.68.0.pom (2.0 kB at 78 kB/s)
+[2026-12-10T05:57:47.326Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/net/bytebuddy/byte-buddy/1.18.17/byte-buddy-1.18.17.pom
+[2026-12-10T05:57:47.326Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/net/bytebuddy/byte-buddy/1.18.17/byte-buddy-1.18.17.pom (21 kB at 706 kB/s)
+[2026-12-10T05:57:47.326Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/net/bytebuddy/byte-buddy-parent/1.18.17/byte-buddy-parent-1.18.17.pom
+[2026-12-10T05:57:47.326Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/net/bytebuddy/byte-buddy-parent/1.18.17/byte-buddy-parent-1.18.17.pom (82 kB at 2.3 MB/s)
+[2026-12-10T05:57:47.326Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/jetbrains/annotations/26.1.0/annotations-26.1.0.pom
+[2026-12-10T05:57:47.326Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/jetbrains/annotations/26.1.0/annotations-26.1.0.pom (1.7 kB at 60 kB/s)
+[2026-12-10T05:57:47.326Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-http/4.54.0/selenium-http-4.54.0.pom
+[2026-12-10T05:57:47.577Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-http/4.54.0/selenium-http-4.54.0.pom (3.2 kB at 144 kB/s)
+[2026-12-10T05:57:47.577Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-manager/4.54.0/selenium-manager-4.54.0.pom
+[2026-12-10T05:57:47.577Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-manager/4.54.0/selenium-manager-4.54.0.pom (3.0 kB at 95 kB/s)
+[2026-12-10T05:57:47.577Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-os/4.54.0/selenium-os-4.54.0.pom
+[2026-12-10T05:57:47.577Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-os/4.54.0/selenium-os-4.54.0.pom (2.5 kB at 81 kB/s)
+[2026-12-10T05:57:47.577Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-devtools-latest/4.54.0/selenium-devtools-latest-4.54.0.pom
+[2026-12-10T05:57:47.577Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-devtools-latest/4.54.0/selenium-devtools-latest-4.54.0.pom (3.0 kB at 95 kB/s)
+[2026-12-10T05:57:47.577Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-devtools-v158/4.54.0/selenium-devtools-v158-4.54.0.pom
+[2026-12-10T05:57:47.577Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-devtools-v158/4.54.0/selenium-devtools-v158-4.54.0.pom (3.1 kB at 93 kB/s)
+[2026-12-10T05:57:47.577Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-devtools-v156/4.54.0/selenium-devtools-v156-4.54.0.pom
+[2026-12-10T05:57:47.577Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-devtools-v156/4.54.0/selenium-devtools-v156-4.54.0.pom (3.1 kB at 123 kB/s)
+[2026-12-10T05:57:47.577Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-devtools-v157/4.54.0/selenium-devtools-v157-4.54.0.pom
+[2026-12-10T05:57:47.577Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-devtools-v157/4.54.0/selenium-devtools-v157-4.54.0.pom (3.1 kB at 118 kB/s)
+[2026-12-10T05:57:47.577Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-edge-driver/4.54.0/selenium-edge-driver-4.54.0.pom
+[2026-12-10T05:57:47.577Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-edge-driver/4.54.0/selenium-edge-driver-4.54.0.pom (3.4 kB at 117 kB/s)
+[2026-12-10T05:57:47.577Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-firefox-driver/4.54.0/selenium-firefox-driver-4.54.0.pom
+[2026-12-10T05:57:47.828Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-firefox-driver/4.54.0/selenium-firefox-driver-4.54.0.pom (3.2 kB at 119 kB/s)
+[2026-12-10T05:57:47.828Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-ie-driver/4.54.0/selenium-ie-driver-4.54.0.pom
+[2026-12-10T05:57:47.828Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-ie-driver/4.54.0/selenium-ie-driver-4.54.0.pom (3.2 kB at 100 kB/s)
+[2026-12-10T05:57:47.828Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-safari-driver/4.54.0/selenium-safari-driver-4.54.0.pom
+[2026-12-10T05:57:47.829Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-safari-driver/4.54.0/selenium-safari-driver-4.54.0.pom (3.0 kB at 103 kB/s)
+[2026-12-10T05:57:47.829Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-support/4.54.0/selenium-support-4.54.0.pom
+[2026-12-10T05:57:47.829Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-support/4.54.0/selenium-support-4.54.0.pom (3.2 kB at 118 kB/s)
+[2026-12-10T05:57:47.829Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/testng/testng/7.12.0/testng-7.12.0.pom
+[2026-12-10T05:57:47.829Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/testng/testng/7.12.0/testng-7.12.0.pom (2.6 kB at 90 kB/s)
+[2026-12-10T05:57:47.829Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.pom
+[2026-12-10T05:57:47.829Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.pom (2.8 kB at 101 kB/s)
+[2026-12-10T05:57:47.829Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-parent/2.0.16/slf4j-parent-2.0.16.pom
+[2026-12-10T05:57:47.829Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-parent/2.0.16/slf4j-parent-2.0.16.pom (13 kB at 557 kB/s)
+[2026-12-10T05:57:47.829Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-bom/2.0.16/slf4j-bom-2.0.16.pom
+[2026-12-10T05:57:47.829Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-bom/2.0.16/slf4j-bom-2.0.16.pom (7.3 kB at 216 kB/s)
+[2026-12-10T05:57:47.829Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/jcommander/jcommander/1.83/jcommander-1.83.pom
+[2026-12-10T05:57:48.079Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/jcommander/jcommander/1.83/jcommander-1.83.pom (1.5 kB at 64 kB/s)
+[2026-12-10T05:57:48.079Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/webjars/jquery/3.7.1/jquery-3.7.1.pom
+[2026-12-10T05:57:48.079Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/webjars/jquery/3.7.1/jquery-3.7.1.pom (7.6 kB at 345 kB/s)
+[2026-12-10T05:57:48.079Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.pom
+[2026-12-10T05:57:48.079Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.pom (4.9 kB at 180 kB/s)
+[2026-12-10T05:57:48.079Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/reactivex/rxjava3/rxjava/3.1.6/rxjava-3.1.6.pom
+[2026-12-10T05:57:48.079Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/reactivex/rxjava3/rxjava/3.1.6/rxjava-3.1.6.pom (1.8 kB at 66 kB/s)
+[2026-12-10T05:57:48.079Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.pom
+[2026-12-10T05:57:48.079Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.pom (1.1 kB at 46 kB/s)
+[2026-12-10T05:57:48.079Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/freemarker/freemarker/2.3.32/freemarker-2.3.32.pom
+[2026-12-10T05:57:48.079Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/freemarker/freemarker/2.3.32/freemarker-2.3.32.pom (3.3 kB at 152 kB/s)
+[2026-12-10T05:57:48.079Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/apache/17/apache-17.pom
+[2026-12-10T05:57:48.080Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/apache/17/apache-17.pom (16 kB at 669 kB/s)
+[2026-12-10T05:57:48.080Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/projectlombok/lombok/1.18.26/lombok-1.18.26.pom
+[2026-12-10T05:57:48.080Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/projectlombok/lombok/1.18.26/lombok-1.18.26.pom (1.5 kB at 62 kB/s)
+[2026-12-10T05:57:48.080Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.10.1/gson-2.10.1.pom
+[2026-12-10T05:57:48.080Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.10.1/gson-2.10.1.pom (9.4 kB at 360 kB/s)
+[2026-12-10T05:57:48.080Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/code/gson/gson-parent/2.10.1/gson-parent-2.10.1.pom
+[2026-12-10T05:57:48.080Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/code/gson/gson-parent/2.10.1/gson-parent-2.10.1.pom (13 kB at 544 kB/s)
+[2026-12-10T05:57:48.080Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.pom
+[2026-12-10T05:57:48.330Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.pom (4.5 kB at 174 kB/s)
+[2026-12-10T05:57:48.330Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j/2.26.1/log4j-2.26.1.pom
+[2026-12-10T05:57:48.330Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j/2.26.1/log4j-2.26.1.pom (41 kB at 1.3 MB/s)
+[2026-12-10T05:57:48.330Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-bom/2.26.1/log4j-bom-2.26.1.pom
+[2026-12-10T05:57:48.330Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-bom/2.26.1/log4j-bom-2.26.1.pom (12 kB at 454 kB/s)
+[2026-12-10T05:57:48.330Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-bom/4.0.27/groovy-bom-4.0.27.pom
+[2026-12-10T05:57:48.330Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-bom/4.0.27/groovy-bom-4.0.27.pom (27 kB at 1.1 MB/s)
+[2026-12-10T05:57:48.330Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-bom/2.19.2/jackson-bom-2.19.2.pom
+[2026-12-10T05:57:48.330Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-bom/2.19.2/jackson-bom-2.19.2.pom (20 kB at 750 kB/s)
+[2026-12-10T05:57:48.330Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-parent/2.19.3/jackson-parent-2.19.3.pom
+[2026-12-10T05:57:48.330Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-parent/2.19.3/jackson-parent-2.19.3.pom (7.2 kB at 266 kB/s)
+[2026-12-10T05:57:48.330Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/oss-parent/69/oss-parent-69.pom
+[2026-12-10T05:57:48.330Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/oss-parent/69/oss-parent-69.pom (24 kB at 946 kB/s)
+[2026-12-10T05:57:48.330Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/jakarta/platform/jakarta.jakartaee-bom/9.1.0/jakarta.jakartaee-bom-9.1.0.pom
+[2026-12-10T05:57:48.330Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/jakarta/platform/jakarta.jakartaee-bom/9.1.0/jakarta.jakartaee-bom-9.1.0.pom (9.6 kB at 415 kB/s)
+[2026-12-10T05:57:48.330Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/jakarta/platform/jakartaee-api-parent/9.1.0/jakartaee-api-parent-9.1.0.pom
+[2026-12-10T05:57:48.330Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/jakarta/platform/jakartaee-api-parent/9.1.0/jakartaee-api-parent-9.1.0.pom (15 kB at 530 kB/s)
+[2026-12-10T05:57:48.330Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/ee4j/project/1.0.7/project-1.0.7.pom
+[2026-12-10T05:57:48.583Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/ee4j/project/1.0.7/project-1.0.7.pom (14 kB at 506 kB/s)
+[2026-12-10T05:57:48.583Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.13.4/junit-bom-5.13.4.pom
+[2026-12-10T05:57:48.583Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.13.4/junit-bom-5.13.4.pom (5.7 kB at 218 kB/s)
+[2026-12-10T05:57:48.583Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/mockito/mockito-bom/4.11.0/mockito-bom-4.11.0.pom
+[2026-12-10T05:57:48.583Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/mockito/mockito-bom/4.11.0/mockito-bom-4.11.0.pom (3.2 kB at 143 kB/s)
+[2026-12-10T05:57:48.583Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom
+[2026-12-10T05:57:48.583Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom (5.7 kB at 246 kB/s)
+[2026-12-10T05:57:48.583Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-core/2.26.1/log4j-core-2.26.1.pom
+[2026-12-10T05:57:48.583Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-core/2.26.1/log4j-core-2.26.1.pom (9.5 kB at 394 kB/s)
+[2026-12-10T05:57:48.583Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.23.0/jackson-databind-2.23.0.pom
+[2026-12-10T05:57:48.583Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.23.0/jackson-databind-2.23.0.pom (23 kB at 649 kB/s)
+[2026-12-10T05:57:48.583Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-base/2.23.0/jackson-base-2.23.0.pom
+[2026-12-10T05:57:48.583Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-base/2.23.0/jackson-base-2.23.0.pom (13 kB at 445 kB/s)
+[2026-12-10T05:57:48.583Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-bom/2.23.0/jackson-bom-2.23.0.pom
+[2026-12-10T05:57:48.583Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-bom/2.23.0/jackson-bom-2.23.0.pom (20 kB at 749 kB/s)
+[2026-12-10T05:57:48.583Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-parent/2.23/jackson-parent-2.23.pom
+[2026-12-10T05:57:48.835Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-parent/2.23/jackson-parent-2.23.pom (6.9 kB at 229 kB/s)
+[2026-12-10T05:57:48.835Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/oss-parent/81/oss-parent-81.pom
+[2026-12-10T05:57:48.835Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/oss-parent/81/oss-parent-81.pom (24 kB at 763 kB/s)
+[2026-12-10T05:57:48.835Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.14.3/junit-bom-5.14.3.pom
+[2026-12-10T05:57:48.835Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.14.3/junit-bom-5.14.3.pom (5.7 kB at 210 kB/s)
+[2026-12-10T05:57:48.835Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.23/jackson-annotations-2.23.pom
+[2026-12-10T05:57:48.835Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.23/jackson-annotations-2.23.pom (7.2 kB at 312 kB/s)
+[2026-12-10T05:57:48.835Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.23.0/jackson-core-2.23.0.pom
+[2026-12-10T05:57:48.835Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.23.0/jackson-core-2.23.0.pom (9.7 kB at 388 kB/s)
+[2026-12-10T05:57:48.835Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-java/4.54.0/selenium-java-4.54.0.jar
+[2026-12-10T05:57:48.835Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-java/4.54.0/selenium-java-4.54.0.jar (4.8 kB at 179 kB/s)
+[2026-12-10T05:57:48.835Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-api/4.54.0/selenium-api-4.54.0.jar
+[2026-12-10T05:57:48.835Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar
+[2026-12-10T05:57:48.835Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-chrome-driver/4.54.0/selenium-chrome-driver-4.54.0.jar
+[2026-12-10T05:57:48.835Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/auto/service/auto-service-annotations/1.1.1/auto-service-annotations-1.1.1.jar
+[2026-12-10T05:57:48.835Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-chromium-driver/4.54.0/selenium-chromium-driver-4.54.0.jar
+[2026-12-10T05:57:48.835Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-api/4.54.0/selenium-api-4.54.0.jar (247 kB at 5.7 MB/s)
+[2026-12-10T05:57:48.835Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-json/4.54.0/selenium-json-4.54.0.jar
+[2026-12-10T05:57:49.086Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-json/4.54.0/selenium-json-4.54.0.jar (106 kB at 1.4 MB/s)
+[2026-12-10T05:57:49.086Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-manager/4.54.0/selenium-manager-4.54.0.jar
+[2026-12-10T05:57:49.086Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-chrome-driver/4.54.0/selenium-chrome-driver-4.54.0.jar (23 kB at 235 kB/s)
+[2026-12-10T05:57:49.086Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-devtools-latest/4.54.0/selenium-devtools-latest-4.54.0.jar
+[2026-12-10T05:57:49.086Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-chromium-driver/4.54.0/selenium-chromium-driver-4.54.0.jar (38 kB at 389 kB/s)
+[2026-12-10T05:57:49.086Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-devtools-v156/4.54.0/selenium-devtools-v156-4.54.0.jar
+[2026-12-10T05:57:49.086Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/auto/service/auto-service-annotations/1.1.1/auto-service-annotations-1.1.1.jar (3.2 kB at 32 kB/s)
+[2026-12-10T05:57:49.086Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-devtools-v157/4.54.0/selenium-devtools-v157-4.54.0.jar
+[2026-12-10T05:57:49.086Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar (3.1 kB at 23 kB/s)
+[2026-12-10T05:57:49.086Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-devtools-v158/4.54.0/selenium-devtools-v158-4.54.0.jar
+[2026-12-10T05:57:49.337Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-devtools-v157/4.54.0/selenium-devtools-v157-4.54.0.jar (1.8 MB at 3.3 MB/s)
+[2026-12-10T05:57:49.338Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-edge-driver/4.54.0/selenium-edge-driver-4.54.0.jar
+[2026-12-10T05:57:49.588Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-devtools-v156/4.54.0/selenium-devtools-v156-4.54.0.jar (1.8 MB at 3.1 MB/s)
+[2026-12-10T05:57:49.588Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-firefox-driver/4.54.0/selenium-firefox-driver-4.54.0.jar
+[2026-12-10T05:57:49.588Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-edge-driver/4.54.0/selenium-edge-driver-4.54.0.jar (20 kB at 34 kB/s)
+[2026-12-10T05:57:49.588Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-ie-driver/4.54.0/selenium-ie-driver-4.54.0.jar
+[2026-12-10T05:57:49.588Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-devtools-latest/4.54.0/selenium-devtools-latest-4.54.0.jar (1.8 MB at 2.9 MB/s)
+[2026-12-10T05:57:49.588Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-remote-driver/4.54.0/selenium-remote-driver-4.54.0.jar
+[2026-12-10T05:57:49.588Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-firefox-driver/4.54.0/selenium-firefox-driver-4.54.0.jar (65 kB at 102 kB/s)
+[2026-12-10T05:57:49.588Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-devtools-v158/4.54.0/selenium-devtools-v158-4.54.0.jar (1.8 MB at 2.8 MB/s)
+[2026-12-10T05:57:49.588Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.jar
+[2026-12-10T05:57:49.588Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar
+[2026-12-10T05:57:49.588Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-ie-driver/4.54.0/selenium-ie-driver-4.54.0.jar (21 kB at 33 kB/s)
+[2026-12-10T05:57:49.588Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar
+[2026-12-10T05:57:49.588Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar (11 kB at 16 kB/s)
+[2026-12-10T05:57:49.588Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.52.0/error_prone_annotations-2.52.0.jar
+[2026-12-10T05:57:49.588Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar (2.2 kB at 3.3 kB/s)
+[2026-12-10T05:57:49.588Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.jar
+[2026-12-10T05:57:49.588Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.52.0/error_prone_annotations-2.52.0.jar (21 kB at 30 kB/s)
+[2026-12-10T05:57:49.588Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-api/1.68.0/opentelemetry-api-1.68.0.jar
+[2026-12-10T05:57:49.588Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.jar (17 kB at 24 kB/s)
+[2026-12-10T05:57:49.588Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-context/1.68.0/opentelemetry-context-1.68.0.jar
+[2026-12-10T05:57:49.588Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-context/1.68.0/opentelemetry-context-1.68.0.jar (52 kB at 69 kB/s)
+[2026-12-10T05:57:49.588Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-common/1.68.0/opentelemetry-common-1.68.0.jar
+[2026-12-10T05:57:49.589Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-api/1.68.0/opentelemetry-api-1.68.0.jar (181 kB at 238 kB/s)
+[2026-12-10T05:57:49.589Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-exporter-logging/1.68.0/opentelemetry-exporter-logging-1.68.0.jar
+[2026-12-10T05:57:49.589Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-common/1.68.0/opentelemetry-common-1.68.0.jar (6.2 kB at 7.9 kB/s)
+[2026-12-10T05:57:49.589Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk-common/1.68.0/opentelemetry-sdk-common-1.68.0.jar
+[2026-12-10T05:57:49.589Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-exporter-logging/1.68.0/opentelemetry-exporter-logging-1.68.0.jar (18 kB at 22 kB/s)
+[2026-12-10T05:57:49.589Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk-extension-autoconfigure-spi/1.68.0/opentelemetry-sdk-extension-autoconfigure-spi-1.68.0.jar
+[2026-12-10T05:57:49.839Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk-common/1.68.0/opentelemetry-sdk-common-1.68.0.jar (105 kB at 126 kB/s)
+[2026-12-10T05:57:49.839Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk-extension-autoconfigure/1.68.0/opentelemetry-sdk-extension-autoconfigure-1.68.0.jar
+[2026-12-10T05:57:49.839Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk-extension-autoconfigure-spi/1.68.0/opentelemetry-sdk-extension-autoconfigure-spi-1.68.0.jar (21 kB at 24 kB/s)
+[2026-12-10T05:57:49.839Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk-trace/1.68.0/opentelemetry-sdk-trace-1.68.0.jar
+[2026-12-10T05:57:49.839Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-remote-driver/4.54.0/selenium-remote-driver-4.54.0.jar (1.3 MB at 1.5 MB/s)
+[2026-12-10T05:57:49.839Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk/1.68.0/opentelemetry-sdk-1.68.0.jar
+[2026-12-10T05:57:49.839Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk-extension-autoconfigure/1.68.0/opentelemetry-sdk-extension-autoconfigure-1.68.0.jar (59 kB at 68 kB/s)
+[2026-12-10T05:57:49.839Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk-metrics/1.68.0/opentelemetry-sdk-metrics-1.68.0.jar
+[2026-12-10T05:57:49.839Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk/1.68.0/opentelemetry-sdk-1.68.0.jar (14 kB at 15 kB/s)
+[2026-12-10T05:57:49.839Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk-logs/1.68.0/opentelemetry-sdk-logs-1.68.0.jar
+[2026-12-10T05:57:49.839Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk-trace/1.68.0/opentelemetry-sdk-trace-1.68.0.jar (147 kB at 160 kB/s)
+[2026-12-10T05:57:49.839Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/net/bytebuddy/byte-buddy/1.18.17/byte-buddy-1.18.17.jar
+[2026-12-10T05:57:49.839Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk-logs/1.68.0/opentelemetry-sdk-logs-1.68.0.jar (70 kB at 72 kB/s)
+[2026-12-10T05:57:49.839Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/jetbrains/annotations/26.1.0/annotations-26.1.0.jar
+[2026-12-10T05:57:49.839Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/opentelemetry/opentelemetry-sdk-metrics/1.68.0/opentelemetry-sdk-metrics-1.68.0.jar (371 kB at 369 kB/s)
+[2026-12-10T05:57:49.840Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-http/4.54.0/selenium-http-4.54.0.jar
+[2026-12-10T05:57:49.840Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/jetbrains/annotations/26.1.0/annotations-26.1.0.jar (31 kB at 29 kB/s)
+[2026-12-10T05:57:49.840Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-os/4.54.0/selenium-os-4.54.0.jar
+[2026-12-10T05:57:50.091Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-http/4.54.0/selenium-http-4.54.0.jar (96 kB at 88 kB/s)
+[2026-12-10T05:57:50.091Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-safari-driver/4.54.0/selenium-safari-driver-4.54.0.jar
+[2026-12-10T05:57:50.091Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.jar (3.1 MB at 2.7 MB/s)
+[2026-12-10T05:57:50.091Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-support/4.54.0/selenium-support-4.54.0.jar
+[2026-12-10T05:57:50.091Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-os/4.54.0/selenium-os-4.54.0.jar (17 kB at 15 kB/s)
+[2026-12-10T05:57:50.091Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/testng/testng/7.12.0/testng-7.12.0.jar
+[2026-12-10T05:57:50.091Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-safari-driver/4.54.0/selenium-safari-driver-4.54.0.jar (32 kB at 28 kB/s)
+[2026-12-10T05:57:50.091Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar
+[2026-12-10T05:57:50.091Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar (69 kB at 57 kB/s)
+[2026-12-10T05:57:50.091Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/jcommander/jcommander/1.83/jcommander-1.83.jar
+[2026-12-10T05:57:50.091Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-support/4.54.0/selenium-support-4.54.0.jar (184 kB at 151 kB/s)
+[2026-12-10T05:57:50.091Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/webjars/jquery/3.7.1/jquery-3.7.1.jar
+[2026-12-10T05:57:50.091Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/jcommander/jcommander/1.83/jcommander-1.83.jar (90 kB at 69 kB/s)
+[2026-12-10T05:57:50.091Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar
+[2026-12-10T05:57:50.342Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/webjars/jquery/3.7.1/jquery-3.7.1.jar (308 kB at 231 kB/s)
+[2026-12-10T05:57:50.342Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/reactivex/rxjava3/rxjava/3.1.6/rxjava-3.1.6.jar
+[2026-12-10T05:57:50.342Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/testng/testng/7.12.0/testng-7.12.0.jar (993 kB at 670 kB/s)
+[2026-12-10T05:57:50.342Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.jar
+[2026-12-10T05:57:50.342Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/seleniumhq/selenium/selenium-manager/4.54.0/selenium-manager-4.54.0.jar (11 MB at 7.3 MB/s)
+[2026-12-10T05:57:50.342Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/freemarker/freemarker/2.3.32/freemarker-2.3.32.jar
+[2026-12-10T05:57:50.342Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.jar (12 kB at 7.4 kB/s)
+[2026-12-10T05:57:50.342Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/projectlombok/lombok/1.18.26/lombok-1.18.26.jar
+[2026-12-10T05:57:50.894Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/aventstack/extentreports/5.1.2/extentreports-5.1.2.jar (1.0 MB at 554 kB/s)
+[2026-12-10T05:57:50.894Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar
+[2026-12-10T05:57:50.894Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/reactivex/rxjava3/rxjava/3.1.6/rxjava-3.1.6.jar (2.7 MB at 1.4 MB/s)
+[2026-12-10T05:57:50.894Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.jar
+[2026-12-10T05:57:50.894Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/freemarker/freemarker/2.3.32/freemarker-2.3.32.jar (1.7 MB at 923 kB/s)
+[2026-12-10T05:57:50.894Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-core/2.26.1/log4j-core-2.26.1.jar
+[2026-12-10T05:57:50.894Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.jar (351 kB at 181 kB/s)
+[2026-12-10T05:57:50.894Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.23.0/jackson-databind-2.23.0.jar
+[2026-12-10T05:57:50.894Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar (283 kB at 143 kB/s)
+[2026-12-10T05:57:50.894Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.23/jackson-annotations-2.23.jar
+[2026-12-10T05:57:50.894Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.23/jackson-annotations-2.23.jar (84 kB at 41 kB/s)
+[2026-12-10T05:57:50.894Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.23.0/jackson-core-2.23.0.jar
+[2026-12-10T05:57:50.894Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/net/bytebuddy/byte-buddy/1.18.17/byte-buddy-1.18.17.jar (4.7 MB at 2.2 MB/s)
+[2026-12-10T05:57:51.146Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/projectlombok/lombok/1.18.26/lombok-1.18.26.jar (2.0 MB at 923 kB/s)
+[2026-12-10T05:57:51.146Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-core/2.26.1/log4j-core-2.26.1.jar (2.0 MB at 937 kB/s)
+[2026-12-10T05:57:51.146Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.23.0/jackson-databind-2.23.0.jar (1.7 MB at 763 kB/s)
+[2026-12-10T05:57:51.146Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.23.0/jackson-core-2.23.0.jar (604 kB at 263 kB/s)
+[2026-12-10T05:57:51.146Z] [INFO] 
+[2026-12-10T05:57:51.146Z] [INFO] --- resources:3.4.0:resources (default-resources) @ nexustrade-selenium ---
+[2026-12-10T05:57:51.146Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-filtering/3.4.0/maven-filtering-3.4.0.pom
+[2026-12-10T05:57:51.146Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-filtering/3.4.0/maven-filtering-3.4.0.pom (6.5 kB at 209 kB/s)
+[2026-12-10T05:57:51.146Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-shared-components/43/maven-shared-components-43.pom
+[2026-12-10T05:57:51.146Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-shared-components/43/maven-shared-components-43.pom (3.8 kB at 151 kB/s)
+[2026-12-10T05:57:51.146Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/43/maven-parent-43.pom
+[2026-12-10T05:57:51.399Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/43/maven-parent-43.pom (50 kB at 1.5 MB/s)
+[2026-12-10T05:57:51.399Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/apache/33/apache-33.pom
+[2026-12-10T05:57:51.399Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/apache/33/apache-33.pom (24 kB at 550 kB/s)
+[2026-12-10T05:57:51.399Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.10.3/junit-bom-5.10.3.pom
+[2026-12-10T05:57:51.399Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.10.3/junit-bom-5.10.3.pom (5.6 kB at 134 kB/s)
+[2026-12-10T05:57:51.399Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/javax/inject/javax.inject/1/javax.inject-1.pom
+[2026-12-10T05:57:51.399Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/javax/inject/javax.inject/1/javax.inject-1.pom (612 B at 24 kB/s)
+[2026-12-10T05:57:51.399Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.pom
+[2026-12-10T05:57:51.399Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.pom (2.7 kB at 91 kB/s)
+[2026-12-10T05:57:51.399Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-parent/1.7.36/slf4j-parent-1.7.36.pom
+[2026-12-10T05:57:51.399Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-parent/1.7.36/slf4j-parent-1.7.36.pom (14 kB at 470 kB/s)
+[2026-12-10T05:57:51.399Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/sonatype/plexus/plexus-build-api/0.0.7/plexus-build-api-0.0.7.pom
+[2026-12-10T05:57:51.399Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/sonatype/plexus/plexus-build-api/0.0.7/plexus-build-api-0.0.7.pom (3.2 kB at 92 kB/s)
+[2026-12-10T05:57:51.399Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/sonatype/spice/spice-parent/15/spice-parent-15.pom
+[2026-12-10T05:57:51.651Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/sonatype/spice/spice-parent/15/spice-parent-15.pom (8.4 kB at 380 kB/s)
+[2026-12-10T05:57:51.651Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/sonatype/forge/forge-parent/5/forge-parent-5.pom
+[2026-12-10T05:57:51.651Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/sonatype/forge/forge-parent/5/forge-parent-5.pom (8.4 kB at 299 kB/s)
+[2026-12-10T05:57:51.651Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.0.2/plexus-utils-4.0.2.pom
+[2026-12-10T05:57:51.651Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.0.2/plexus-utils-4.0.2.pom (13 kB at 474 kB/s)
+[2026-12-10T05:57:51.651Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-xml/3.0.1/plexus-xml-3.0.1.pom
+[2026-12-10T05:57:51.651Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-xml/3.0.1/plexus-xml-3.0.1.pom (3.7 kB at 154 kB/s)
+[2026-12-10T05:57:51.651Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/18/plexus-18.pom
+[2026-12-10T05:57:51.651Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/18/plexus-18.pom (29 kB at 750 kB/s)
+[2026-12-10T05:57:51.651Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.10.2/junit-bom-5.10.2.pom
+[2026-12-10T05:57:51.651Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.10.2/junit-bom-5.10.2.pom (5.6 kB at 217 kB/s)
+[2026-12-10T05:57:51.651Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-interpolation/1.27/plexus-interpolation-1.27.pom
+[2026-12-10T05:57:51.651Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-interpolation/1.27/plexus-interpolation-1.27.pom (3.0 kB at 97 kB/s)
+[2026-12-10T05:57:51.651Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/16/plexus-16.pom
+[2026-12-10T05:57:51.651Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/16/plexus-16.pom (28 kB at 1.1 MB/s)
+[2026-12-10T05:57:51.651Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.10.1/junit-bom-5.10.1.pom
+[2026-12-10T05:57:51.903Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.10.1/junit-bom-5.10.1.pom (5.6 kB at 188 kB/s)
+[2026-12-10T05:57:51.903Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.pom
+[2026-12-10T05:57:51.903Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.pom (20 kB at 727 kB/s)
+[2026-12-10T05:57:51.903Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/69/commons-parent-69.pom
+[2026-12-10T05:57:51.903Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/69/commons-parent-69.pom (77 kB at 2.0 MB/s)
+[2026-12-10T05:57:51.903Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/apache/31/apache-31.pom
+[2026-12-10T05:57:51.903Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/apache/31/apache-31.pom (24 kB at 619 kB/s)
+[2026-12-10T05:57:51.903Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.16.0/commons-lang3-3.16.0.pom
+[2026-12-10T05:57:51.903Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.16.0/commons-lang3-3.16.0.pom (31 kB at 1.1 MB/s)
+[2026-12-10T05:57:51.903Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/72/commons-parent-72.pom
+[2026-12-10T05:57:51.903Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/72/commons-parent-72.pom (78 kB at 2.1 MB/s)
+[2026-12-10T05:57:51.903Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.11.0-M2/junit-bom-5.11.0-M2.pom
+[2026-12-10T05:57:51.903Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.11.0-M2/junit-bom-5.11.0-M2.pom (5.7 kB at 190 kB/s)
+[2026-12-10T05:57:51.903Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.20.0/commons-lang3-3.20.0.pom
+[2026-12-10T05:57:52.154Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.20.0/commons-lang3-3.20.0.pom (33 kB at 708 kB/s)
+[2026-12-10T05:57:52.154Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/92/commons-parent-92.pom
+[2026-12-10T05:57:52.154Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/92/commons-parent-92.pom (80 kB at 2.1 MB/s)
+[2026-12-10T05:57:52.154Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-filtering/3.4.0/maven-filtering-3.4.0.jar
+[2026-12-10T05:57:52.154Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-filtering/3.4.0/maven-filtering-3.4.0.jar (56 kB at 1.6 MB/s)
+[2026-12-10T05:57:52.154Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar
+[2026-12-10T05:57:52.154Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/sonatype/plexus/plexus-build-api/0.0.7/plexus-build-api-0.0.7.jar
+[2026-12-10T05:57:52.154Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.0.2/plexus-utils-4.0.2.jar
+[2026-12-10T05:57:52.154Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-xml/3.0.1/plexus-xml-3.0.1.jar
+[2026-12-10T05:57:52.154Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-interpolation/1.27/plexus-interpolation-1.27.jar
+[2026-12-10T05:57:52.154Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/sonatype/plexus/plexus-build-api/0.0.7/plexus-build-api-0.0.7.jar (8.5 kB at 249 kB/s)
+[2026-12-10T05:57:52.154Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.jar
+[2026-12-10T05:57:52.154Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar (41 kB at 956 kB/s)
+[2026-12-10T05:57:52.154Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-interpolation/1.27/plexus-interpolation-1.27.jar (86 kB at 2.0 MB/s)
+[2026-12-10T05:57:52.154Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.20.0/commons-lang3-3.20.0.jar
+[2026-12-10T05:57:52.154Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/javax/inject/javax.inject/1/javax.inject-1.jar
+[2026-12-10T05:57:52.154Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.0.2/plexus-utils-4.0.2.jar (193 kB at 4.0 MB/s)
+[2026-12-10T05:57:52.154Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-xml/3.0.1/plexus-xml-3.0.1.jar (94 kB at 1.7 MB/s)
+[2026-12-10T05:57:52.154Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/javax/inject/javax.inject/1/javax.inject-1.jar (2.5 kB at 35 kB/s)
+[2026-12-10T05:57:52.155Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.jar (509 kB at 4.0 MB/s)
+[2026-12-10T05:57:52.405Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.20.0/commons-lang3-3.20.0.jar (714 kB at 3.2 MB/s)
+[2026-12-10T05:57:52.405Z] [INFO] skip non existing resourceDirectory /var/jenkins_home/workspace/nexustrade/selenium-java/src/main/resources
+[2026-12-10T05:57:52.405Z] [INFO] 
+[2026-12-10T05:57:52.405Z] [INFO] --- compiler:3.16.0:compile (default-compile) @ nexustrade-selenium ---
+[2026-12-10T05:57:52.405Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.10.1/asm-9.10.1.pom
+[2026-12-10T05:57:52.405Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.10.1/asm-9.10.1.pom (2.4 kB at 91 kB/s)
+[2026-12-10T05:57:52.405Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/ow2/ow2/1.5.1/ow2-1.5.1.pom
+[2026-12-10T05:57:52.405Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/ow2/ow2/1.5.1/ow2-1.5.1.pom (11 kB at 332 kB/s)
+[2026-12-10T05:57:52.405Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-shared-utils/3.4.2/maven-shared-utils-3.4.2.pom
+[2026-12-10T05:57:52.405Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-shared-utils/3.4.2/maven-shared-utils-3.4.2.pom (5.9 kB at 184 kB/s)
+[2026-12-10T05:57:52.405Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-shared-components/39/maven-shared-components-39.pom
+[2026-12-10T05:57:52.405Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-shared-components/39/maven-shared-components-39.pom (3.2 kB at 134 kB/s)
+[2026-12-10T05:57:52.405Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/39/maven-parent-39.pom
+[2026-12-10T05:57:52.657Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/39/maven-parent-39.pom (48 kB at 1.3 MB/s)
+[2026-12-10T05:57:52.657Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/apache/29/apache-29.pom
+[2026-12-10T05:57:52.657Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/apache/29/apache-29.pom (21 kB at 609 kB/s)
+[2026-12-10T05:57:52.657Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/commons-io/commons-io/2.11.0/commons-io-2.11.0.pom
+[2026-12-10T05:57:52.657Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/commons-io/commons-io/2.11.0/commons-io-2.11.0.pom (20 kB at 705 kB/s)
+[2026-12-10T05:57:52.657Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/52/commons-parent-52.pom
+[2026-12-10T05:57:52.657Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/52/commons-parent-52.pom (79 kB at 2.3 MB/s)
+[2026-12-10T05:57:52.657Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/apache/23/apache-23.pom
+[2026-12-10T05:57:52.657Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/apache/23/apache-23.pom (18 kB at 737 kB/s)
+[2026-12-10T05:57:52.657Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.7.2/junit-bom-5.7.2.pom
+[2026-12-10T05:57:52.657Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.7.2/junit-bom-5.7.2.pom (5.1 kB at 170 kB/s)
+[2026-12-10T05:57:52.657Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/commons-io/commons-io/2.22.0/commons-io-2.22.0.pom
+[2026-12-10T05:57:52.657Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/commons-io/commons-io/2.22.0/commons-io-2.22.0.pom (20 kB at 676 kB/s)
+[2026-12-10T05:57:52.657Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/98/commons-parent-98.pom
+[2026-12-10T05:57:52.910Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/98/commons-parent-98.pom (80 kB at 2.3 MB/s)
+[2026-12-10T05:57:52.910Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.14.2/junit-bom-5.14.2.pom
+[2026-12-10T05:57:52.910Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.14.2/junit-bom-5.14.2.pom (5.7 kB at 218 kB/s)
+[2026-12-10T05:57:52.910Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-shared-incremental/1.1/maven-shared-incremental-1.1.pom
+[2026-12-10T05:57:52.910Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-shared-incremental/1.1/maven-shared-incremental-1.1.pom (4.7 kB at 176 kB/s)
+[2026-12-10T05:57:52.910Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-shared-components/19/maven-shared-components-19.pom
+[2026-12-10T05:57:52.910Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-shared-components/19/maven-shared-components-19.pom (6.4 kB at 276 kB/s)
+[2026-12-10T05:57:52.910Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/23/maven-parent-23.pom
+[2026-12-10T05:57:52.910Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/23/maven-parent-23.pom (33 kB at 987 kB/s)
+[2026-12-10T05:57:52.910Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/apache/13/apache-13.pom
+[2026-12-10T05:57:52.910Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/apache/13/apache-13.pom (14 kB at 499 kB/s)
+[2026-12-10T05:57:52.910Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-java/1.6.0/plexus-java-1.6.0.pom
+[2026-12-10T05:57:52.910Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-java/1.6.0/plexus-java-1.6.0.pom (4.1 kB at 186 kB/s)
+[2026-12-10T05:57:52.910Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-languages/1.6.0/plexus-languages-1.6.0.pom
+[2026-12-10T05:57:52.910Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-languages/1.6.0/plexus-languages-1.6.0.pom (3.8 kB at 122 kB/s)
+[2026-12-10T05:57:52.910Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/27/plexus-27.pom
+[2026-12-10T05:57:52.910Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/27/plexus-27.pom (36 kB at 1.5 MB/s)
+[2026-12-10T05:57:52.910Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/github/javaparser/javaparser-core/3.28.2/javaparser-core-3.28.2.pom
+[2026-12-10T05:57:53.160Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/github/javaparser/javaparser-core/3.28.2/javaparser-core-3.28.2.pom (5.0 kB at 156 kB/s)
+[2026-12-10T05:57:53.160Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/github/javaparser/javaparser-parent/3.28.2/javaparser-parent-3.28.2.pom
+[2026-12-10T05:57:53.160Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/github/javaparser/javaparser-parent/3.28.2/javaparser-parent-3.28.2.pom (26 kB at 779 kB/s)
+[2026-12-10T05:57:53.160Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-compiler-api/2.17.0/plexus-compiler-api-2.17.0.pom
+[2026-12-10T05:57:53.160Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-compiler-api/2.17.0/plexus-compiler-api-2.17.0.pom (1.6 kB at 75 kB/s)
+[2026-12-10T05:57:53.160Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-compiler/2.17.0/plexus-compiler-2.17.0.pom
+[2026-12-10T05:57:53.160Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-compiler/2.17.0/plexus-compiler-2.17.0.pom (6.9 kB at 364 kB/s)
+[2026-12-10T05:57:53.160Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.0.3/plexus-utils-4.0.3.pom
+[2026-12-10T05:57:53.160Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.0.3/plexus-utils-4.0.3.pom (6.8 kB at 234 kB/s)
+[2026-12-10T05:57:53.160Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/25/plexus-25.pom
+[2026-12-10T05:57:53.160Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/25/plexus-25.pom (31 kB at 923 kB/s)
+[2026-12-10T05:57:53.160Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.14.1/junit-bom-5.14.1.pom
+[2026-12-10T05:57:53.160Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.14.1/junit-bom-5.14.1.pom (5.7 kB at 236 kB/s)
+[2026-12-10T05:57:53.160Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-compiler-manager/2.17.0/plexus-compiler-manager-2.17.0.pom
+[2026-12-10T05:57:53.160Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-compiler-manager/2.17.0/plexus-compiler-manager-2.17.0.pom (1.8 kB at 61 kB/s)
+[2026-12-10T05:57:53.160Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-compiler-javac/2.17.0/plexus-compiler-javac-2.17.0.pom
+[2026-12-10T05:57:53.411Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-compiler-javac/2.17.0/plexus-compiler-javac-2.17.0.pom (1.6 kB at 61 kB/s)
+[2026-12-10T05:57:53.411Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-compilers/2.17.0/plexus-compilers-2.17.0.pom
+[2026-12-10T05:57:53.411Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-compilers/2.17.0/plexus-compilers-2.17.0.pom (1.3 kB at 51 kB/s)
+[2026-12-10T05:57:53.411Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.10.1/asm-9.10.1.jar
+[2026-12-10T05:57:53.411Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.10.1/asm-9.10.1.jar (126 kB at 2.6 MB/s)
+[2026-12-10T05:57:53.411Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-shared-utils/3.4.2/maven-shared-utils-3.4.2.jar
+[2026-12-10T05:57:53.411Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/commons-io/commons-io/2.22.0/commons-io-2.22.0.jar
+[2026-12-10T05:57:53.411Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-shared-incremental/1.1/maven-shared-incremental-1.1.jar
+[2026-12-10T05:57:53.411Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-java/1.6.0/plexus-java-1.6.0.jar
+[2026-12-10T05:57:53.411Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/github/javaparser/javaparser-core/3.28.2/javaparser-core-3.28.2.jar
+[2026-12-10T05:57:53.411Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-shared-incremental/1.1/maven-shared-incremental-1.1.jar (14 kB at 437 kB/s)
+[2026-12-10T05:57:53.411Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-compiler-api/2.17.0/plexus-compiler-api-2.17.0.jar
+[2026-12-10T05:57:53.411Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-java/1.6.0/plexus-java-1.6.0.jar (58 kB at 1.1 MB/s)
+[2026-12-10T05:57:53.411Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-compiler-manager/2.17.0/plexus-compiler-manager-2.17.0.jar
+[2026-12-10T05:57:53.411Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-shared-utils/3.4.2/maven-shared-utils-3.4.2.jar (151 kB at 2.0 MB/s)
+[2026-12-10T05:57:53.411Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-compiler-javac/2.17.0/plexus-compiler-javac-2.17.0.jar
+[2026-12-10T05:57:53.411Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-compiler-api/2.17.0/plexus-compiler-api-2.17.0.jar (29 kB at 325 kB/s)
+[2026-12-10T05:57:53.411Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.0.3/plexus-utils-4.0.3.jar
+[2026-12-10T05:57:53.411Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-compiler-manager/2.17.0/plexus-compiler-manager-2.17.0.jar (5.4 kB at 51 kB/s)
+[2026-12-10T05:57:53.411Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/commons-io/commons-io/2.22.0/commons-io-2.22.0.jar (609 kB at 5.7 MB/s)
+[2026-12-10T05:57:53.411Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-compiler-javac/2.17.0/plexus-compiler-javac-2.17.0.jar (31 kB at 290 kB/s)
+[2026-12-10T05:57:53.411Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.0.3/plexus-utils-4.0.3.jar (193 kB at 1.3 MB/s)
+[2026-12-10T05:57:53.411Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/github/javaparser/javaparser-core/3.28.2/javaparser-core-3.28.2.jar (1.5 MB at 9.5 MB/s)
+[2026-12-10T05:57:53.662Z] [INFO] Recompiling the module because of changed source code.
+[2026-12-10T05:57:53.662Z] [INFO] Compiling 16 source files with javac [debug release 17] to target/classes
+[2026-12-10T05:57:54.215Z] [INFO] Annotation processing is enabled because one or more processors were found
+[2026-12-10T05:57:54.215Z]   on the class path. A future release of javac may disable annotation processing
+[2026-12-10T05:57:54.215Z]   unless at least one processor is specified by name (-processor), or a search
+[2026-12-10T05:57:54.215Z]   path is specified (--processor-path, --processor-module-path), or annotation
+[2026-12-10T05:57:54.215Z]   processing is enabled explicitly (-proc:only, -proc:full).
+[2026-12-10T05:57:54.215Z]   Use -Xlint:-options to suppress this message.
+[2026-12-10T05:57:54.215Z]   Use -proc:none to disable annotation processing.
+[2026-12-10T05:57:54.215Z] [INFO] 
+[2026-12-10T05:57:54.215Z] [INFO] --- resources:3.4.0:testResources (default-testResources) @ nexustrade-selenium ---
+[2026-12-10T05:57:54.215Z] [INFO] Copying 2 resources from src/test/resources to target/test-classes
+[2026-12-10T05:57:54.215Z] [INFO] 
+[2026-12-10T05:57:54.215Z] [INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ nexustrade-selenium ---
+[2026-12-10T05:57:54.215Z] [INFO] Recompiling the module because of changed dependency.
+[2026-12-10T05:57:54.215Z] [INFO] Compiling 10 source files with javac [debug release 17] to target/test-classes
+[2026-12-10T05:57:54.467Z] [INFO] Annotation processing is enabled because one or more processors were found
+[2026-12-10T05:57:54.467Z]   on the class path. A future release of javac may disable annotation processing
+[2026-12-10T05:57:54.467Z]   unless at least one processor is specified by name (-processor), or a search
+[2026-12-10T05:57:54.467Z]   path is specified (--processor-path, --processor-module-path), or annotation
+[2026-12-10T05:57:54.467Z]   processing is enabled explicitly (-proc:only, -proc:full).
+[2026-12-10T05:57:54.467Z]   Use -Xlint:-options to suppress this message.
+[2026-12-10T05:57:54.467Z]   Use -proc:none to disable annotation processing.
+[2026-12-10T05:57:54.467Z] [INFO] 
+[2026-12-10T05:57:54.467Z] [INFO] --- surefire:3.5.6:test (default-test) @ nexustrade-selenium ---
+[2026-12-10T05:57:54.467Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-api/3.5.6/surefire-api-3.5.6.pom
+[2026-12-10T05:57:54.467Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-api/3.5.6/surefire-api-3.5.6.pom (3.7 kB at 119 kB/s)
+[2026-12-10T05:57:54.467Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-logger-api/3.5.6/surefire-logger-api-3.5.6.pom
+[2026-12-10T05:57:54.467Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-logger-api/3.5.6/surefire-logger-api-3.5.6.pom (3.5 kB at 140 kB/s)
+[2026-12-10T05:57:54.467Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-shared-utils/3.5.6/surefire-shared-utils-3.5.6.pom
+[2026-12-10T05:57:54.467Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-shared-utils/3.5.6/surefire-shared-utils-3.5.6.pom (4.0 kB at 141 kB/s)
+[2026-12-10T05:57:54.467Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-extensions-api/3.5.6/surefire-extensions-api-3.5.6.pom
+[2026-12-10T05:57:54.467Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-extensions-api/3.5.6/surefire-extensions-api-3.5.6.pom (3.6 kB at 143 kB/s)
+[2026-12-10T05:57:54.467Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/maven-surefire-common/3.5.6/maven-surefire-common-3.5.6.pom
+[2026-12-10T05:57:54.467Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/maven-surefire-common/3.5.6/maven-surefire-common-3.5.6.pom (7.3 kB at 280 kB/s)
+[2026-12-10T05:57:54.467Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-booter/3.5.6/surefire-booter-3.5.6.pom
+[2026-12-10T05:57:54.467Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-booter/3.5.6/surefire-booter-3.5.6.pom (5.1 kB at 131 kB/s)
+[2026-12-10T05:57:54.467Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-extensions-spi/3.5.6/surefire-extensions-spi-3.5.6.pom
+[2026-12-10T05:57:54.719Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-extensions-spi/3.5.6/surefire-extensions-spi-3.5.6.pom (1.7 kB at 38 kB/s)
+[2026-12-10T05:57:54.719Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-util/1.4.1/maven-resolver-util-1.4.1.pom
+[2026-12-10T05:57:54.719Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-util/1.4.1/maven-resolver-util-1.4.1.pom (2.8 kB at 108 kB/s)
+[2026-12-10T05:57:54.719Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver/1.4.1/maven-resolver-1.4.1.pom
+[2026-12-10T05:57:54.719Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver/1.4.1/maven-resolver-1.4.1.pom (18 kB at 699 kB/s)
+[2026-12-10T05:57:54.719Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/33/maven-parent-33.pom
+[2026-12-10T05:57:54.719Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/33/maven-parent-33.pom (44 kB at 1.4 MB/s)
+[2026-12-10T05:57:54.719Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/apache/21/apache-21.pom
+[2026-12-10T05:57:54.719Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/apache/21/apache-21.pom (17 kB at 684 kB/s)
+[2026-12-10T05:57:54.719Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-api/1.4.1/maven-resolver-api-1.4.1.pom
+[2026-12-10T05:57:54.719Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-api/1.4.1/maven-resolver-api-1.4.1.pom (2.6 kB at 105 kB/s)
+[2026-12-10T05:57:54.719Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-common-artifact-filters/3.4.0/maven-common-artifact-filters-3.4.0.pom
+[2026-12-10T05:57:54.719Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-common-artifact-filters/3.4.0/maven-common-artifact-filters-3.4.0.pom (5.4 kB at 192 kB/s)
+[2026-12-10T05:57:54.719Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-shared-components/42/maven-shared-components-42.pom
+[2026-12-10T05:57:54.719Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-shared-components/42/maven-shared-components-42.pom (3.8 kB at 130 kB/s)
+[2026-12-10T05:57:54.719Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/42/maven-parent-42.pom
+[2026-12-10T05:57:54.969Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/42/maven-parent-42.pom (50 kB at 1.7 MB/s)
+[2026-12-10T05:57:54.969Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/apache/32/apache-32.pom
+[2026-12-10T05:57:54.969Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/apache/32/apache-32.pom (24 kB at 930 kB/s)
+[2026-12-10T05:57:54.969Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-java/1.5.2/plexus-java-1.5.2.pom
+[2026-12-10T05:57:54.969Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-java/1.5.2/plexus-java-1.5.2.pom (4.1 kB at 132 kB/s)
+[2026-12-10T05:57:54.969Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-languages/1.5.2/plexus-languages-1.5.2.pom
+[2026-12-10T05:57:54.969Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-languages/1.5.2/plexus-languages-1.5.2.pom (3.9 kB at 154 kB/s)
+[2026-12-10T05:57:54.969Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/24/plexus-24.pom
+[2026-12-10T05:57:54.969Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/24/plexus-24.pom (31 kB at 1.0 MB/s)
+[2026-12-10T05:57:54.969Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9.1/asm-9.9.1.pom
+[2026-12-10T05:57:54.969Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9.1/asm-9.9.1.pom (2.4 kB at 113 kB/s)
+[2026-12-10T05:57:54.969Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/thoughtworks/qdox/qdox/2.2.0/qdox-2.2.0.pom
+[2026-12-10T05:57:54.969Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/thoughtworks/qdox/qdox/2.2.0/qdox-2.2.0.pom (18 kB at 588 kB/s)
+[2026-12-10T05:57:54.969Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-api/3.5.6/surefire-api-3.5.6.jar
+[2026-12-10T05:57:54.969Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-api/3.5.6/surefire-api-3.5.6.jar (174 kB at 4.2 MB/s)
+[2026-12-10T05:57:54.969Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-shared-utils/3.5.6/surefire-shared-utils-3.5.6.jar
+[2026-12-10T05:57:54.969Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-extensions-api/3.5.6/surefire-extensions-api-3.5.6.jar
+[2026-12-10T05:57:54.969Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-logger-api/3.5.6/surefire-logger-api-3.5.6.jar
+[2026-12-10T05:57:54.969Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/maven-surefire-common/3.5.6/maven-surefire-common-3.5.6.jar
+[2026-12-10T05:57:54.969Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-booter/3.5.6/surefire-booter-3.5.6.jar
+[2026-12-10T05:57:55.224Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-extensions-api/3.5.6/surefire-extensions-api-3.5.6.jar (26 kB at 889 kB/s)
+[2026-12-10T05:57:55.224Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-extensions-spi/3.5.6/surefire-extensions-spi-3.5.6.jar
+[2026-12-10T05:57:55.224Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-logger-api/3.5.6/surefire-logger-api-3.5.6.jar (14 kB at 387 kB/s)
+[2026-12-10T05:57:55.224Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-util/1.4.1/maven-resolver-util-1.4.1.jar
+[2026-12-10T05:57:55.224Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-extensions-spi/3.5.6/surefire-extensions-spi-3.5.6.jar (8.2 kB at 144 kB/s)
+[2026-12-10T05:57:55.224Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-api/1.4.1/maven-resolver-api-1.4.1.jar
+[2026-12-10T05:57:55.224Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-booter/3.5.6/surefire-booter-3.5.6.jar (123 kB at 1.9 MB/s)
+[2026-12-10T05:57:55.224Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-common-artifact-filters/3.4.0/maven-common-artifact-filters-3.4.0.jar
+[2026-12-10T05:57:55.224Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/maven-surefire-common/3.5.6/maven-surefire-common-3.5.6.jar (317 kB at 4.1 MB/s)
+[2026-12-10T05:57:55.224Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-java/1.5.2/plexus-java-1.5.2.jar
+[2026-12-10T05:57:55.224Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-util/1.4.1/maven-resolver-util-1.4.1.jar (168 kB at 2.0 MB/s)
+[2026-12-10T05:57:55.224Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9.1/asm-9.9.1.jar
+[2026-12-10T05:57:55.224Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-java/1.5.2/plexus-java-1.5.2.jar (57 kB at 466 kB/s)
+[2026-12-10T05:57:55.224Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/thoughtworks/qdox/qdox/2.2.0/qdox-2.2.0.jar
+[2026-12-10T05:57:55.224Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/shared/maven-common-artifact-filters/3.4.0/maven-common-artifact-filters-3.4.0.jar (58 kB at 468 kB/s)
+[2026-12-10T05:57:55.224Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-api/1.4.1/maven-resolver-api-1.4.1.jar (149 kB at 1.2 MB/s)
+[2026-12-10T05:57:55.224Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9.1/asm-9.9.1.jar (126 kB at 756 kB/s)
+[2026-12-10T05:57:55.224Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/thoughtworks/qdox/qdox/2.2.0/qdox-2.2.0.jar (353 kB at 1.8 MB/s)
+[2026-12-10T05:57:55.474Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-shared-utils/3.5.6/surefire-shared-utils-3.5.6.jar (3.0 MB at 10 MB/s)
+[2026-12-10T05:57:55.474Z] [INFO] Using auto detected provider org.apache.maven.surefire.testng.TestNGProvider
+[2026-12-10T05:57:55.474Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-testng/3.5.6/surefire-testng-3.5.6.pom
+[2026-12-10T05:57:55.474Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-testng/3.5.6/surefire-testng-3.5.6.pom (3.9 kB at 143 kB/s)
+[2026-12-10T05:57:55.474Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-providers/3.5.6/surefire-providers-3.5.6.pom
+[2026-12-10T05:57:55.474Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-providers/3.5.6/surefire-providers-3.5.6.pom (2.5 kB at 115 kB/s)
+[2026-12-10T05:57:55.474Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-java5/3.5.6/common-java5-3.5.6.pom
+[2026-12-10T05:57:55.474Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-java5/3.5.6/common-java5-3.5.6.pom (3.1 kB at 133 kB/s)
+[2026-12-10T05:57:55.474Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-testng-utils/3.5.6/surefire-testng-utils-3.5.6.pom
+[2026-12-10T05:57:55.474Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-testng-utils/3.5.6/surefire-testng-utils-3.5.6.pom (3.1 kB at 130 kB/s)
+[2026-12-10T05:57:55.474Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-grouper/3.5.6/surefire-grouper-3.5.6.pom
+[2026-12-10T05:57:55.474Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-grouper/3.5.6/surefire-grouper-3.5.6.pom (3.7 kB at 141 kB/s)
+[2026-12-10T05:57:55.474Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-testng/3.5.6/surefire-testng-3.5.6.jar
+[2026-12-10T05:57:55.474Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-testng/3.5.6/surefire-testng-3.5.6.jar (47 kB at 1.4 MB/s)
+[2026-12-10T05:57:55.474Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-java5/3.5.6/common-java5-3.5.6.jar
+[2026-12-10T05:57:55.474Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-testng-utils/3.5.6/surefire-testng-utils-3.5.6.jar
+[2026-12-10T05:57:55.474Z] [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-grouper/3.5.6/surefire-grouper-3.5.6.jar
+[2026-12-10T05:57:55.474Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-java5/3.5.6/common-java5-3.5.6.jar (18 kB at 705 kB/s)
+[2026-12-10T05:57:55.474Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-grouper/3.5.6/surefire-grouper-3.5.6.jar (41 kB at 1.4 MB/s)
+[2026-12-10T05:57:55.474Z] [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-testng-utils/3.5.6/surefire-testng-utils-3.5.6.jar (13 kB at 448 kB/s)
+[2026-12-10T05:57:55.474Z] [INFO] 
+[2026-12-10T05:57:55.474Z] [INFO] -------------------------------------------------------
+[2026-12-10T05:57:55.474Z] [INFO]  T E S T S
+[2026-12-10T05:57:55.474Z] [INFO] -------------------------------------------------------
+[2026-12-10T05:57:55.725Z] [INFO] Running TestSuite
+[2026-12-10T05:57:55.725Z] SLF4J(W): No SLF4J providers were found.
+[2026-12-10T05:57:55.725Z] SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+[2026-12-10T05:57:55.725Z] SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+[2026-12-10T05:57:55.977Z] 05:57:55.868 INFO  [] AppServer - Starting backend on http://127.0.0.1:41283 (fresh database in /tmp/nexustrade-selenium-java-1042703218035140998)
+[2026-12-10T05:57:57.322Z] 05:57:57.248 INFO  [] DriverFactory - Chrome started (156.0.8078.129)
+[2026-12-10T05:57:57.323Z] 05:57:57.256 INFO  [TC-01] TestListener - ===== START  TC-01 - Reject login with invalid credentials  [valid-email-wrong-password]
+[2026-12-10T05:57:57.323Z] 05:57:57.260 INFO  [TC-01] steps - STEP  Open the NexusTrade login page
+[2026-12-10T05:57:57.323Z] 05:57:57.261 INFO  [TC-01] LoginPage - open login page
+[2026-12-10T05:57:58.671Z] 05:57:58.317 INFO  [TC-01] steps - STEP  Enter e-mail 'admin@nexustrade.com' and a 12-character password, press Sign in
+[2026-12-10T05:57:58.671Z] 05:57:58.317 INFO  [TC-01] LoginPage - type   [login-email] <- 'admin@nexustrade.com'
+[2026-12-10T05:57:58.671Z] 05:57:58.422 INFO  [TC-01] LoginPage - type   [login-password] <- ********
+[2026-12-10T05:57:58.671Z] 05:57:58.474 INFO  [TC-01] LoginPage - click  [login-submit]
+[2026-12-10T05:57:58.671Z] 05:57:58.516 INFO  [TC-01] steps - STEP  Wait for the error banner
+[2026-12-10T05:57:59.222Z] 05:57:59.039 INFO  [TC-01] steps - NOTE  banner text: 'Invalid email or password'
+[2026-12-10T05:57:59.222Z] 05:57:59.040 INFO  [TC-01] steps - STEP  Verify the user is still on the login page and was NOT signed in
+[2026-12-10T05:57:59.222Z] 05:57:59.055 INFO  [TC-01] steps - STEP  Edit the e-mail field and verify the stale error disappears
+[2026-12-10T05:57:59.222Z] 05:57:59.055 INFO  [TC-01] LoginPage - type   [login-email] <- 'admin@nexustrade.comx'
+[2026-12-10T05:58:01.709Z] 05:58:01.097 INFO  [TC-01] ScreenshotUtil - Screenshot saved: screenshots/PASS_TC01InvalidLoginTest_invalidCredentialsAreRejected_1796882277249.png
+[2026-12-10T05:58:01.709Z] 05:58:01.104 INFO  [TC-01] TestListener - ===== PASS  TC-01 - Reject login with invalid credentials  [valid-email-wrong-password]
+[2026-12-10T05:58:01.709Z] 05:58:01.352 INFO  [] DriverFactory - Chrome started (156.0.8078.129)
+[2026-12-10T05:58:01.709Z] 05:58:01.353 INFO  [TC-01] TestListener - ===== START  TC-01 - Reject login with invalid credentials  [unknown-email]
+[2026-12-10T05:58:01.709Z] 05:58:01.354 INFO  [TC-01] steps - STEP  Open the NexusTrade login page
+[2026-12-10T05:58:01.709Z] 05:58:01.354 INFO  [TC-01] LoginPage - open login page
+[2026-12-10T05:58:03.055Z] 05:58:02.615 INFO  [TC-01] steps - STEP  Enter e-mail 'nobody@nexustrade.com' and a 9-character password, press Sign in
+[2026-12-10T05:58:03.055Z] 05:58:02.615 INFO  [TC-01] LoginPage - type   [login-email] <- 'nobody@nexustrade.com'
+[2026-12-10T05:58:03.055Z] 05:58:02.678 INFO  [TC-01] LoginPage - type   [login-password] <- ********
+[2026-12-10T05:58:03.055Z] 05:58:02.724 INFO  [TC-01] LoginPage - click  [login-submit]
+[2026-12-10T05:58:03.055Z] 05:58:02.757 INFO  [TC-01] steps - STEP  Wait for the error banner
+[2026-12-10T05:58:03.306Z] 05:58:03.279 INFO  [TC-01] steps - NOTE  banner text: 'Invalid email or password'
+[2026-12-10T05:58:03.306Z] 05:58:03.279 INFO  [TC-01] steps - STEP  Verify the user is still on the login page and was NOT signed in
+[2026-12-10T05:58:03.558Z] 05:58:03.292 INFO  [TC-01] steps - STEP  Edit the e-mail field and verify the stale error disappears
+[2026-12-10T05:58:03.558Z] 05:58:03.292 INFO  [TC-01] LoginPage - type   [login-email] <- 'nobody@nexustrade.comx'
+[2026-12-10T05:58:04.903Z] 05:58:04.633 INFO  [TC-01] ScreenshotUtil - Screenshot saved: screenshots/PASS_TC01InvalidLoginTest_invalidCredentialsAreRejected_1796882281352.png
+[2026-12-10T05:58:04.903Z] 05:58:04.633 INFO  [TC-01] TestListener - ===== PASS  TC-01 - Reject login with invalid credentials  [unknown-email]
+[2026-12-10T05:58:04.903Z] 05:58:04.827 INFO  [] DriverFactory - Chrome started (156.0.8078.129)
+[2026-12-10T05:58:04.903Z] 05:58:04.827 INFO  [TC-01] TestListener - ===== START  TC-01 - Reject login with invalid credentials  [password-differs-only-in-case]
+[2026-12-10T05:58:04.903Z] 05:58:04.827 INFO  [TC-01] steps - STEP  Open the NexusTrade login page
+[2026-12-10T05:58:04.903Z] 05:58:04.827 INFO  [TC-01] LoginPage - open login page
+[2026-12-10T05:58:05.816Z] 05:58:05.612 INFO  [TC-01] steps - STEP  Enter e-mail 'admin@nexustrade.com' and a 9-character password, press Sign in
+[2026-12-10T05:58:05.816Z] 05:58:05.612 INFO  [TC-01] LoginPage - type   [login-email] <- 'admin@nexustrade.com'
+[2026-12-10T05:58:05.816Z] 05:58:05.680 INFO  [TC-01] LoginPage - type   [login-password] <- ********
+[2026-12-10T05:58:05.816Z] 05:58:05.730 INFO  [TC-01] LoginPage - click  [login-submit]
+[2026-12-10T05:58:05.816Z] 05:58:05.764 INFO  [TC-01] steps - STEP  Wait for the error banner
+[2026-12-10T05:58:06.368Z] 05:58:06.283 INFO  [TC-01] steps - NOTE  banner text: 'Invalid email or password'
+[2026-12-10T05:58:06.368Z] 05:58:06.284 INFO  [TC-01] steps - STEP  Verify the user is still on the login page and was NOT signed in
+[2026-12-10T05:58:06.368Z] 05:58:06.296 INFO  [TC-01] steps - STEP  Edit the e-mail field and verify the stale error disappears
+[2026-12-10T05:58:06.368Z] 05:58:06.296 INFO  [TC-01] LoginPage - type   [login-email] <- 'admin@nexustrade.comx'
+[2026-12-10T05:58:08.237Z] 05:58:08.125 INFO  [TC-01] ScreenshotUtil - Screenshot saved: screenshots/PASS_TC01InvalidLoginTest_invalidCredentialsAreRejected_1796882284827.png
+[2026-12-10T05:58:08.237Z] 05:58:08.125 INFO  [TC-01] TestListener - ===== PASS  TC-01 - Reject login with invalid credentials  [password-differs-only-in-case]
+[2026-12-10T05:58:08.487Z] 05:58:08.329 INFO  [] DriverFactory - Chrome started (156.0.8078.129)
+[2026-12-10T05:58:08.487Z] 05:58:08.330 INFO  [TC-01] TestListener - ===== START  TC-01 - Reject login with invalid credentials  [another-users-password]
+[2026-12-10T05:58:08.487Z] 05:58:08.330 INFO  [TC-01] steps - STEP  Open the NexusTrade login page
+[2026-12-10T05:58:08.487Z] 05:58:08.330 INFO  [TC-01] LoginPage - open login page
+[2026-12-10T05:58:09.833Z] 05:58:09.632 INFO  [TC-01] steps - STEP  Enter e-mail 'admin@nexustrade.com' and a 10-character password, press Sign in
+[2026-12-10T05:58:09.833Z] 05:58:09.632 INFO  [TC-01] LoginPage - type   [login-email] <- 'admin@nexustrade.com'
+[2026-12-10T05:58:09.833Z] 05:58:09.691 INFO  [TC-01] LoginPage - type   [login-password] <- ********
+[2026-12-10T05:58:09.833Z] 05:58:09.735 INFO  [TC-01] LoginPage - click  [login-submit]
+[2026-12-10T05:58:10.084Z] 05:58:09.767 INFO  [TC-01] steps - STEP  Wait for the error banner
+[2026-12-10T05:58:10.636Z] 05:58:10.287 INFO  [TC-01] steps - NOTE  banner text: 'Invalid email or password'
+[2026-12-10T05:58:10.636Z] 05:58:10.287 INFO  [TC-01] steps - STEP  Verify the user is still on the login page and was NOT signed in
+[2026-12-10T05:58:10.636Z] 05:58:10.300 INFO  [TC-01] steps - STEP  Edit the e-mail field and verify the stale error disappears
+[2026-12-10T05:58:10.636Z] 05:58:10.300 INFO  [TC-01] LoginPage - type   [login-email] <- 'admin@nexustrade.comx'
+[2026-12-10T05:58:11.982Z] 05:58:11.541 INFO  [TC-01] ScreenshotUtil - Screenshot saved: screenshots/PASS_TC01InvalidLoginTest_invalidCredentialsAreRejected_1796882288329.png
+[2026-12-10T05:58:11.982Z] 05:58:11.541 INFO  [TC-01] TestListener - ===== PASS  TC-01 - Reject login with invalid credentials  [another-users-password]
+[2026-12-10T05:58:11.982Z] 05:58:11.739 INFO  [] DriverFactory - Chrome started (156.0.8078.129)
+[2026-12-10T05:58:11.982Z] 05:58:11.739 INFO  [TC-02] TestListener - ===== START  TC-02 - Sign in and open dashboard  [typed-credentials]
+[2026-12-10T05:58:11.982Z] 05:58:11.739 INFO  [TC-02] steps - STEP  Open the NexusTrade login page
+[2026-12-10T05:58:11.982Z] 05:58:11.740 INFO  [TC-02] LoginPage - open login page
+[2026-12-10T05:58:13.328Z] 05:58:12.957 INFO  [TC-02] steps - STEP  Type e-mail 'admin@nexustrade.com' and the admin password, press Sign in
+[2026-12-10T05:58:13.328Z] 05:58:12.957 INFO  [TC-02] LoginPage - type   [login-email] <- 'admin@nexustrade.com'
+[2026-12-10T05:58:13.328Z] 05:58:13.016 INFO  [TC-02] LoginPage - type   [login-password] <- ********
+[2026-12-10T05:58:13.328Z] 05:58:13.059 INFO  [TC-02] LoginPage - click  [login-submit]
+[2026-12-10T05:58:13.328Z] 05:58:13.091 INFO  [TC-02] steps - STEP  Wait for the dashboard to render
+[2026-12-10T05:58:15.817Z] 05:58:15.464 INFO  [TC-02] steps - STEP  Verify greeting, identity and navigation
+[2026-12-10T05:58:15.817Z] 05:58:15.503 INFO  [TC-02] steps - NOTE  heading: 'Good morning, Alex', user: 'Alex Morgan' (admin)
+[2026-12-10T05:58:15.817Z] 05:58:15.538 INFO  [TC-02] steps - STEP  Verify the KPI cards settle on the account's real balance (they count up on load, so wait for the final value)
+[2026-12-10T05:58:16.370Z] 05:58:16.159 INFO  [TC-02] steps - NOTE  equity ₹10,00,000.00 | cash ₹10,00,000.00
+[2026-12-10T05:58:16.370Z] 05:58:16.159 INFO  [TC-02] steps - STEP  Verify the engine is reported LIVE
+[2026-12-10T05:58:16.370Z] 05:58:16.175 INFO  [TC-02] steps - STEP  Verify a session token was stored and the console is free of JavaScript errors
+[2026-12-10T05:58:17.716Z] 05:58:17.306 INFO  [TC-02] ScreenshotUtil - Screenshot saved: screenshots/PASS_TC02SignInDashboardTest_signInOpensDashboard_1796882291739.png
+[2026-12-10T05:58:17.716Z] 05:58:17.307 INFO  [TC-02] TestListener - ===== PASS  TC-02 - Sign in and open dashboard  [typed-credentials]
+[2026-12-10T05:58:17.716Z] 05:58:17.507 INFO  [] DriverFactory - Chrome started (156.0.8078.129)
+[2026-12-10T05:58:17.716Z] 05:58:17.507 INFO  [TC-02] TestListener - ===== START  TC-02 - Sign in and open dashboard  [demo-account-button]
+[2026-12-10T05:58:17.716Z] 05:58:17.508 INFO  [TC-02] steps - STEP  Open the NexusTrade login page
+[2026-12-10T05:58:17.716Z] 05:58:17.508 INFO  [TC-02] LoginPage - open login page
+[2026-12-10T05:58:19.062Z] 05:58:18.739 INFO  [TC-02] steps - STEP  Click the 'Admin' demo-account shortcut, then Sign in
+[2026-12-10T05:58:19.062Z] 05:58:18.739 INFO  [TC-02] LoginPage - click  [demo-admin]
+[2026-12-10T05:58:19.062Z] 05:58:18.778 INFO  [TC-02] LoginPage - click  [login-submit]
+[2026-12-10T05:58:19.062Z] 05:58:18.816 INFO  [TC-02] steps - STEP  Wait for the dashboard to render
+[2026-12-10T05:58:21.548Z] 05:58:21.247 INFO  [TC-02] steps - STEP  Verify greeting, identity and navigation
+[2026-12-10T05:58:21.548Z] 05:58:21.283 INFO  [TC-02] steps - NOTE  heading: 'Good morning, Alex', user: 'Alex Morgan' (admin)
+[2026-12-10T05:58:21.548Z] 05:58:21.316 INFO  [TC-02] steps - STEP  Verify the KPI cards settle on the account's real balance (they count up on load, so wait for the final value)
+[2026-12-10T05:58:21.548Z] 05:58:21.390 INFO  [TC-02] steps - NOTE  equity ₹10,00,000.00 | cash ₹10,00,000.00
+[2026-12-10T05:58:21.548Z] 05:58:21.390 INFO  [TC-02] steps - STEP  Verify the engine is reported LIVE
+[2026-12-10T05:58:21.548Z] 05:58:21.399 INFO  [TC-02] steps - STEP  Verify a session token was stored and the console is free of JavaScript errors
+[2026-12-10T05:58:23.413Z] 05:58:23.003 INFO  [TC-02] ScreenshotUtil - Screenshot saved: screenshots/PASS_TC02SignInDashboardTest_signInOpensDashboard_1796882297507.png
+[2026-12-10T05:58:23.413Z] 05:58:23.003 INFO  [TC-02] TestListener - ===== PASS  TC-02 - Sign in and open dashboard  [demo-account-button]
+[2026-12-10T05:58:23.413Z] 05:58:23.198 INFO  [] DriverFactory - Chrome started (156.0.8078.129)
+[2026-12-10T05:58:23.413Z] 05:58:23.198 INFO  [TC-03] TestListener - ===== START  TC-03 - Add a new employee
+[2026-12-10T05:58:23.413Z] 05:58:23.199 INFO  [TC-03] steps - STEP  Sign in as admin (pre-authenticated) and open the Employees page
+[2026-12-10T05:58:26.647Z] 05:58:26.441 INFO  [TC-03] DashboardPage - click  [nav-employees]
+[2026-12-10T05:58:29.133Z] 05:58:28.815 INFO  [TC-03] steps - NOTE  headcount before: 14
+[2026-12-10T05:58:29.134Z] 05:58:28.816 INFO  [TC-03] steps - STEP  Click 'Add employee' - the form opens
+[2026-12-10T05:58:29.134Z] 05:58:28.816 INFO  [TC-03] EmployeesPage - click  [add-employee-btn]
+[2026-12-10T05:58:30.479Z] 05:58:30.383 INFO  [TC-03] steps - STEP  Fill in the form for Jordan Qnqzhl (Senior Trader, Derivatives)
+[2026-12-10T05:58:30.479Z] 05:58:30.384 INFO  [TC-03] EmployeesPage - type   [emp-name] <- 'Jordan Qnqzhl'
+[2026-12-10T05:58:30.479Z] 05:58:30.423 INFO  [TC-03] EmployeesPage - type   [emp-email] <- 'jordan.qnqzhl@nexustrade.com'
+[2026-12-10T05:58:30.731Z] 05:58:30.477 INFO  [TC-03] EmployeesPage - select [emp-position] <- 'Senior Trader'
+[2026-12-10T05:58:30.731Z] 05:58:30.546 INFO  [TC-03] EmployeesPage - select [emp-desk] <- 'Derivatives'
+[2026-12-10T05:58:30.731Z] 05:58:30.596 INFO  [TC-03] EmployeesPage - type   [emp-phone] <- '+91 98765 43210'
+[2026-12-10T05:58:30.731Z] 05:58:30.646 INFO  [TC-03] EmployeesPage - select [emp-status] <- 'Active'
+[2026-12-10T05:58:30.981Z] 05:58:30.703 INFO  [TC-03] steps - STEP  Submit the form
+[2026-12-10T05:58:30.981Z] 05:58:30.703 INFO  [TC-03] EmployeesPage - click  [emp-submit]
+[2026-12-10T05:58:30.981Z] 05:58:30.755 INFO  [TC-03] steps - STEP  Verify the success toast and that the modal closes
+[2026-12-10T05:58:31.894Z] 05:58:31.792 INFO  [TC-03] steps - STEP  Verify the new row and the updated headcount
+[2026-12-10T05:58:31.894Z] 05:58:31.837 INFO  [TC-03] steps - NOTE  row: {name=Jordan Qnqzhl, email=jordan.qnqzhl@nexustrade.com, position=Senior Trader, desk=Derivatives, status=Active}
+[2026-12-10T05:58:31.894Z] 05:58:31.846 INFO  [TC-03] steps - STEP  Cross-check the backend database via the REST API
+[2026-12-10T05:58:31.894Z] 05:58:31.853 INFO  [TC-03] steps - STEP  Reload the page and confirm the record is still listed (persistence)
+[2026-12-10T05:58:32.807Z] 05:58:32.432 INFO  [TC-03] EmployeesPage - type   [employee-search] <- 'Qnqzhl'
+[2026-12-10T05:58:33.359Z] 05:58:33.040 INFO  [TC-03] ScreenshotUtil - Screenshot saved: screenshots/PASS_TC03AddEmployeeTest_adminAddsANewEmployee_1796882303198.png
+[2026-12-10T05:58:33.359Z] 05:58:33.041 INFO  [TC-03] TestListener - ===== PASS  TC-03 - Add a new employee
+[2026-12-10T05:58:33.359Z] 05:58:33.265 INFO  [] DriverFactory - Chrome started (156.0.8078.129)
+[2026-12-10T05:58:33.359Z] 05:58:33.266 INFO  [TC-04] TestListener - ===== START  TC-04 - Search employee by name
+[2026-12-10T05:58:33.359Z] 05:58:33.266 INFO  [TC-04] steps - STEP  Create two employees with unique names through the API (test data)
+[2026-12-10T05:58:33.359Z] 05:58:33.280 INFO  [TC-04] steps - STEP  Open the Employees page and record the full list size
+[2026-12-10T05:58:36.593Z] 05:58:35.954 INFO  [TC-04] DashboardPage - click  [nav-employees]
+[2026-12-10T05:58:39.078Z] 05:58:38.632 INFO  [TC-04] steps - NOTE  full directory: 16 employees
+[2026-12-10T05:58:39.078Z] 05:58:38.632 INFO  [TC-04] steps - STEP  Search the lowercase surname 'vrbwvy' - exactly one match expected
+[2026-12-10T05:58:39.078Z] 05:58:38.632 INFO  [TC-04] EmployeesPage - type   [employee-search] <- 'vrbwvy'
+[2026-12-10T05:58:39.329Z] 05:58:39.251 INFO  [TC-04] steps - STEP  Search is case-insensitive: 'HIVCZHC' finds Rosalind Hivczhc
+[2026-12-10T05:58:39.329Z] 05:58:39.251 INFO  [TC-04] EmployeesPage - type   [employee-search] <- 'HIVCZHC'
+[2026-12-10T05:58:39.882Z] 05:58:39.800 INFO  [TC-04] steps - STEP  Partial first name 'quent' matches Quentin only
+[2026-12-10T05:58:39.882Z] 05:58:39.800 INFO  [TC-04] EmployeesPage - type   [employee-search] <- 'quent'
+[2026-12-10T05:58:40.434Z] 05:58:40.350 INFO  [TC-04] steps - STEP  Search for a name that does not exist
+[2026-12-10T05:58:40.434Z] 05:58:40.350 INFO  [TC-04] EmployeesPage - type   [employee-search] <- 'zzzzqx'
+[2026-12-10T05:58:40.985Z] 05:58:40.945 INFO  [TC-04] steps - STEP  Clear the search - the full directory returns
+[2026-12-10T05:58:40.985Z] 05:58:40.945 INFO  [TC-04] EmployeesPage - click  [search-clear]
+[2026-12-10T05:58:42.331Z] 05:58:42.028 INFO  [TC-04] ScreenshotUtil - Screenshot saved: screenshots/PASS_TC04SearchEmployeeTest_searchFiltersTheDirectoryByName_1796882313266.png
+[2026-12-10T05:58:42.331Z] 05:58:42.028 INFO  [TC-04] TestListener - ===== PASS  TC-04 - Search employee by name
+[2026-12-10T05:58:42.331Z] 05:58:42.257 INFO  [] DriverFactory - Chrome started (156.0.8078.129)
+[2026-12-10T05:58:42.331Z] 05:58:42.257 INFO  [TC-05] TestListener - ===== START  TC-05 - Update employee details
+[2026-12-10T05:58:42.331Z] 05:58:42.258 INFO  [TC-05] steps - STEP  Create an employee through the API (test data)
+[2026-12-10T05:58:42.331Z] 05:58:42.265 INFO  [TC-05] steps - STEP  Open Employees, search 'Yztpbw' and click Edit on the row
+[2026-12-10T05:58:45.565Z] 05:58:45.264 INFO  [TC-05] DashboardPage - click  [nav-employees]
+[2026-12-10T05:58:48.054Z] 05:58:47.473 INFO  [TC-05] EmployeesPage - type   [employee-search] <- 'Yztpbw'
+[2026-12-10T05:58:50.540Z] 05:58:50.128 INFO  [TC-05] steps - STEP  Verify the form is pre-filled with the stored values
+[2026-12-10T05:58:50.540Z] 05:58:50.202 INFO  [TC-05] steps - NOTE  pre-filled form: {name=Harriet Yztpbw, email=harriet.yztpbw.ed8187@nexustrade.com, position=Trader, desk=Equities, phone=, status=Active}
+[2026-12-10T05:58:50.540Z] 05:58:50.202 INFO  [TC-05] steps - STEP  Change name, position, desk, status and phone
+[2026-12-10T05:58:50.540Z] 05:58:50.202 INFO  [TC-05] EmployeesPage - type   [emp-name] <- 'Harriet Yztpbw-Stone'
+[2026-12-10T05:58:50.540Z] 05:58:50.243 INFO  [TC-05] EmployeesPage - select [emp-position] <- 'Head of Desk'
+[2026-12-10T05:58:50.540Z] 05:58:50.323 INFO  [TC-05] EmployeesPage - select [emp-desk] <- 'Risk'
+[2026-12-10T05:58:50.540Z] 05:58:50.378 INFO  [TC-05] EmployeesPage - select [emp-status] <- 'On Leave'
+[2026-12-10T05:58:50.540Z] 05:58:50.435 INFO  [TC-05] EmployeesPage - type   [emp-phone] <- '+91 91234 56789'
+[2026-12-10T05:58:50.791Z] 05:58:50.492 INFO  [TC-05] EmployeesPage - click  [emp-submit]
+[2026-12-10T05:58:50.791Z] 05:58:50.543 INFO  [TC-05] steps - STEP  Verify the success toast and that the modal closes
+[2026-12-10T05:58:51.346Z] 05:58:51.069 INFO  [TC-05] steps - STEP  Verify the table row shows the new values and the same e-mail
+[2026-12-10T05:58:51.346Z] 05:58:51.173 INFO  [TC-05] steps - NOTE  row after update: {name=Harriet Yztpbw-Stone, email=harriet.yztpbw.ed8187@nexustrade.com, position=Head of Desk, desk=Risk, status=On Leave}
+[2026-12-10T05:58:51.346Z] 05:58:51.173 INFO  [TC-05] steps - STEP  Cross-check the backend database
+[2026-12-10T05:58:51.346Z] 05:58:51.176 INFO  [TC-05] steps - STEP  Reload and confirm the update persisted
+[2026-12-10T05:58:51.898Z] 05:58:51.735 INFO  [TC-05] EmployeesPage - type   [employee-search] <- 'Yztpbw'
+[2026-12-10T05:58:52.450Z] 05:58:52.348 INFO  [TC-05] ScreenshotUtil - Screenshot saved: screenshots/PASS_TC05UpdateEmployeeTest_adminUpdatesEmployeeDetails_1796882322257.png
+[2026-12-10T05:58:52.450Z] 05:58:52.348 INFO  [TC-05] TestListener - ===== PASS  TC-05 - Update employee details
+[2026-12-10T05:58:52.701Z] 05:58:52.561 INFO  [] DriverFactory - Chrome started (156.0.8078.129)
+[2026-12-10T05:58:52.701Z] 05:58:52.561 INFO  [TC-05] TestListener - ===== START  TC-05 - Update employee details - saving without changes
+[2026-12-10T05:58:52.701Z] 05:58:52.570 INFO  [TC-05] steps - STEP  Open the editor and press Save without changing anything
+[2026-12-10T05:58:55.934Z] 05:58:55.594 INFO  [TC-05] DashboardPage - click  [nav-employees]
+[2026-12-10T05:58:57.799Z] 05:58:57.715 INFO  [TC-05] EmployeesPage - type   [employee-search] <- 'Fnbgrs'
+[2026-12-10T05:59:00.285Z] 05:58:59.852 INFO  [TC-05] EmployeesPage - click  [emp-submit]
+[2026-12-10T05:59:00.285Z] 05:58:59.886 INFO  [TC-05] steps - STEP  Verify the app answers 'Nothing to update' and closes the dialog
+[2026-12-10T05:59:01.630Z] 05:59:01.363 INFO  [TC-05] ScreenshotUtil - Screenshot saved: screenshots/PASS_TC05UpdateEmployeeTest_savingWithoutChangesDoesNotHitTheServer_1796882332561.png
+[2026-12-10T05:59:01.630Z] 05:59:01.364 INFO  [TC-05] TestListener - ===== PASS  TC-05 - Update employee details - saving without changes
+[2026-12-10T05:59:01.630Z] 05:59:01.566 INFO  [] DriverFactory - Chrome started (156.0.8078.129)
+[2026-12-10T05:59:01.630Z] 05:59:01.566 INFO  [TC-05] TestListener - ===== START  TC-05 - Update employee details - blocked when the name is cleared
+[2026-12-10T05:59:01.630Z] 05:59:01.574 INFO  [TC-05] steps - STEP  Open the editor for a fresh employee
+[2026-12-10T05:59:04.864Z] 05:59:04.599 INFO  [TC-05] DashboardPage - click  [nav-employees]
+[2026-12-10T05:59:08.992Z] 05:59:08.826 INFO  [TC-05] EmployeesPage - type   [employee-search] <- 'Wijjpx'
+[2026-12-10T05:59:09.905Z] 05:59:09.465 INFO  [TC-05] steps - STEP  Clear the name field and try to save
+[2026-12-10T05:59:09.905Z] 05:59:09.466 INFO  [TC-05] EmployeesPage - type   [emp-name] <- ''
+[2026-12-10T05:59:09.905Z] 05:59:09.516 INFO  [TC-05] EmployeesPage - click  [emp-submit]
+[2026-12-10T05:59:09.905Z] 05:59:09.568 INFO  [TC-05] steps - STEP  Verify an inline error appears, the form stays open and nothing was changed
+[2026-12-10T05:59:11.771Z] 05:59:11.677 INFO  [TC-05] ScreenshotUtil - Screenshot saved: screenshots/PASS_TC05UpdateEmployeeTest_updateIsBlockedWhenNameIsCleared_1796882341566.png
+[2026-12-10T05:59:11.771Z] 05:59:11.678 INFO  [TC-05] TestListener - ===== PASS  TC-05 - Update employee details - blocked when the name is cleared
+[2026-12-10T05:59:12.021Z] 05:59:11.961 INFO  [] DriverFactory - Chrome started (156.0.8078.129)
+[2026-12-10T05:59:12.021Z] 05:59:11.962 INFO  [TC-06] TestListener - ===== START  TC-06 - Check login form validation - errors clear when corrected
+[2026-12-10T05:59:12.021Z] 05:59:11.962 INFO  [TC-06] steps - STEP  Submit an empty form to raise both errors
+[2026-12-10T05:59:12.021Z] 05:59:11.962 INFO  [TC-06] LoginPage - open login page
+[2026-12-10T05:59:13.368Z] 05:59:13.274 INFO  [TC-06] LoginPage - click  [login-submit]
+[2026-12-10T05:59:15.234Z] 05:59:14.863 INFO  [TC-06] steps - STEP  Type a valid e-mail - its error disappears while the password error remains
+[2026-12-10T05:59:15.234Z] 05:59:14.863 INFO  [TC-06] LoginPage - type   [login-email] <- 'admin@nexustrade.com'
+[2026-12-10T05:59:15.234Z] 05:59:14.938 INFO  [TC-06] steps - STEP  Type a valid password - the last error disappears
+[2026-12-10T05:59:15.234Z] 05:59:14.938 INFO  [TC-06] LoginPage - type   [login-password] <- ********
+[2026-12-10T05:59:16.147Z] 05:59:15.908 INFO  [TC-06] ScreenshotUtil - Screenshot saved: screenshots/PASS_TC06LoginValidationTest_errorsClearWhenInputIsCorrected_1796882351961.png
+[2026-12-10T05:59:16.147Z] 05:59:15.908 INFO  [TC-06] TestListener - ===== PASS  TC-06 - Check login form validation - errors clear when corrected
+[2026-12-10T05:59:16.147Z] 05:59:16.113 INFO  [] DriverFactory - Chrome started (156.0.8078.129)
+[2026-12-10T05:59:16.147Z] 05:59:16.113 INFO  [TC-06] TestListener - ===== START  TC-06 - Check login form validation  [both-fields-empty]
+[2026-12-10T05:59:16.147Z] 05:59:16.115 INFO  [TC-06] steps - STEP  Open the login page
+[2026-12-10T05:59:16.147Z] 05:59:16.115 INFO  [TC-06] LoginPage - open login page
+[2026-12-10T05:59:17.493Z] 05:59:17.435 INFO  [TC-06] steps - STEP  Enter e-mail '' and a 0-character password, then press Sign in
+[2026-12-10T05:59:17.493Z] 05:59:17.435 INFO  [TC-06] LoginPage - type   [login-email] <- ''
+[2026-12-10T05:59:17.746Z] 05:59:17.473 INFO  [TC-06] LoginPage - type   [login-password] <- ********
+[2026-12-10T05:59:17.746Z] 05:59:17.505 INFO  [TC-06] LoginPage - click  [login-submit]
+[2026-12-10T05:59:17.746Z] 05:59:17.541 INFO  [TC-06] steps - STEP  Verify the inline messages
+[2026-12-10T05:59:20.236Z] 05:59:19.647 INFO  [TC-06] steps - NOTE  e-mail error: Email is required | password error: Password is required
+[2026-12-10T05:59:20.236Z] 05:59:19.685 INFO  [TC-06] steps - STEP  Verify nothing was sent to the server and the user was not signed in
+[2026-12-10T05:59:20.788Z] 05:59:20.677 INFO  [TC-06] ScreenshotUtil - Screenshot saved: screenshots/PASS_TC06LoginValidationTest_invalidInputIsBlockedWithInlineErrors_1796882356113.png
+[2026-12-10T05:59:20.788Z] 05:59:20.678 INFO  [TC-06] TestListener - ===== PASS  TC-06 - Check login form validation  [both-fields-empty]
+[2026-12-10T05:59:21.038Z] 05:59:20.909 INFO  [] DriverFactory - Chrome started (156.0.8078.129)
+[2026-12-10T05:59:21.038Z] 05:59:20.910 INFO  [TC-06] TestListener - ===== START  TC-06 - Check login form validation  [email-only-whitespace]
+[2026-12-10T05:59:21.038Z] 05:59:20.910 INFO  [TC-06] steps - STEP  Open the login page
+[2026-12-10T05:59:21.038Z] 05:59:20.910 INFO  [TC-06] LoginPage - open login page
+[2026-12-10T05:59:22.384Z] 05:59:22.207 INFO  [TC-06] steps - STEP  Enter e-mail '   ' and a 11-character password, then press Sign in
+[2026-12-10T05:59:22.384Z] 05:59:22.207 INFO  [TC-06] LoginPage - type   [login-email] <- '   '
+[2026-12-10T05:59:22.384Z] 05:59:22.260 INFO  [TC-06] LoginPage - type   [login-password] <- ********
+[2026-12-10T05:59:22.635Z] 05:59:22.305 INFO  [TC-06] LoginPage - click  [login-submit]
+[2026-12-10T05:59:22.635Z] 05:59:22.339 INFO  [TC-06] steps - STEP  Verify the inline messages
+[2026-12-10T05:59:23.981Z] 05:59:23.894 INFO  [TC-06] steps - NOTE  e-mail error: Email is required | password error: null
+[2026-12-10T05:59:23.981Z] 05:59:23.909 INFO  [TC-06] steps - STEP  Verify nothing was sent to the server and the user was not signed in
+[2026-12-10T05:59:24.895Z] 05:59:24.797 INFO  [TC-06] ScreenshotUtil - Screenshot saved: screenshots/PASS_TC06LoginValidationTest_invalidInputIsBlockedWithInlineErrors_1796882360909.png
+[2026-12-10T05:59:24.895Z] 05:59:24.798 INFO  [TC-06] TestListener - ===== PASS  TC-06 - Check login form validation  [email-only-whitespace]
+[2026-12-10T05:59:25.145Z] 05:59:24.993 INFO  [] DriverFactory - Chrome started (156.0.8078.129)
+[2026-12-10T05:59:25.145Z] 05:59:24.994 INFO  [TC-06] TestListener - ===== START  TC-06 - Check login form validation  [email-without-at-sign]
+[2026-12-10T05:59:25.145Z] 05:59:24.994 INFO  [TC-06] steps - STEP  Open the login page
+[2026-12-10T05:59:25.145Z] 05:59:24.994 INFO  [TC-06] LoginPage - open login page
+[2026-12-10T05:59:27.014Z] 05:59:26.474 INFO  [TC-06] steps - STEP  Enter e-mail 'not-an-email' and a 11-character password, then press Sign in
+[2026-12-10T05:59:27.015Z] 05:59:26.476 INFO  [TC-06] LoginPage - type   [login-email] <- 'not-an-email'
+[2026-12-10T05:59:27.015Z] 05:59:26.553 INFO  [TC-06] LoginPage - type   [login-password] <- ********
+[2026-12-10T05:59:27.015Z] 05:59:26.598 INFO  [TC-06] LoginPage - click  [login-submit]
+[2026-12-10T05:59:27.015Z] 05:59:26.630 INFO  [TC-06] steps - STEP  Verify the inline messages
+[2026-12-10T05:59:28.363Z] 05:59:28.192 INFO  [TC-06] steps - NOTE  e-mail error: Enter a valid email address | password error: null
+[2026-12-10T05:59:28.363Z] 05:59:28.225 INFO  [TC-06] steps - STEP  Verify nothing was sent to the server and the user was not signed in
+[2026-12-10T05:59:29.709Z] 05:59:29.483 INFO  [TC-06] ScreenshotUtil - Screenshot saved: screenshots/PASS_TC06LoginValidationTest_invalidInputIsBlockedWithInlineErrors_1796882364994.png
+[2026-12-10T05:59:29.709Z] 05:59:29.484 INFO  [TC-06] TestListener - ===== PASS  TC-06 - Check login form validation  [email-without-at-sign]
+[2026-12-10T05:59:29.960Z] 05:59:29.715 INFO  [] DriverFactory - Chrome started (156.0.8078.129)
+[2026-12-10T05:59:29.960Z] 05:59:29.716 INFO  [TC-06] TestListener - ===== START  TC-06 - Check login form validation  [email-without-domain-suffix]
+[2026-12-10T05:59:29.960Z] 05:59:29.716 INFO  [TC-06] steps - STEP  Open the login page
+[2026-12-10T05:59:29.960Z] 05:59:29.716 INFO  [TC-06] LoginPage - open login page
+[2026-12-10T05:59:31.306Z] 05:59:30.991 INFO  [TC-06] steps - STEP  Enter e-mail 'admin@nexustrade' and a 11-character password, then press Sign in
+[2026-12-10T05:59:31.306Z] 05:59:30.991 INFO  [TC-06] LoginPage - type   [login-email] <- 'admin@nexustrade'
+[2026-12-10T05:59:31.306Z] 05:59:31.049 INFO  [TC-06] LoginPage - type   [login-password] <- ********
+[2026-12-10T05:59:31.306Z] 05:59:31.096 INFO  [TC-06] LoginPage - click  [login-submit]
+[2026-12-10T05:59:31.306Z] 05:59:31.129 INFO  [TC-06] steps - STEP  Verify the inline messages
+[2026-12-10T05:59:33.171Z] 05:59:32.680 INFO  [TC-06] steps - NOTE  e-mail error: Enter a valid email address | password error: null
+[2026-12-10T05:59:33.172Z] 05:59:32.697 INFO  [TC-06] steps - STEP  Verify nothing was sent to the server and the user was not signed in
+[2026-12-10T05:59:33.725Z] 05:59:33.633 INFO  [TC-06] ScreenshotUtil - Screenshot saved: screenshots/PASS_TC06LoginValidationTest_invalidInputIsBlockedWithInlineErrors_1796882369716.png
+[2026-12-10T05:59:33.725Z] 05:59:33.633 INFO  [TC-06] TestListener - ===== PASS  TC-06 - Check login form validation  [email-without-domain-suffix]
+[2026-12-10T05:59:33.976Z] 05:59:33.834 INFO  [] DriverFactory - Chrome started (156.0.8078.129)
+[2026-12-10T05:59:33.976Z] 05:59:33.835 INFO  [TC-06] TestListener - ===== START  TC-06 - Check login form validation  [sql-injection-style-email]
+[2026-12-10T05:59:33.976Z] 05:59:33.835 INFO  [TC-06] steps - STEP  Open the login page
+[2026-12-10T05:59:33.976Z] 05:59:33.835 INFO  [TC-06] LoginPage - open login page
+[2026-12-10T05:59:34.889Z] 05:59:34.608 INFO  [TC-06] steps - STEP  Enter e-mail '' OR '1'='1' and a 11-character password, then press Sign in
+[2026-12-10T05:59:34.889Z] 05:59:34.608 INFO  [TC-06] LoginPage - type   [login-email] <- '' OR '1'='1'
+[2026-12-10T05:59:34.889Z] 05:59:34.668 INFO  [TC-06] LoginPage - type   [login-password] <- ********
+[2026-12-10T05:59:34.889Z] 05:59:34.722 INFO  [TC-06] LoginPage - click  [login-submit]
+[2026-12-10T05:59:34.889Z] 05:59:34.753 INFO  [TC-06] steps - STEP  Verify the inline messages
+[2026-12-10T05:59:37.376Z] 05:59:36.823 INFO  [TC-06] steps - NOTE  e-mail error: Enter a valid email address | password error: null
+[2026-12-10T05:59:37.376Z] 05:59:36.838 INFO  [TC-06] steps - STEP  Verify nothing was sent to the server and the user was not signed in
+[2026-12-10T05:59:37.928Z] 05:59:37.773 INFO  [TC-06] ScreenshotUtil - Screenshot saved: screenshots/PASS_TC06LoginValidationTest_invalidInputIsBlockedWithInlineErrors_1796882373834.png
+[2026-12-10T05:59:37.928Z] 05:59:37.773 INFO  [TC-06] TestListener - ===== PASS  TC-06 - Check login form validation  [sql-injection-style-email]
+[2026-12-10T05:59:38.179Z] 05:59:37.974 INFO  [] DriverFactory - Chrome started (156.0.8078.129)
+[2026-12-10T05:59:38.179Z] 05:59:37.975 INFO  [TC-06] TestListener - ===== START  TC-06 - Check login form validation  [password-too-short]
+[2026-12-10T05:59:38.179Z] 05:59:37.975 INFO  [TC-06] steps - STEP  Open the login page
+[2026-12-10T05:59:38.179Z] 05:59:37.975 INFO  [TC-06] LoginPage - open login page
+[2026-12-10T05:59:39.093Z] 05:59:38.861 INFO  [TC-06] steps - STEP  Enter e-mail 'admin@nexustrade.com' and a 3-character password, then press Sign in
+[2026-12-10T05:59:39.093Z] 05:59:38.861 INFO  [TC-06] LoginPage - type   [login-email] <- 'admin@nexustrade.com'
+[2026-12-10T05:59:39.093Z] 05:59:38.927 INFO  [TC-06] LoginPage - type   [login-password] <- ********
+[2026-12-10T05:59:39.093Z] 05:59:38.977 INFO  [TC-06] LoginPage - click  [login-submit]
+[2026-12-10T05:59:39.093Z] 05:59:39.008 INFO  [TC-06] steps - STEP  Verify the inline messages
+[2026-12-10T05:59:41.583Z] 05:59:41.075 INFO  [TC-06] steps - NOTE  e-mail error: null | password error: Password must be at least 8 characters
+[2026-12-10T05:59:41.583Z] 05:59:41.091 INFO  [TC-06] steps - STEP  Verify nothing was sent to the server and the user was not signed in
+[2026-12-10T05:59:42.135Z] 05:59:41.898 INFO  [TC-06] ScreenshotUtil - Screenshot saved: screenshots/PASS_TC06LoginValidationTest_invalidInputIsBlockedWithInlineErrors_1796882377975.png
+[2026-12-10T05:59:42.135Z] 05:59:41.898 INFO  [TC-06] TestListener - ===== PASS  TC-06 - Check login form validation  [password-too-short]
+[2026-12-10T05:59:42.135Z] 05:59:42.106 INFO  [] DriverFactory - Chrome started (156.0.8078.129)
+[2026-12-10T05:59:42.135Z] 05:59:42.106 INFO  [TC-06] TestListener - ===== START  TC-06 - Check login form validation  [password-empty]
+[2026-12-10T05:59:42.386Z] 05:59:42.106 INFO  [TC-06] steps - STEP  Open the login page
+[2026-12-10T05:59:42.386Z] 05:59:42.107 INFO  [TC-06] LoginPage - open login page
+[2026-12-10T05:59:42.938Z] 05:59:42.870 INFO  [TC-06] steps - STEP  Enter e-mail 'admin@nexustrade.com' and a 0-character password, then press Sign in
+[2026-12-10T05:59:42.938Z] 05:59:42.871 INFO  [TC-06] LoginPage - type   [login-email] <- 'admin@nexustrade.com'
+[2026-12-10T05:59:43.189Z] 05:59:42.939 INFO  [TC-06] LoginPage - type   [login-password] <- ********
+[2026-12-10T05:59:43.189Z] 05:59:42.979 INFO  [TC-06] LoginPage - click  [login-submit]
+[2026-12-10T05:59:43.189Z] 05:59:43.016 INFO  [TC-06] steps - STEP  Verify the inline messages
+[2026-12-10T05:59:45.674Z] 05:59:45.079 INFO  [TC-06] steps - NOTE  e-mail error: null | password error: Password is required
+[2026-12-10T05:59:45.674Z] 05:59:45.092 INFO  [TC-06] steps - STEP  Verify nothing was sent to the server and the user was not signed in
+[2026-12-10T05:59:46.226Z] 05:59:46.008 INFO  [TC-06] ScreenshotUtil - Screenshot saved: screenshots/PASS_TC06LoginValidationTest_invalidInputIsBlockedWithInlineErrors_1796882382106.png
+[2026-12-10T05:59:46.226Z] 05:59:46.008 INFO  [TC-06] TestListener - ===== PASS  TC-06 - Check login form validation  [password-empty]
+[2026-12-10T05:59:46.477Z] 05:59:46.253 INFO  [] DriverFactory - Chrome started (156.0.8078.129)
+[2026-12-10T05:59:46.477Z] 05:59:46.254 INFO  [TC-06] TestListener - ===== START  TC-06 - Check login form validation - password visibility toggle
+[2026-12-10T05:59:46.477Z] 05:59:46.254 INFO  [TC-06] steps - STEP  Type a password - the field is masked by default
+[2026-12-10T05:59:46.477Z] 05:59:46.254 INFO  [TC-06] LoginPage - open login page
+[2026-12-10T05:59:47.391Z] 05:59:47.153 INFO  [TC-06] LoginPage - type   [login-password] <- ********
+[2026-12-10T05:59:47.391Z] 05:59:47.221 INFO  [TC-06] steps - STEP  Press the eye icon - the password becomes visible, press again - masked once more
+[2026-12-10T05:59:47.391Z] 05:59:47.222 INFO  [TC-06] LoginPage - click  [toggle-password]
+[2026-12-10T05:59:47.391Z] 05:59:47.271 INFO  [TC-06] LoginPage - click  [toggle-password]
+[2026-12-10T05:59:50.631Z] 05:59:49.777 INFO  [TC-06] ScreenshotUtil - Screenshot saved: screenshots/PASS_TC06LoginValidationTest_passwordVisibilityToggle_1796882386253.png
+[2026-12-10T05:59:50.631Z] 05:59:49.778 INFO  [TC-06] TestListener - ===== PASS  TC-06 - Check login form validation - password visibility toggle
+[2026-12-10T05:59:50.631Z] 05:59:50.197 INFO  [] AppServer - Backend stopped
+[2026-12-10T05:59:50.631Z] [INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 114.6 s -- in TestSuite
+[2026-12-10T05:59:50.887Z] [INFO] 
+[2026-12-10T05:59:50.887Z] [INFO] Results:
+[2026-12-10T05:59:50.887Z] [INFO] 
+[2026-12-10T05:59:50.887Z] [INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0
+[2026-12-10T05:59:50.887Z] [INFO] 
+[2026-12-10T05:59:50.887Z] [INFO] ------------------------------------------------------------------------
+[2026-12-10T05:59:50.887Z] [INFO] BUILD SUCCESS
+[2026-12-10T05:59:50.887Z] [INFO] ------------------------------------------------------------------------
+[2026-12-10T05:59:50.887Z] [INFO] Total time:  02:05 min
+[2026-12-10T05:59:50.887Z] [INFO] Finished at: 2026-12-10T05:59:50Z
+[2026-12-10T05:59:50.887Z] [INFO] ------------------------------------------------------------------------
+Post stage
+[Pipeline] junit
+[2026-12-10T05:59:51.105Z] Recording test results
+[2026-12-10T05:59:51.192Z] [Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Cypress - trader journey)
+[Pipeline] sh
+[2026-12-10T05:59:51.491Z] + cd cypress
+[2026-12-10T05:59:51.491Z] + npm install --no-audit --no-fund
+[2026-12-10T05:59:52.837Z] npm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+[2026-12-10T06:00:14.653Z] 
+[2026-12-10T06:00:14.653Z] added 217 packages in 21s
+[2026-12-10T06:00:14.653Z] + npx cypress install
+[2026-12-10T06:00:14.653Z] Note: Overriding Cypress cache directory to: /var/jenkins_home/.cache/Cypress
+[2026-12-10T06:00:14.653Z] 
+[2026-12-10T06:00:14.653Z]       Previous installs of Cypress may not be found.
+[2026-12-10T06:00:14.653Z] 
+[2026-12-10T06:00:14.653Z] 
+[2026-12-10T06:00:14.653Z] Cypress 16.5.1 is installed in /var/jenkins_home/.cache/Cypress/16.5.1
+[2026-12-10T06:00:14.653Z] 
+[2026-12-10T06:00:14.653Z] Skipping installation:
+[2026-12-10T06:00:14.653Z] 
+[2026-12-10T06:00:14.653Z]   Pass the --force option if you'd like to reinstall anyway.
+[2026-12-10T06:00:14.653Z] + npm test
+[2026-12-10T06:00:14.653Z] 
+[2026-12-10T06:00:14.653Z] > nexustrade-cypress@1.0.0 test
+[2026-12-10T06:00:14.653Z] > node scripts/run.js
+[2026-12-10T06:00:14.653Z] 
+[2026-12-10T06:00:14.653Z] Backend starting on http://127.0.0.1:37129 (fresh database in /tmp/nexustrade-cypress-gxGl3I)
+[2026-12-10T06:00:14.653Z] It looks like this is your first time using Cypress: 16.5.1
+[2026-12-10T06:00:14.653Z] 
+[2026-12-10T06:00:14.653Z] [STARTED] [06:00:13]  Verifying Cypress can run /var/jenkins_home/.cache/Cypress/16.5.1/Cypress
+[2026-12-10T06:00:14.653Z] [COMPLETED] [06:00:13]  Verified Cypress!       /var/jenkins_home/.cache/Cypress/16.5.1/Cypress
+[2026-12-10T06:00:14.653Z] 
+[2026-12-10T06:00:14.653Z] Opening Cypress...
+[2026-12-10T06:00:14.653Z] 
+[2026-12-10T06:00:14.653Z] [90m====================================================================================================[39m
+[2026-12-10T06:00:14.653Z] 
+[2026-12-10T06:00:14.653Z] [0m  ([4m[1mRun Starting[22m[24m)[0m
+[2026-12-10T06:00:14.653Z] 
+[2026-12-10T06:00:14.654Z] [90m  ┌[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m┐[39m
+[2026-12-10T06:00:14.654Z] [90m  │[39m [90mCypress:[39m        16.5.1                                                                         [90m│[39m
+[2026-12-10T06:00:14.654Z] [90m  │[39m [90mBrowser:[39m        Electron 150 [90m(headless)[39m [33m(deprecated)[39m                                           [90m│[39m
+[2026-12-10T06:00:14.654Z] [90m  │[39m [90mNode Version:[39m   [0mv22.12.0 [90m(/opt/node-v22.12.0-linux-arm64/bin/node)[39m[0m                             [90m│[39m
+[2026-12-10T06:00:14.654Z] [90m  │[39m [90mSpecs:[39m          [0m1 found (trader_journey.cy.js)[0m                                                 [90m│[39m
+[2026-12-10T06:00:14.654Z] [90m  │[39m [90mSearched:[39m       [0mcypress/e2e/**/*.cy.js[0m                                                         [90m│[39m
+[2026-12-10T06:00:14.654Z] [90m  └[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m┘[39m
+[2026-12-10T06:00:14.654Z] 
+[2026-12-10T06:00:14.654Z] [35m[95mWarning:[39m[35m The [33mElectron[39m[35m browser is deprecated as a test browser and will be removed in a future version of Cypress.[39m
+[2026-12-10T06:00:14.654Z] [35m[39m
+[2026-12-10T06:00:14.654Z] [35mSwitch to Chrome or another installed browser to avoid a breaking change when you upgrade.[39m
+[2026-12-10T06:00:14.654Z] [35m[39m
+[2026-12-10T06:00:14.654Z] [35mRead more about supported browsers: https://on.cypress.io/launching-browsers[39m
+[2026-12-10T06:00:14.654Z] [35m[39m
+[2026-12-10T06:00:14.654Z] 
+[2026-12-10T06:00:14.654Z] [90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m
+[2026-12-10T06:00:14.654Z]                                                                                                     
+[2026-12-10T06:00:14.654Z]   Running:  [90mtrader_journey.cy.js[39m                                                            [90m(1 of 1)[39m
+[2026-12-10T06:00:14.654Z] [35mWarning: The following browser launch options were provided but are not supported by [95melectron[39m[35m[39m
+[2026-12-10T06:00:14.654Z] [35m[39m
+[2026-12-10T06:00:14.654Z] [35m[90m - [39m[35m[94margs[39m[35m[39m
+[2026-12-10T06:00:15.207Z] 
+[2026-12-10T06:00:15.207Z] [0m[0m
+[2026-12-10T06:00:15.207Z] [0m  CYP-01 Trader journey: sign in -> place market order -> order is filled[0m
+[2026-12-10T06:00:15.207Z]       06:00:14.969 INFO  STEP  Open NexusTrade and sign in as the trader through the login form
+[2026-12-10T06:00:15.759Z]       06:00:15.747 INFO  STEP  The application shell loads for the trader (no admin-only Employees section)
+[2026-12-10T06:00:16.010Z]       06:00:15.762 INFO  STEP  The KPI cards count up on load - wait until they settle on the balance shown in the top bar
+[2026-12-10T06:00:16.923Z]       06:00:16.724 INFO  STEP  Open the Trade page - the live order book fills with price levels
+[2026-12-10T06:00:17.174Z]       06:00:16.992 INFO  STEP  Remember the buying power (UI) and the cash balance (backend API) before trading
+[2026-12-10T06:00:17.174Z]       06:00:17.013 INFO  STEP  Place a MARKET BUY for 10 shares
+[2026-12-10T06:00:17.425Z]       06:00:17.413 INFO  STEP  The engine answers FILLED
+[2026-12-10T06:00:17.425Z]       06:00:17.423 INFO  NOTE  feedback: BUY 10 AAPL · FILLED (10/10 filled)
+[2026-12-10T06:00:17.676Z]       06:00:17.604 INFO  STEP  Buying power decreased by the cost of the shares
+[2026-12-10T06:00:17.676Z]       06:00:17.619 INFO  STEP  Open Orders & trades - the new order is listed as FILLED
+[2026-12-10T06:00:17.927Z]       06:00:17.863 INFO  STEP  Independent check: ask the backend REST API what it recorded for this trader
+[2026-12-10T06:00:17.927Z]       06:00:17.880 INFO  NOTE  API cash before=1000000 after=998151.5
+[2026-12-10T06:00:17.927Z]   [32m  ✓[0m[90m fills a market BUY against the live book and shows it everywhere[0m
+[2026-12-10T06:00:17.927Z] 
+[2026-12-10T06:00:17.927Z] 
+[2026-12-10T06:00:17.927Z] [92m [0m[32m 1 passing[0m[90m (3s)[0m
+[2026-12-10T06:00:17.927Z] 
+[2026-12-10T06:00:17.927Z] [mochawesome] Report JSON saved to /var/jenkins_home/workspace/nexustrade/cypress/reports/json/cypress-trader_journey.json
+[2026-12-10T06:00:17.927Z] 
+[2026-12-10T06:00:19.273Z] 
+[2026-12-10T06:00:19.273Z] [32m  ([4m[1mResults[22m[24m)[39m
+[2026-12-10T06:00:19.273Z] 
+[2026-12-10T06:00:19.273Z] [90m  ┌[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m┐[39m
+[2026-12-10T06:00:19.273Z] [90m  │[39m [90mTests:[39m        [32m1[39m                                                                                [90m│[39m
+[2026-12-10T06:00:19.273Z] [90m  │[39m [90mPassing:[39m      [32m1[39m                                                                                [90m│[39m
+[2026-12-10T06:00:19.273Z] [90m  │[39m [90mFailing:[39m      [32m0[39m                                                                                [90m│[39m
+[2026-12-10T06:00:19.273Z] [90m  │[39m [90mPending:[39m      [32m0[39m                                                                                [90m│[39m
+[2026-12-10T06:00:19.273Z] [90m  │[39m [90mSkipped:[39m      [32m0[39m                                                                                [90m│[39m
+[2026-12-10T06:00:19.273Z] [90m  │[39m [90mScreenshots:[39m  [32m4[39m                                                                                [90m│[39m
+[2026-12-10T06:00:19.273Z] [90m  │[39m [90mVideo:[39m        [32mtrue[39m                                                                             [90m│[39m
+[2026-12-10T06:00:19.273Z] [90m  │[39m [90mDuration:[39m     [32m2 seconds[39m                                                                        [90m│[39m
+[2026-12-10T06:00:19.273Z] [90m  │[39m [90mSpec Ran:[39m     [32m[32mtrader_journey.cy.js[32m[39m                                                             [90m│[39m
+[2026-12-10T06:00:19.273Z] [90m  └[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m┘[39m
+[2026-12-10T06:00:19.273Z] 
+[2026-12-10T06:00:19.273Z] 
+[2026-12-10T06:00:19.273Z] [33m  ([4m[1mScreenshots[22m[24m)[39m
+[2026-12-10T06:00:19.273Z] 
+[2026-12-10T06:00:19.273Z] [90m [39m -  [0m/var/jenkins_home/workspace/nexustrade/cypress/screenshots/trader_journey.cy.js/[0m     [90m[90m(1280x720)[90m[39m
+[2026-12-10T06:00:19.273Z] [90m [39m    [0m01-trader-dashboard.png[0m                                                                        
+[2026-12-10T06:00:19.273Z] [90m [39m -  [0m/var/jenkins_home/workspace/nexustrade/cypress/screenshots/trader_journey.cy.js/[0m     [90m[90m(1280x720)[90m[39m
+[2026-12-10T06:00:19.273Z] [90m [39m    [0m02-trade-page-live-book.png[0m                                                                    
+[2026-12-10T06:00:19.273Z] [90m [39m -  [0m/var/jenkins_home/workspace/nexustrade/cypress/screenshots/trader_journey.cy.js/[0m     [90m[90m(1280x720)[90m[39m
+[2026-12-10T06:00:19.273Z] [90m [39m    [0m03-order-filled.png[0m                                                                            
+[2026-12-10T06:00:19.273Z] [90m [39m -  [0m/var/jenkins_home/workspace/nexustrade/cypress/screenshots/trader_journey.cy.js/[0m     [90m[90m(1280x720)[90m[39m
+[2026-12-10T06:00:19.273Z] [90m [39m    [0m04-orders-page.png[0m                                                                             
+[2026-12-10T06:00:19.273Z] 
+[2026-12-10T06:00:19.273Z] 
+[2026-12-10T06:00:19.273Z] [36m  ([4m[1mVideo[22m[24m)[39m
+[2026-12-10T06:00:19.273Z] 
+[2026-12-10T06:00:19.273Z] [90m [39m [90m-[39m  [90mStarted compressing:[39m [36mCompressing to 32 CRF[39m                                                     
+[2026-12-10T06:00:19.273Z] [90m [39m [90m-[39m  [90mFinished compressing:[39m [90m0 seconds[39m                                                 
+[2026-12-10T06:00:19.524Z] 
+[2026-12-10T06:00:19.524Z]   -  Video output: [36m/var/jenkins_home/workspace/nexustrade/cypress/videos/trader_journey.cy.js.mp4[39m
+[2026-12-10T06:00:19.524Z] 
+[2026-12-10T06:00:19.524Z] 
+[2026-12-10T06:00:19.524Z] [90m====================================================================================================[39m
+[2026-12-10T06:00:19.524Z] 
+[2026-12-10T06:00:19.524Z] [0m  ([4m[1mRun Finished[22m[24m)[0m
+[2026-12-10T06:00:19.524Z] 
+[2026-12-10T06:00:19.524Z] 
+[2026-12-10T06:00:19.524Z] [90m   [39m    [90mSpec[39m                                              [90mTests[39m  [90mPassing[39m  [90mFailing[39m  [90mPending[39m  [90mSkipped[39m [90m [39m
+[2026-12-10T06:00:19.524Z] [90m  ┌[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m┐[39m
+[2026-12-10T06:00:19.524Z] [90m  │[39m [32m✔[39m  [0mtrader_journey.cy.js[0m                     [90m00:02[39m        [0m1[0m        [32m1[39m        [90m-[39m        [90m-[39m        [90m-[39m [90m│[39m
+[2026-12-10T06:00:19.524Z] [90m  └[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m─[39m[90m┘[39m
+[2026-12-10T06:00:19.524Z] [90m   [39m [32m✔[39m  [32mAll specs passed![39m                        [90m00:02[39m        [0m1[0m        [32m1[39m        [90m-[39m        [90m-[39m        [90m-[39m [90m [39m
+[2026-12-10T06:00:19.524Z] 
+[2026-12-10T06:00:19.524Z] Cypress report: /var/jenkins_home/workspace/nexustrade/cypress/reports/html/index.html
+[2026-12-10T06:00:19.524Z] Cypress results: /var/jenkins_home/workspace/nexustrade/cypress/reports/cypress-results.json  (1/1 passed)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (JMeter - 3 load scenarios (SLA gate))
+[Pipeline] sh
+[2026-12-10T06:00:19.822Z] + cd jmeter
+[2026-12-10T06:00:19.822Z] + ./scripts/run.sh
+[2026-12-10T06:00:21.170Z] Backend up on http://127.0.0.1:58559 (fresh database)
+[2026-12-10T06:00:21.170Z] 
+[2026-12-10T06:00:21.170Z] === LT-01_login_load (-Jusers=20 -Jramp=10 -Jloops=10) ===
+[2026-12-10T06:00:39.142Z] Creating summariser <summary>
+[2026-12-10T06:00:39.142Z] summary +    222 in 00:00:09 =   25.9/s Avg:   197 Min:   173 Max:   238 Err:     0 (0.00%) Active: 12 Started: 18 Finished: 6
+[2026-12-10T06:00:39.142Z] summary +    178 in 00:00:07 =   26.6/s Avg:   198 Min:   173 Max:   239 Err:     0 (0.00%) Active: 0 Started: 20 Finished: 20
+[2026-12-10T06:00:39.142Z] summary =    400 in 00:00:15 =   26.2/s Avg:   197 Min:   173 Max:   239 Err:     0 (0.00%)
+[2026-12-10T06:00:39.142Z] Tidying up ...    @ 2026 Dec 10 06:00:36 UTC (1796882436771)
+[2026-12-10T06:00:39.142Z] ... end of run
+[2026-12-10T06:00:39.142Z] 
+[2026-12-10T06:00:39.142Z] === LT-02_order_placement_load (-Jusers=20 -Jramp=10 -Jloops=10) ===
+[2026-12-10T06:00:57.121Z] Creating summariser <summary>
+[2026-12-10T06:00:57.121Z] summary =   1220 in 00:00:16 =   76.0/s Avg:     6 Min:     0 Max:   191 Err:     0 (0.00%)
+[2026-12-10T06:00:57.121Z] Tidying up ...    @ 2026 Dec 10 06:00:54 UTC (1796882454957)
+[2026-12-10T06:00:57.121Z] ... end of run
+[2026-12-10T06:00:57.121Z] 
+[2026-12-10T06:00:57.121Z] === LT-03_market_data_read_load (-Jusers=50 -Jramp=10 -Jloops=20) ===
+[2026-12-10T06:01:29.103Z] Creating summariser <summary>
+[2026-12-10T06:01:29.104Z] summary +    202 in 00:00:03 =   70.3/s Avg:     1 Min:     0 Max:     9 Err:     0 (0.00%) Active: 15 Started: 15 Finished: 0
+[2026-12-10T06:01:29.104Z] summary +   7798 in 00:00:24 =  330.9/s Avg:     0 Min:     0 Max:    37 Err:     0 (0.00%) Active: 0 Started: 50 Finished: 50
+[2026-12-10T06:01:29.104Z] summary =   8000 in 00:00:26 =  302.5/s Avg:     0 Min:     0 Max:    37 Err:     0 (0.00%)
+[2026-12-10T06:01:29.104Z] Tidying up ...    @ 2026 Dec 10 06:01:23 UTC (1796882483571)
+[2026-12-10T06:01:29.104Z] ... end of run
+[2026-12-10T06:01:29.104Z] 
+[2026-12-10T06:01:29.104Z] === post-load integrity (is the engine still correct?) ===
+[2026-12-10T06:01:29.104Z] AAPL: best bid 185.14 < best ask 185.22: ok   (16 price levels)
+[2026-12-10T06:01:29.104Z] TSLA: best bid 249.51 < best ask 249.61: ok   (16 price levels)
+[2026-12-10T06:01:29.104Z] GOOGL: best bid 175.7 < best ask 175.78: ok   (16 price levels)
+[2026-12-10T06:01:29.104Z] MSFT: best bid 419.8 < best ask 419.96: ok   (16 price levels)
+[2026-12-10T06:01:29.104Z] NVDA: best bid 879.31 < best ask 879.67: ok   (16 price levels)
+[2026-12-10T06:01:29.104Z] INTEGRITY: PASS (books uncrossed, engine healthy)
+[2026-12-10T06:01:29.104Z] 
+[2026-12-10T06:01:29.104Z] # JMeter load-test summary
+[2026-12-10T06:01:29.104Z] 
+[2026-12-10T06:01:29.104Z] | Scenario | Samples | Errors | Avg ms | p95 ms | p99 ms | Max ms | Req/s | SLA (err% / p95) | Result |
+[2026-12-10T06:01:29.104Z] |---|---:|---:|---:|---:|---:|---:|---:|---|---|
+[2026-12-10T06:01:29.104Z] | LT-01_login_load | 400 | 0 (0.0%) | 197.7 | 220 | 234 | 239 | 26.6 | ≤1.0% / ≤1500 ms | **PASS** |
+[2026-12-10T06:01:29.104Z] | LT-02_order_placement_load | 1220 | 0 (0.0%) | 6.0 | 9 | 184 | 191 | 76.5 | ≤1.0% / ≤1000 ms | **PASS** |
+[2026-12-10T06:01:29.104Z] | LT-03_market_data_read_load | 8000 | 0 (0.0%) | 0.7 | 2 | 4 | 37 | 304.5 | ≤1.0% / ≤500 ms | **PASS** |
+[2026-12-10T06:01:29.104Z] 
+[2026-12-10T06:01:29.104Z] Dashboards: /var/jenkins_home/workspace/nexustrade/jmeter/results/LT-0*-dashboard/index.html   Summary: /var/jenkins_home/workspace/nexustrade/jmeter/results/SUMMARY.md
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (JMeter - stress (informational))
+Stage "JMeter - stress (informational)" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Defect report + traceability matrix)
+[Pipeline] sh
+[2026-12-10T06:01:29.555Z] + .venv/bin/python deliverables/tools/build_deliverables.py
+[2026-12-10T06:01:29.555Z] Traceability_Matrix.xlsx / .md  - 19 requirements, 31 executed items
+[2026-12-10T06:01:29.555Z] Defect_Report.xlsx / .md        - 6 defects ({'Fixed - Verified': 5, 'Open - known limitation': 1})
+[2026-12-10T06:01:29.555Z]   REQ-AUTH-01   Covered - all passing                      Selenium Java 2/2 | Cypress 1/1 | Backend 3/3
+[2026-12-10T06:01:29.555Z]   REQ-AUTH-02   Covered - all passing                      Selenium Java 4/4 | JMeter 1/1 | Backend 1/1
+[2026-12-10T06:01:29.555Z]   REQ-AUTH-03   Covered - all passing                      Selenium Java 9/9
+[2026-12-10T06:01:29.555Z]   REQ-AUTH-04   Covered - all passing                      JMeter 1/1 | Backend 1/1
+[2026-12-10T06:01:29.555Z]   REQ-SEC-01    Covered - all passing                      Backend 1/1
+[2026-12-10T06:01:29.555Z]   REQ-SEC-02    Covered - all passing                      Backend 1/1
+[2026-12-10T06:01:29.555Z]   REQ-SEC-03    NOT MET - open defect, no passing test     -
+[2026-12-10T06:01:29.555Z]   REQ-DASH-01   Covered - all passing                      Selenium Java 2/2
+[2026-12-10T06:01:29.555Z]   REQ-EMP-01    Covered - all passing                      Selenium Java 1/1 | Backend 1/1
+[2026-12-10T06:01:29.555Z]   REQ-EMP-02    Covered - all passing                      Selenium Java 1/1 | Backend 1/1
+[2026-12-10T06:01:29.555Z]   REQ-EMP-03    Covered - all passing                      Selenium Java 3/3 | Backend 1/1
+[2026-12-10T06:01:29.555Z]   REQ-EMP-04    Covered - all passing                      Selenium Java 1/1 | Backend 1/1
+[2026-12-10T06:01:29.555Z]   REQ-TRADE-01  Covered - all passing                      Cypress 1/1 | JMeter 1/1 | Backend 3/3
+[2026-12-10T06:01:29.555Z]   REQ-TRADE-02  Covered - all passing                      Cypress 1/1 | Backend 2/2
+[2026-12-10T06:01:29.555Z]   REQ-TRADE-03  Covered - all passing                      JMeter 1/1 | Backend 1/1
+[2026-12-10T06:01:29.555Z]   REQ-PERF-01   Covered - all passing                      JMeter 1/1
+[2026-12-10T06:01:29.555Z]   REQ-PERF-02   Covered - all passing                      JMeter 1/1 | Backend 1/1
+[2026-12-10T06:01:29.555Z]   REQ-PERF-03   Covered - all passing                      JMeter 1/1
+[2026-12-10T06:01:29.555Z]   REQ-REL-01    Covered - all passing                      JMeter 2/2 | Backend 1/1
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] publishHTML
+[2026-12-10T06:01:29.592Z] [htmlpublisher] Archiving HTML reports...
+[2026-12-10T06:01:29.594Z] [htmlpublisher] Archiving at BUILD level /var/jenkins_home/workspace/nexustrade/selenium-java/target/extent-report to Extent_20report_20_28Selenium_20Java_29
+[2026-12-10T06:01:29.594Z] [htmlpublisher] Copying recursive using current thread
+[Pipeline] publishHTML
+[2026-12-10T06:01:29.632Z] [htmlpublisher] Archiving HTML reports...
+[2026-12-10T06:01:29.632Z] [htmlpublisher] Archiving at BUILD level /var/jenkins_home/workspace/nexustrade/cypress/reports/html to Cypress_20report
+[2026-12-10T06:01:29.632Z] [htmlpublisher] Copying recursive using current thread
+[Pipeline] publishHTML
+[2026-12-10T06:01:29.642Z] [htmlpublisher] Archiving HTML reports...
+[2026-12-10T06:01:29.643Z] [htmlpublisher] Archiving at BUILD level /var/jenkins_home/workspace/nexustrade/jmeter/results/LT-01_login_load-dashboard to JMeter_20LT-01_20login
+[2026-12-10T06:01:29.643Z] [htmlpublisher] Copying recursive using current thread
+[Pipeline] publishHTML
+[2026-12-10T06:01:29.663Z] [htmlpublisher] Archiving HTML reports...
+[2026-12-10T06:01:29.664Z] [htmlpublisher] Archiving at BUILD level /var/jenkins_home/workspace/nexustrade/jmeter/results/LT-02_order_placement_load-dashboard to JMeter_20LT-02_20orders
+[2026-12-10T06:01:29.664Z] [htmlpublisher] Copying recursive using current thread
+[Pipeline] publishHTML
+[2026-12-10T06:01:29.680Z] [htmlpublisher] Archiving HTML reports...
+[2026-12-10T06:01:29.680Z] [htmlpublisher] Archiving at BUILD level /var/jenkins_home/workspace/nexustrade/jmeter/results/LT-03_market_data_read_load-dashboard to JMeter_20LT-03_20market_20data
+[2026-12-10T06:01:29.680Z] [htmlpublisher] Copying recursive using current thread
+[Pipeline] archiveArtifacts
+[2026-12-10T06:01:29.708Z] Archiving artifacts
+[Pipeline] echo
+[2026-12-10T06:01:29.759Z] All gates passed: backend suites, Selenium (Java), Cypress, JMeter SLA + integrity.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS

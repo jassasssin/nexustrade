@@ -1,0 +1,17 @@
+{
+  "name": "nexustrade-cypress",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cypress end-to-end scenario for NexusTrade (trader journey: sign in -> trade -> order fills)",
+  "scripts": {
+    "test": "node scripts/run.js",
+    "open": "CYPRESS_BASE_URL=${BASE_URL:-http://127.0.0.1:8030} cypress open",
+    "report": "node scripts/report.js"
+  },
+  "devDependencies": {
+    "cypress": "16.5.1",
+    "mochawesome": "8.1.1",
+    "mochawesome-merge": "5.1.1",
+    "mochawesome-report-generator": "6.3.2"
+  }
+}

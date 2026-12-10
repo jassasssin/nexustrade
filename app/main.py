@@ -1,24 +1,35 @@
 """
-NexusTrade backend — implements every endpoint from the assignment's API design doc,
-backed by a real price-time priority matching engine and ACID trade settlement.
+NexusTrade backend — a price-time-priority matching engine with ACID settlement,
+JWT authentication, an exchange-staff directory and a live market feed.
 
 Run:
-    uvicorn app.main:app --reload --port 8000
+    cd frontend && npm install && npm run build && cd ..   # once, builds the web UI
+    uvicorn app.main:app --port 8000                       # API + UI on http://localhost:8000
 
 Docs:
     http://localhost:8000/docs   (FastAPI auto-generated OpenAPI UI)
+
+Demo logins (created on first start):
+    admin@nexustrade.com  / Admin@123    (admin: trading + staff directory)
+    trader@nexustrade.com / Trader@123   (trader: trading only)
 """
 from __future__ import annotations
 
+import asyncio
+import json
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import List, Optional
 
 from fastapi import FastAPI, Depends, HTTPException, WebSocket, WebSocketDisconnect, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from sqlalchemy import func
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from . import models, schemas, execution
+from . import models, schemas, execution, auth, feed, seed, market_data
 from .market_data import manager, market_data_loop, seed_book, STOCKS
 from .matching_engine import engine
 
@@ -31,18 +42,25 @@ _bg_task = None
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     models.init_db()
+    db = models.SessionLocal()
+    try:
+        seed.ensure_seed_data(db)
+    finally:
+        db.close()
+    feed.reset()
     for sym, base in STOCKS.items():
         seed_book(sym, base)
-    import asyncio
+    for _ in range(40):          # ~40 s of simulated trading so charts and the 3D view start populated
+        market_data.tick_all()
     global _bg_task
     _bg_task = asyncio.create_task(market_data_loop())
-    logger.info("NexusTrade backend started. Seeded books for: %s", list(STOCKS.keys()))
+    logger.info("NexusTrade backend started. Quoting: %s", list(STOCKS.keys()))
     yield
     if _bg_task:
         _bg_task.cancel()
 
 
-app = FastAPI(title="NexusTrade API", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="NexusTrade API", version="2.0.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -51,29 +69,71 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
-def get_db():
-    db = models.SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
-
-
-def get_current_user(db: Session = Depends(get_db), x_user_email: str = "demo@nexustrade.dev") -> models.User:
-    """
-    Simplified auth for the assignment demo: identifies the user by an
-    `X-User-Email` header instead of full JWT auth (documented separately
-    in the API design as POST /auth/login). Swap this for real JWT
-    validation before this touches production.
-    """
-    return execution.get_or_create_user(db, x_user_email)
+get_db = models.get_db
+get_current_user = auth.get_current_user
 
 
 # ─── Health ────────────────────────────────────────────────────────────────
 @app.get("/health")
 def health():
     return {"status": "ok", "symbols": list(STOCKS.keys())}
+
+
+# ─── Authentication ────────────────────────────────────────────────────────
+@app.post("/api/v1/auth/register", response_model=schemas.TokenOut, status_code=201)
+def register(payload: schemas.RegisterRequest, db: Session = Depends(get_db)):
+    """Public sign-up. Always creates a *trader* (never an admin) with the standard starting cash,
+    and signs the new user in by returning the same token payload as /auth/login."""
+    problem = auth.validate_registration(payload.name, payload.email, payload.password)
+    if problem:
+        raise HTTPException(422, problem[1])
+    email = payload.email.strip().lower()
+    if db.query(models.User).filter(models.User.email == email).first():
+        raise HTTPException(409, "An account with this email already exists")
+    user = models.User(
+        email=email, name=auth.normalize_name(payload.name), password_hash=auth.hash_password(payload.password),
+        role="trader", is_active=1, cash_balance=auth.STARTING_CASH,
+    )
+    db.add(user)
+    try:
+        db.commit()
+    except IntegrityError:           # two sign-ups for the same e-mail raced; the unique index decided
+        db.rollback()
+        raise HTTPException(409, "An account with this email already exists")
+    logger.info("Registered new trader: %s", user.email)
+    return schemas.TokenOut(
+        access_token=auth.create_token(user),
+        expires_in=auth.TOKEN_TTL_MINUTES * 60,
+        user=schemas.UserOut(id=user.id, email=user.email, name=user.name, role=user.role),
+    )
+
+
+@app.post("/api/v1/auth/login", response_model=schemas.TokenOut)
+def login(payload: schemas.LoginRequest, db: Session = Depends(get_db)):
+    email = payload.email.strip().lower()
+    if not email:
+        raise HTTPException(422, "Email is required")
+    if not auth.EMAIL_RE.match(email):
+        raise HTTPException(422, "Enter a valid email address")
+    if not payload.password:
+        raise HTTPException(422, "Password is required")
+
+    user = auth.authenticate(db, email, payload.password)
+    if user is None:
+        logger.warning("Failed login for %s", email)
+        raise HTTPException(401, "Invalid email or password")
+
+    logger.info("Login ok: %s (%s)", user.email, user.role)
+    return schemas.TokenOut(
+        access_token=auth.create_token(user),
+        expires_in=auth.TOKEN_TTL_MINUTES * 60,
+        user=schemas.UserOut(id=user.id, email=user.email, name=user.name, role=user.role),
+    )
+
+
+@app.get("/api/v1/auth/me", response_model=schemas.UserOut)
+def me(user: models.User = Depends(get_current_user)):
+    return schemas.UserOut(id=user.id, email=user.email, name=user.name, role=user.role)
 
 
 # ─── Orders ────────────────────────────────────────────────────────────────
@@ -123,7 +183,10 @@ def list_orders(
     if symbol:
         q = q.filter_by(symbol=symbol)
     if status:
-        q = q.filter_by(status=models.OrderStatus(status))
+        try:
+            q = q.filter_by(status=models.OrderStatus(status))
+        except ValueError:
+            raise HTTPException(400, f"Unknown status {status}")
     orders = q.order_by(models.Order.created_at.desc()).limit(200).all()
     return [schemas.OrderOut.from_model(o) for o in orders]
 
@@ -169,7 +232,7 @@ def get_trade(trade_id: str, db: Session = Depends(get_db), user: models.User = 
     return schemas.TradeOut(id=t.id, symbol=t.symbol, price=t.price, quantity=t.quantity, side=side, executed_at=t.executed_at)
 
 
-# ─── Market data (REST snapshot) ──────────────────────────────────────────
+# ─── Market data (REST snapshot, public) ───────────────────────────────────
 @app.get("/api/v1/market/orderbook/{symbol}", response_model=schemas.OrderBookOut)
 def get_orderbook(symbol: str):
     if symbol not in STOCKS:
@@ -204,6 +267,50 @@ def list_symbols():
     return {"symbols": list(STOCKS.keys())}
 
 
+@app.get("/api/v1/market/overview", response_model=List[schemas.MarketRow])
+def market_overview():
+    """One call for the whole watchlist: price, change, spread, day range and a sparkline."""
+    rows = []
+    for symbol, base in STOCKS.items():
+        snap = engine.depth_snapshot(symbol)
+        last = snap["last_traded_price"] or base
+        bid = snap["bids"][0]["price"] if snap["bids"] else None
+        ask = snap["asks"][0]["price"] if snap["asks"] else None
+        rng = feed.day_range(symbol) or {}
+        meta = feed.STOCK_META.get(symbol, {"name": symbol, "sector": "-"})
+        rows.append(schemas.MarketRow(
+            symbol=symbol, name=meta["name"], sector=meta["sector"],
+            last_price=last, change_pct=round((last - base) / base * 100, 2),
+            best_bid=bid, best_ask=ask,
+            spread=round(ask - bid, 2) if bid is not None and ask is not None else None,
+            high=rng.get("high"), low=rng.get("low"), volume=rng.get("volume", 0),
+            spark=feed.closes(symbol, 40),
+        ))
+    return rows
+
+
+@app.get("/api/v1/market/history/{symbol}", response_model=List[schemas.CandleOut])
+def market_history(symbol: str, limit: int = Query(90, ge=10, le=360)):
+    if symbol not in STOCKS:
+        raise HTTPException(404, "Unknown symbol")
+    return feed.candles(symbol, limit)
+
+
+@app.get("/api/v1/market/book-history/{symbol}")
+def book_history(symbol: str, limit: int = Query(34, ge=1, le=60)):
+    """Recent order-book snapshots, newest first (drives the Market 3D liquidity landscape)."""
+    if symbol not in STOCKS:
+        raise HTTPException(404, "Unknown symbol")
+    return feed.book_history(symbol, limit)
+
+
+@app.get("/api/v1/market/tape/{symbol}", response_model=List[schemas.TapePrint])
+def market_tape(symbol: str, limit: int = Query(25, ge=1, le=60)):
+    if symbol not in STOCKS:
+        raise HTTPException(404, "Unknown symbol")
+    return feed.tape(symbol, limit)
+
+
 # ─── User / portfolio ──────────────────────────────────────────────────────
 @app.get("/api/v1/users/me/portfolio", response_model=List[schemas.PortfolioPosition])
 def get_portfolio(db: Session = Depends(get_db), user: models.User = Depends(get_current_user)):
@@ -229,6 +336,113 @@ def get_balance(db: Session = Depends(get_db), user: models.User = Depends(get_c
     )
 
 
+@app.get("/api/v1/dashboard/summary", response_model=schemas.DashboardSummary)
+def dashboard_summary(db: Session = Depends(get_db), user: models.User = Depends(get_current_user)):
+    positions = get_portfolio(db=db, user=user)
+    positions_value = sum(p.market_value or 0 for p in positions)
+    pnl = sum(p.unrealized_pnl or 0 for p in positions)
+    count = lambda status: db.query(models.Order).filter_by(user_id=user.id, status=status).count()
+    open_orders = count(models.OrderStatus.OPEN) + count(models.OrderStatus.PARTIAL)
+    trades = db.query(models.Trade).filter(
+        (models.Trade.buyer_id == user.id) | (models.Trade.seller_id == user.id)
+    ).count()
+    return schemas.DashboardSummary(
+        equity=round(user.cash_balance + positions_value, 2),
+        cash=round(user.cash_balance, 2),
+        available=round(user.cash_balance - user.reserved_balance, 2),
+        positions_value=round(positions_value, 2),
+        unrealized_pnl=round(pnl, 2),
+        open_orders=open_orders,
+        filled_orders=count(models.OrderStatus.FILLED),
+        trades=trades,
+    )
+
+
+# ─── Employees (exchange staff directory — admin only) ─────────────────────
+def _like(q: str) -> str:
+    return "%" + q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+
+
+@app.get("/api/v1/employees", response_model=List[schemas.EmployeeOut])
+def list_employees(
+    search: Optional[str] = Query(None, max_length=60, description="case-insensitive match on name"),
+    desk: Optional[str] = None,
+    status: Optional[str] = None,
+    limit: int = Query(200, ge=1, le=500),
+    db: Session = Depends(get_db),
+    _: models.User = Depends(auth.require_admin),
+):
+    q = db.query(models.Employee)
+    if search and search.strip():
+        q = q.filter(models.Employee.name.ilike(_like(search.strip()), escape="\\"))
+    if desk:
+        q = q.filter(models.Employee.desk == desk)
+    if status:
+        q = q.filter(models.Employee.status == status)
+    return q.order_by(models.Employee.created_at.desc(), models.Employee.name).limit(limit).all()
+
+
+@app.get("/api/v1/employees/stats", response_model=schemas.EmployeeStats)
+def employee_stats(db: Session = Depends(get_db), _: models.User = Depends(auth.require_admin)):
+    total = db.query(models.Employee).count()
+    on_leave = db.query(models.Employee).filter_by(status="On Leave").count()
+    by_desk = dict(db.query(models.Employee.desk, func.count(models.Employee.id)).group_by(models.Employee.desk).all())
+    return schemas.EmployeeStats(total=total, active=total - on_leave, on_leave=on_leave, by_desk=by_desk)
+
+
+@app.get("/api/v1/employees/{employee_id}", response_model=schemas.EmployeeOut)
+def get_employee(employee_id: str, db: Session = Depends(get_db), _: models.User = Depends(auth.require_admin)):
+    emp = db.query(models.Employee).filter_by(id=employee_id).first()
+    if not emp:
+        raise HTTPException(404, "Employee not found")
+    return emp
+
+
+@app.post("/api/v1/employees", response_model=schemas.EmployeeOut, status_code=201)
+def create_employee(payload: schemas.EmployeeCreate, db: Session = Depends(get_db),
+                    _: models.User = Depends(auth.require_admin)):
+    if db.query(models.Employee).filter(models.Employee.email == payload.email).first():
+        raise HTTPException(409, "An employee with this email already exists")
+    emp = models.Employee(**payload.model_dump())
+    db.add(emp)
+    db.commit()
+    db.refresh(emp)
+    logger.info("Employee added: %s (%s)", emp.name, emp.id)
+    return emp
+
+
+@app.patch("/api/v1/employees/{employee_id}", response_model=schemas.EmployeeOut)
+def update_employee(employee_id: str, payload: schemas.EmployeeUpdate, db: Session = Depends(get_db),
+                    _: models.User = Depends(auth.require_admin)):
+    emp = db.query(models.Employee).filter_by(id=employee_id).first()
+    if not emp:
+        raise HTTPException(404, "Employee not found")
+    changes = payload.model_dump(exclude_unset=True)
+    if not changes:
+        raise HTTPException(400, "No fields to update")
+    if "email" in changes and changes["email"] != emp.email:
+        clash = db.query(models.Employee).filter(
+            models.Employee.email == changes["email"], models.Employee.id != emp.id).first()
+        if clash:
+            raise HTTPException(409, "An employee with this email already exists")
+    for key, value in changes.items():
+        setattr(emp, key, value)
+    db.commit()
+    db.refresh(emp)
+    logger.info("Employee updated: %s %s", emp.id, list(changes))
+    return emp
+
+
+@app.delete("/api/v1/employees/{employee_id}")
+def delete_employee(employee_id: str, db: Session = Depends(get_db), _: models.User = Depends(auth.require_admin)):
+    emp = db.query(models.Employee).filter_by(id=employee_id).first()
+    if not emp:
+        raise HTTPException(404, "Employee not found")
+    db.delete(emp)
+    db.commit()
+    return {"deleted": employee_id}
+
+
 # ─── WebSocket market data stream ──────────────────────────────────────────
 @app.websocket("/stream/{symbol}")
 async def stream_symbol(websocket: WebSocket, symbol: str):
@@ -238,8 +452,20 @@ async def stream_symbol(websocket: WebSocket, symbol: str):
     await manager.connect(symbol, websocket)
     try:
         snap = engine.depth_snapshot(symbol)
-        await websocket.send_text(__import__("json").dumps({"type": "BOOK_UPDATE", **snap}))
+        await websocket.send_text(json.dumps({"type": "BOOK_UPDATE", **snap}))
         while True:
             await websocket.receive_text()  # keep connection alive; client doesn't need to send anything meaningful
     except WebSocketDisconnect:
         manager.disconnect(symbol, websocket)
+
+
+# ─── Web UI ────────────────────────────────────────────────────────────────
+# If the React app has been built (`cd frontend && npm install && npm run build`) the backend serves it
+# itself, so the whole product is ONE process on ONE port: http://localhost:8000
+# Mounted last so every API / WebSocket route above keeps priority.
+_UI_DIST = Path(__file__).resolve().parent.parent / "frontend" / "dist"
+if (_UI_DIST / "index.html").exists():
+    app.mount("/", StaticFiles(directory=_UI_DIST, html=True), name="ui")
+    logger.info("Serving web UI from %s", _UI_DIST)
+else:
+    logger.info("frontend/dist not found - API only (run `npm run build` in frontend/ to serve the UI)")

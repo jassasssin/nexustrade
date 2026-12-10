@@ -1,0 +1,347 @@
+{
+  "tool": "jmeter",
+  "scenarios": [
+    {
+      "id": "LT-01_login_load",
+      "status": "FAIL",
+      "sla": {
+        "max_error_pct": 1.0,
+        "p95_ms": 1500,
+        "why": "bcrypt (cost 12) is deliberately slow; login is the heaviest request"
+      },
+      "problems": [
+        "error rate 68.0% > 1.0%",
+        "p95 20002 ms > 1500 ms"
+      ],
+      "total": {
+        "samples": 1000,
+        "errors": 680,
+        "error_pct": 68.0,
+        "avg_ms": 13836.4,
+        "min_ms": 180,
+        "p50_ms": 20001,
+        "p90_ms": 20002,
+        "p95_ms": 20002,
+        "p99_ms": 20003,
+        "max_ms": 20010,
+        "throughput_rps": 4.7,
+        "duration_s": 210.7
+      },
+      "labels": {
+        "POST /auth/login (valid credentials)": {
+          "samples": 500,
+          "errors": 328,
+          "error_pct": 65.6,
+          "avg_ms": 13374.3,
+          "min_ms": 180,
+          "p50_ms": 20001,
+          "p90_ms": 20002,
+          "p95_ms": 20002,
+          "p99_ms": 20003,
+          "max_ms": 20010,
+          "throughput_rps": 2.6,
+          "duration_s": 190.6
+        },
+        "POST /auth/login (wrong password)": {
+          "samples": 500,
+          "errors": 352,
+          "error_pct": 70.4,
+          "avg_ms": 14298.4,
+          "min_ms": 187,
+          "p50_ms": 20001,
+          "p90_ms": 20002,
+          "p95_ms": 20002,
+          "p99_ms": 20003,
+          "max_ms": 20008,
+          "throughput_rps": 2.4,
+          "duration_s": 210.4
+        }
+      },
+      "failure_breakdown": {
+        "POST /auth/login (valid credentials) -> HTTP Non HTTP response code: java.net.SocketTimeoutException: Test failed: code expected to equal /\n\n****** received  : [[[Non HTTP response code: java.net.SocketTimeoutException]]]\n\n****** comparison: ": 328,
+        "POST /auth/login (wrong password) -> HTTP Non HTTP response code: java.net.SocketTimeoutException: Test failed: code expected to equal /\n\n****** received  : [[[Non HTTP response code: java.net.SocketTimeoutException]]]\n\n****** comparison: ": 352
+      }
+    },
+    {
+      "id": "LT-02_order_placement_load",
+      "status": "FAIL",
+      "sla": {
+        "max_error_pct": 1.0,
+        "p95_ms": 1000,
+        "why": "order placement runs the matching engine + database writes"
+      },
+      "problems": [
+        "error rate 100.0% > 1.0%",
+        "p95 20003 ms > 1000 ms"
+      ],
+      "total": {
+        "samples": 6100,
+        "errors": 6100,
+        "error_pct": 100.0,
+        "avg_ms": 5400.6,
+        "min_ms": 0,
+        "p50_ms": 2,
+        "p90_ms": 20003,
+        "p95_ms": 20003,
+        "p99_ms": 20004,
+        "max_ms": 20012,
+        "throughput_rps": 17.9,
+        "duration_s": 341.1
+      },
+      "labels": {
+        "DELETE /orders/{id} - cancel the resting order": {
+          "samples": 1000,
+          "errors": 1000,
+          "error_pct": 100.0,
+          "avg_ms": 4923.3,
+          "min_ms": 0,
+          "p50_ms": 2,
+          "p90_ms": 20002,
+          "p95_ms": 20003,
+          "p99_ms": 20004,
+          "max_ms": 20009,
+          "throughput_rps": 3.8,
+          "duration_s": 260.4
+        },
+        "GET /orders - my order history": {
+          "samples": 1000,
+          "errors": 1000,
+          "error_pct": 100.0,
+          "avg_ms": 4012.1,
+          "min_ms": 0,
+          "p50_ms": 2,
+          "p90_ms": 20003,
+          "p95_ms": 20003,
+          "p99_ms": 20004,
+          "max_ms": 20011,
+          "throughput_rps": 4.2,
+          "duration_s": 240.5
+        },
+        "GET /users/me/balance": {
+          "samples": 1000,
+          "errors": 1000,
+          "error_pct": 100.0,
+          "avg_ms": 4002.3,
+          "min_ms": 0,
+          "p50_ms": 2,
+          "p90_ms": 20003,
+          "p95_ms": 20003,
+          "p99_ms": 20004,
+          "max_ms": 20005,
+          "throughput_rps": 4.5,
+          "duration_s": 220.4
+        },
+        "POST /auth/register (new trader per virtual user)": {
+          "samples": 100,
+          "errors": 100,
+          "error_pct": 100.0,
+          "avg_ms": 20003.2,
+          "min_ms": 20001,
+          "p50_ms": 20003,
+          "p90_ms": 20004,
+          "p95_ms": 20004,
+          "p99_ms": 20004,
+          "max_ms": 20012,
+          "throughput_rps": 3.3,
+          "duration_s": 29.9
+        },
+        "POST /orders - LIMIT BUY 1 @ 150 (rests in the book)": {
+          "samples": 1000,
+          "errors": 1000,
+          "error_pct": 100.0,
+          "avg_ms": 6001.9,
+          "min_ms": 0,
+          "p50_ms": 2,
+          "p90_ms": 20003,
+          "p95_ms": 20003,
+          "p99_ms": 20004,
+          "max_ms": 20004,
+          "throughput_rps": 3.6,
+          "duration_s": 280.4
+        },
+        "POST /orders - MARKET BUY 1 AAPL": {
+          "samples": 1000,
+          "errors": 1000,
+          "error_pct": 100.0,
+          "avg_ms": 6001.9,
+          "min_ms": 0,
+          "p50_ms": 2,
+          "p90_ms": 20003,
+          "p95_ms": 20003,
+          "p99_ms": 20004,
+          "max_ms": 20007,
+          "throughput_rps": 3.1,
+          "duration_s": 320.4
+        },
+        "POST /orders - MARKET SELL 1 AAPL": {
+          "samples": 1000,
+          "errors": 1000,
+          "error_pct": 100.0,
+          "avg_ms": 6001.9,
+          "min_ms": 0,
+          "p50_ms": 2,
+          "p90_ms": 20003,
+          "p95_ms": 20003,
+          "p99_ms": 20004,
+          "max_ms": 20004,
+          "throughput_rps": 3.3,
+          "duration_s": 300.4
+        }
+      },
+      "failure_breakdown": {
+        "POST /auth/register (new trader per virtual user) -> HTTP Non HTTP response code: java.net.SocketTimeoutException: Test failed: code expected to equal /\n\n****** received  : [[[Non HTTP response code: java.net.SocketTimeoutException]]]\n\n****** comparison: ": 100,
+        "POST /orders - MARKET BUY 1 AAPL -> HTTP Non HTTP response code: java.net.SocketTimeoutException: Test failed: code expected to equal /\n\n****** received  : [[[Non HTTP response code: java.net.SocketTimeoutException]]]\n\n****** comparison: ": 300,
+        "POST /orders - MARKET SELL 1 AAPL -> HTTP Non HTTP response code: java.net.SocketTimeoutException: Test failed: code expected to equal /\n\n****** received  : [[[Non HTTP response code: java.net.SocketTimeoutException]]]\n\n****** comparison: ": 300,
+        "POST /orders - LIMIT BUY 1 @ 150 (rests in the book) -> HTTP Non HTTP response code: java.net.SocketTimeoutException: Test failed: code expected to equal /\n\n****** received  : [[[Non HTTP response code: java.net.SocketTimeoutException]]]\n\n****** comparison: ": 300,
+        "DELETE /orders/{id} - cancel the resting order -> HTTP Non HTTP response code: java.net.SocketTimeoutException: Test failed: code expected to equal /\n\n****** received  : [[[Non HTTP response code: java.net.SocketTimeoutException]]]\n\n****** comparison: ": 200,
+        "GET /orders - my order history -> HTTP Non HTTP response code: java.net.SocketTimeoutException: Test failed: code expected to equal /\n\n****** received  : [[[Non HTTP response code: java.net.SocketTimeoutException]]]\n\n****** comparison: ": 200,
+        "GET /users/me/balance -> HTTP Non HTTP response code: java.net.SocketTimeoutException: Test failed: code expected to equal /\n\n****** received  : [[[Non HTTP response code: java.net.SocketTimeoutException]]]\n\n****** comparison: ": 200,
+        "DELETE /orders/{id} - cancel the resting order -> HTTP 401: Test failed: code expected to equal /\n\n****** received  : [[[401]]]\n\n****** comparison: [[[200]]]\n\n/": 800,
+        "GET /orders - my order history -> HTTP 401: Test failed: code expected to equal /\n\n****** received  : [[[401]]]\n\n****** comparison: [[[200]]]\n\n/": 800,
+        "GET /users/me/balance -> HTTP 401: Test failed: code expected to equal /\n\n****** received  : [[[401]]]\n\n****** comparison: [[[200]]]\n\n/": 800,
+        "POST /orders - MARKET BUY 1 AAPL -> HTTP 401: Test failed: code expected to equal /\n\n****** received  : [[[4]]]01\n\n****** comparison: [[[2]]]01\n\n/": 700,
+        "POST /orders - MARKET SELL 1 AAPL -> HTTP 401: Test failed: code expected to equal /\n\n****** received  : [[[4]]]01\n\n****** comparison: [[[2]]]01\n\n/": 700,
+        "POST /orders - LIMIT BUY 1 @ 150 (rests in the book) -> HTTP 401: Test failed: code expected to equal /\n\n****** received  : [[[4]]]01\n\n****** comparison: [[[2]]]01\n\n/": 700
+      }
+    },
+    {
+      "id": "LT-03_market_data_read_load",
+      "status": "PASS",
+      "sla": {
+        "max_error_pct": 1.0,
+        "p95_ms": 500,
+        "why": "read-only market data should feel instant"
+      },
+      "problems": [],
+      "total": {
+        "samples": 48000,
+        "errors": 0,
+        "error_pct": 0.0,
+        "avg_ms": 2.0,
+        "min_ms": 0,
+        "p50_ms": 2,
+        "p90_ms": 3,
+        "p95_ms": 5,
+        "p99_ms": 14,
+        "max_ms": 25,
+        "throughput_rps": 1768.7,
+        "duration_s": 27.1
+      },
+      "labels": {
+        "GET /health": {
+          "samples": 6000,
+          "errors": 0,
+          "error_pct": 0.0,
+          "avg_ms": 1.5,
+          "min_ms": 0,
+          "p50_ms": 1,
+          "p90_ms": 2,
+          "p95_ms": 3,
+          "p99_ms": 11,
+          "max_ms": 20,
+          "throughput_rps": 227.1,
+          "duration_s": 26.4
+        },
+        "GET /market/history/AAPL (candles)": {
+          "samples": 6000,
+          "errors": 0,
+          "error_pct": 0.0,
+          "avg_ms": 2.6,
+          "min_ms": 0,
+          "p50_ms": 2,
+          "p90_ms": 4,
+          "p95_ms": 5,
+          "p99_ms": 16,
+          "max_ms": 25,
+          "throughput_rps": 226.8,
+          "duration_s": 26.5
+        },
+        "GET /market/orderbook/AAPL": {
+          "samples": 6000,
+          "errors": 0,
+          "error_pct": 0.0,
+          "avg_ms": 2.4,
+          "min_ms": 0,
+          "p50_ms": 2,
+          "p90_ms": 4,
+          "p95_ms": 5,
+          "p99_ms": 15,
+          "max_ms": 23,
+          "throughput_rps": 226.6,
+          "duration_s": 26.5
+        },
+        "GET /market/orderbook/NOPE (unknown symbol)": {
+          "samples": 6000,
+          "errors": 0,
+          "error_pct": 0.0,
+          "avg_ms": 1.5,
+          "min_ms": 0,
+          "p50_ms": 1,
+          "p90_ms": 2,
+          "p95_ms": 3,
+          "p99_ms": 10,
+          "max_ms": 19,
+          "throughput_rps": 226.9,
+          "duration_s": 26.4
+        },
+        "GET /market/overview": {
+          "samples": 6000,
+          "errors": 0,
+          "error_pct": 0.0,
+          "avg_ms": 2.6,
+          "min_ms": 0,
+          "p50_ms": 2,
+          "p90_ms": 4,
+          "p95_ms": 5,
+          "p99_ms": 16,
+          "max_ms": 25,
+          "throughput_rps": 226.6,
+          "duration_s": 26.5
+        },
+        "GET /market/symbols": {
+          "samples": 6000,
+          "errors": 0,
+          "error_pct": 0.0,
+          "avg_ms": 1.5,
+          "min_ms": 0,
+          "p50_ms": 1,
+          "p90_ms": 2,
+          "p95_ms": 3,
+          "p99_ms": 10,
+          "max_ms": 20,
+          "throughput_rps": 226.7,
+          "duration_s": 26.5
+        },
+        "GET /market/tape/MSFT (recent prints)": {
+          "samples": 6000,
+          "errors": 0,
+          "error_pct": 0.0,
+          "avg_ms": 2.4,
+          "min_ms": 0,
+          "p50_ms": 2,
+          "p90_ms": 4,
+          "p95_ms": 5,
+          "p99_ms": 16,
+          "max_ms": 25,
+          "throughput_rps": 226.7,
+          "duration_s": 26.5
+        },
+        "GET /market/ticker/TSLA": {
+          "samples": 6000,
+          "errors": 0,
+          "error_pct": 0.0,
+          "avg_ms": 1.5,
+          "min_ms": 0,
+          "p50_ms": 1,
+          "p90_ms": 2,
+          "p95_ms": 3,
+          "p99_ms": 12,
+          "max_ms": 20,
+          "throughput_rps": 226.8,
+          "duration_s": 26.5
+        }
+      },
+      "failure_breakdown": {}
+    }
+  ]
+}

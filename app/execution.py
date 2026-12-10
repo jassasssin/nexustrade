@@ -25,7 +25,7 @@ from typing import Optional
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError, OperationalError
 
-from . import models
+from . import models, feed
 from .matching_engine import engine, MatchResult
 
 logger = logging.getLogger("nexustrade.execution")
@@ -242,6 +242,10 @@ def _settle_fill(db: Session, fill) -> models.Trade:
                 continue  # synthetic counterparty (e.g. seeded market-maker liquidity)
             expected_version = o.version
             o.filled_qty += qty
+            # keep the status truthful for RESTING orders too: they get filled later by someone
+            # else's incoming order, and nothing else would ever move them off OPEN
+            o.status = (models.OrderStatus.FILLED if o.filled_qty >= o.quantity
+                        else models.OrderStatus.PARTIAL)
             o.version = expected_version + 1
             # In a row-versioned UPDATE statement this would be:
             #   UPDATE orders SET filled_qty=filled_qty+:qty, version=version+1
@@ -258,6 +262,9 @@ def _settle_fill(db: Session, fill) -> models.Trade:
         db.add(trade)
         _commit_with_retry(db)
         db.refresh(trade)
+        # public tape: the aggressor is whoever is NOT the market maker's resting quote
+        tape_side = "SELL" if str(fill.buy_order_id).startswith("mm-") else "BUY"
+        feed.record_print(fill.symbol, fill.price, fill.quantity, tape_side, "fill")
         logger.info(
             "SETTLED %s %s @ %.2f qty=%d buyer=%s seller=%s",
             fill.symbol, trade.id, fill.price, fill.quantity, fill.buyer_id, fill.seller_id,

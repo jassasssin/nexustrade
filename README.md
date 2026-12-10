@@ -1,174 +1,162 @@
-# NexusTrade — Real-Time Stock Trading Platform
+# NexusTrade — Real-Time Stock Exchange Simulator
 
-**Student:** Jason Rajan · **Theme:** FinTech / Real-Time Systems
+**Student:** Jason Rajan · **Theme:** FinTech / Real-Time Systems · **Version 2**
 
-A real, runnable implementation of the assignment — not just diagrams. Price-time
-priority matching engine, ACID trade settlement, REST + WebSocket API, and a
-connected frontend, all proven with automated tests instead of assertions.
+A working exchange in a browser: a **price-time-priority matching engine**, **ACID trade settlement**, a live
+**WebSocket order book**, **self-service sign-up** and secure sign-in (JWT + bcrypt + roles), an **employee directory**,
+and a 3D trading console. It is verified by **automated tests at four levels** — algorithm, API, browser (Selenium and
+Cypress) and load (JMeter) — traced back to the exam test-case sheet, run by a Jenkins pipeline, and documented in a
+[defect report and traceability matrix](deliverables/README.md).
 
----
+| Sign-in | Dashboard |
+|---|---|
+| ![login](docs/screenshots/1-login.png) | ![dashboard](docs/screenshots/2-dashboard.png) |
+| **Trade terminal** | **Market 3D — live liquidity landscape** |
+| ![trade](docs/screenshots/3-trade.png) | ![market 3d](docs/screenshots/4-market3d.png) |
+| **Create account (live strength meter)** | |
+| ![sign up](docs/screenshots/6-signup.png) | |
 
-## What's actually real here (read this first)
+## What you can do in it
 
-Be upfront about this in your viva: this is a **single-machine demo** that implements
-the full *algorithm and consistency design* correctly, proven with real concurrent
-load and a real throughput benchmark. It is not a distributed, horizontally-scaled
-cluster — building that is infrastructure work (Kafka, Kubernetes, multi-region
-Postgres) that's out of scope for what one person runs locally. The honest claim is:
+- **Trade** — limit & market orders against a live book; candlestick chart, market depth, trade tape, watchlist.
+- **Market 3D** — every second the real order book becomes a new row of a rotating 3D landscape (bids left, asks right).
+- **Dashboard** — equity / cash / P&L / open orders, five live movers, a 3D globe of trade routes, engine health.
+- **Portfolio & Orders** — allocation donut, per-position P&L, filterable order history with fill progress, trade list.
+- **Employees** (admin only) — staff directory: add, edit, delete (with confirmation), live search by name, desk filter, stats.
+- **Sign up** — anyone can create an account at `#/register`: validated name / e-mail / password with a live strength meter,
+  confirm-password, duplicate-e-mail detection, ₹10,00,000 of virtual cash, signed in immediately. Public sign-up can only
+  ever create a **trader** — a client-supplied role is ignored, and admin accounts exist only as seeded data (there is no admin-creation endpoint).
+- **Access control** — bcrypt-hashed passwords, signed JWT sessions, `admin` / `trader` roles enforced **server-side**.
 
-> "The matching algorithm, consistency mechanisms, and API contract are implemented
-> exactly as designed and proven correct under concurrent load. The path from this
-> single-process implementation to the 1M+ orders/sec cluster is the scalability
-> strategy below — per-symbol horizontal partitioning — which is an infrastructure
-> decision, not an algorithm change."
+## Run it (one process, one port)
 
-That distinction is the actual answer to "is this production-ready," and it's a
-stronger answer than pretending a laptop demo *is* a trading exchange.
+```bash
+pip install -r requirements.txt
+cd frontend && npm install && npm run build && cd ..      # once - builds the web UI
+uvicorn app.main:app --port 8000                          # API + UI  ->  http://localhost:8000
+```
 
----
+API docs: `http://localhost:8000/docs`. For UI development use `npm run dev` in `frontend/` (talks to port 8000).
+
+| Demo account | Password | Role |
+|---|---|---|
+| `admin@nexustrade.com` | `Admin@123` | admin — trading + employee directory |
+| `trader@nexustrade.com` | `Trader@123` | trader — trading only |
+| *your own* | *you choose* | trader — use **Create account** on the sign-in page |
+
+## Tests
+
+### STQA deliverables at a glance
+
+| # | Deliverable | Where | Latest result |
+|---|---|---|---|
+| 1 | POM framework, 6 scenarios, Selenium | [`selenium-java/`](selenium-java/README.md) (Java, TestNG) · [`tests_selenium/`](tests_selenium/README.md) (Python) | 20/20 · 43/43 |
+| 2 | 1 scenario in Cypress | [`cypress/`](cypress/README.md) | 1/1 |
+| 3 | 3 JMeter load scenarios | [`jmeter/`](jmeter/README.md) | 3/3 pass at default load; stress run found DEF-001 |
+| 4 | Extent reports | `deliverables/reports/1-selenium-java/extent-report/` | |
+| 5 | Screenshots + logging | Extent report, `…/logs/`, Cypress `screenshots/` `videos/` `logs/` | |
+| 6 | Defect report | [`deliverables/Defect_Report.md`](deliverables/Defect_Report.md) / `.xlsx` | 6 defects: 5 fixed, 1 open |
+| 7 | Traceability matrix | [`deliverables/Traceability_Matrix.md`](deliverables/Traceability_Matrix.md) / `.xlsx` | 19 requirements |
+| 8 | Jenkins pipeline | [`Jenkinsfile`](Jenkinsfile), [`jenkins/`](jenkins/README.md) | all stages green in Docker |
+
+One command per tool (details in each folder's README):
+
+```bash
+cd selenium-java && mvn test                                   # Selenium (Java) -> target/extent-report/ExtentReport.html
+cd cypress && npm install && npm test                          # Cypress          -> reports/html/index.html
+cd jmeter && ./scripts/run.sh                                  # JMeter           -> results/*-dashboard/index.html + SLA verdict
+./jenkins/run_in_docker.sh                                     # the whole pipeline in Jenkins (Docker)
+```
+
+### 1. Selenium UI suite (Python) — the exam test cases (`tests_selenium/`)
+
+```bash
+pip install -r requirements.txt -r tests_selenium/requirements.txt
+pytest tests_selenium            # starts backend + fresh DB + headless Chrome by itself; HEADED=1 to watch
+```
+
+Output: `tests_selenium/reports/selenium_report.html` — a test-case → result table with the steps each test executed,
+the observed values and an end-of-test screenshot. Details in [`tests_selenium/README.md`](tests_selenium/README.md).
+
+| ID | Test case | Sub-cases | Result |
+|---|---|---|---|
+| TC-01 | Reject login with invalid credentials | 4 | PASS |
+| TC-02 | Sign in and open dashboard | 2 | PASS |
+| TC-03 | Add a new employee | 1 | PASS |
+| TC-04 | Search employee by name | 1 | PASS |
+| TC-05 | Update employee details | 3 | PASS |
+| TC-06 | Check login form validation | 9 | PASS |
+| — | Additional coverage: sign-up, access control, session handling, employee edge cases, trading flow | 23 | PASS |
+
+**43 / 43 passed** on the latest full run (~6 min; Chrome 158, Selenium 4.54). One earlier full run showed a single
+Chrome `InvalidSessionId` error during setup that has not recurred in the four full runs since; its cause was not
+identified. The suite was also checked the other way round: deliberately breaking the backend's name search makes TC-04
+fail, and making sign-up create admins makes the sign-up test fail, each with a clear message.
+
+### 2. Engine & API suites (Python, no browser)
+
+```bash
+python3 test_matching_engine.py   # price-time priority correctness
+python3 test_consistency.py       # 40-thread concurrent load, 4 invariants (no shares created/lost, no overfill, cash == trade value)
+python3 test_throughput.py        # measured orders/sec
+python3 test_api.py               # every endpoint, end to end
+python3 test_integration.py       # the exact call sequence the UI makes
+python3 test_auth_employees.py    # 69 checks: login errors, JWT, RBAC, sign-up (validation, duplicates, role escalation,
+                                  # 8-way race), employee CRUD/search, uncrossed book
+```
+
+A load test found and drove the fix of one real defect in this version: **under ~40+ simultaneous requests the database connection pool
+deadlocked** (HTTP 500s, 30–60 s stalls). `get_db` in `app/models.py` now applies admission control (a semaphore sized below the pool;
+excess requests wait up to 10 s, then get a clean `503 Retry-After`). Root cause, the two fixes that were tried and measured insufficient,
+and the retest are in the [defect report](deliverables/Defect_Report.md) (DEF-001).
 
 ## Project layout
 
 ```
-nexustrade/
-├── app/                       # FastAPI backend
-│   ├── models.py               # SQLAlchemy schema: User, Order, Trade, Portfolio
-│   ├── matching_engine.py      # Price-time priority matching (the core algorithm)
-│   ├── execution.py            # Trade settlement: ACID txns, idempotency, optimistic locking
-│   ├── schemas.py               # Pydantic request/response models
-│   ├── market_data.py          # Synthetic liquidity seeding + WebSocket broadcast
-│   └── main.py                  # All REST + WebSocket endpoints
-├── frontend/                   # React (Vite) UI, connected to the real backend
-│   ├── src/api.js               # REST client — every call the UI makes
-│   ├── src/TradingPlatform.jsx  # Glassmorphic dashboard, polls the live backend
-│   └── ...
-├── test_matching_engine.py     # Proves price-time priority (6 assertions)
-├── test_consistency.py         # Proves Q3: 40-thread concurrent load, 4 invariants
-├── test_throughput.py          # Proves Q2: measured orders/sec, not asserted
-├── test_api.py                 # Every documented endpoint, exercised end-to-end
-├── test_integration.py         # Exact frontend call sequence against real backend
-└── requirements.txt
+app/                       FastAPI backend
+  matching_engine.py        price-time priority book (heap + FIFO deque per price), atomic market-maker requote
+  execution.py              ACID settlement, idempotency keys, optimistic versioning
+  auth.py                   bcrypt + JWT, sign-up validation rules, current-user / admin dependencies
+  models.py  schemas.py     SQLAlchemy models (User, Employee, Order, Trade, Portfolio) + Pydantic schemas
+  market_data.py  feed.py   simulated market maker, candles, tape, order-book history, WebSocket broadcast
+  seed.py                   demo users + 14 employees
+  main.py                   REST + WebSocket API, and serves frontend/dist
+frontend/                  React 18 + Vite + three.js, plain-CSS design system, stable data-testid hooks
+selenium-java/             Selenium 4 + TestNG + Page Objects + ExtentReports + Log4j2 (exam scenarios TC-01 … TC-06)
+cypress/                   Cypress end-to-end scenario (trader journey) + mochawesome report, screenshots, video
+jmeter/                    3 JMeter load plans, runner, SLA + integrity checks, results
+tests_selenium/            pytest + Selenium (Page Objects, explicit waits, HTML traceability report) - 43 tests
+test_*.py                  engine / API / consistency / throughput / auth suites
+Jenkinsfile  jenkins/      CI pipeline + Docker image/runner that executes it
+deliverables/              defect report, traceability matrix, final reports, evidence, generator scripts
 ```
 
----
+## How the assignment questions are answered
 
-## How to run it
+**Q1 — Order priority.** Price priority via a heap (best price in O(log n)); time priority via a FIFO deque per
+price level, so partial fills keep their place. Execution price is the resting order's price. Proven in
+`test_matching_engine.py`.
 
-### 1. Backend
+**Q2 — High request rates.** Measured, not asserted: `test_throughput.py` processes 200,000 orders against a
+10,000-level book on **one Python process, one core, one symbol** — **616,000 orders/sec (1.6 µs mean)** on the final
+run; earlier runs on the same machine ranged up to about 800,000, so expect roughly 0.6–0.8 M depending on load. The
+scaling path is horizontal partitioning by symbol (AAPL's book never interacts with TSLA's); the remaining gap to a
+production engine is language choice, not the algorithm.
 
-```bash
-cd nexustrade
-pip install -r requirements.txt --break-system-packages   # if on a restricted/UAT server
-uvicorn app.main:app --reload --port 8000
-```
+**Q3 — Consistency under concurrency.** (1) every fill settles in one ACID transaction; (2) idempotency keys make
+duplicate submissions return the original order; (3) a `version` column gives optimistic concurrency control.
+`test_consistency.py` fires 40 threads at one resting order and checks the database afterwards.
 
-Visit `http://localhost:8000/docs` for the auto-generated OpenAPI UI — you can place
-orders, check the order book, and inspect every endpoint without the frontend at all.
-Good fallback if a professor wants to see the API directly.
+## What is real, and what is not
 
-### 2. Frontend
-
-```bash
-cd nexustrade/frontend
-npm install
-npm run dev
-```
-
-Opens on `http://localhost:5173`. It polls the backend every 1–2 seconds for prices,
-the order book, balance, portfolio, trades, and orders — so it needs the backend
-running first. If it can't reach the backend, the header shows **OFFLINE** in red
-and a banner explains why, instead of silently failing or faking data.
-
-### 3. Run the proof tests (do this before your viva)
-
-```bash
-cd nexustrade
-python3 test_matching_engine.py   # price-time priority correctness
-python3 test_consistency.py       # 40-thread concurrent consistency
-python3 test_throughput.py        # measured ops/sec
-python3 test_api.py               # full API surface
-python3 test_integration.py       # frontend/backend contract
-```
-
-All five should print `PASS` for every check. Keep this terminal output ready — it's
-your evidence, not just a claim.
-
----
-
-## Mapping to the assignment
-
-### Features to Build
-
-| Requirement | Where it lives |
-|---|---|
-| Order Placement System | `POST /api/v1/orders` (`app/main.py`) — validates symbol, side, type, price, quantity |
-| Order Book Management | `app/matching_engine.py` — `OrderBookSide`, one per symbol, real in-memory structure |
-| Matching Engine | `app/matching_engine.py` — `MatchingEngine.match()`, strict price-time priority |
-| Trade Execution System | `app/execution.py` — `_settle_fill()`, one ACID transaction per fill |
-| Market Data Feed | `app/market_data.py` — REST snapshot + WebSocket push every second |
-
-### Student Tasks → where the design decision is implemented
-
-- **Order Book Structure**: `OrderBookSide` uses a heap keyed by price (O(log n) best-price
-  lookup) plus a `deque` per price level for strict FIFO — see `matching_engine.py`.
-- **Matching Algorithm**: `MatchingEngine.match()` — walks best opposing price first,
-  drains FIFO at that price, advances to next price level only when exhausted.
-- **Trade Execution Flow**: `execution.place_order()` → validate → persist → submit to
-  engine → settle fills → update order status → commit.
-- **Data Consistency Mechanism**: see Q3 below — this is the part most demos skip and
-  this one proves with a test.
-
-### Questions Students Must Answer (with evidence, not just prose)
-
-**Q1 — How will the matching engine prioritize orders?**
-Price priority via a heap (`best_price()` is O(log n), amortized O(1) for repeated
-hits). Time priority via a FIFO `deque` per price level — the earliest order at a
-price level is always matched first, and partial fills stay at the front of the
-queue rather than losing their place. Proven in `test_matching_engine.py` (tests 1–3).
-Execution price is always the resting order's price (price improvement) — test 4.
-
-**Q2 — How will the system handle extremely high request rates?**
-Measured, not asserted: `test_throughput.py` gets ~250,000 orders/sec on a single
-Python process / single CPU core / single symbol, with ~4 microsecond mean latency.
-The documented scaling path is **horizontal partitioning by symbol** — each of
-~500 actively traded symbols gets its own matching engine instance, since AAPL's
-book and TSLA's book never need to interact. 250K ops/sec/symbol × 500 symbols is
-two orders of magnitude past the 1M/sec target. The honest remaining gap to a real
-HFT engine is language choice (Python vs C++/Rust), not the algorithm.
-
-**Q3 — How will consistency be maintained during concurrent trades?**
-Three mechanisms, each proven under load in `test_consistency.py` by firing 40
-concurrent threads at one resting order and checking the database afterward:
-1. **ACID transactions** — `_settle_fill()` does the cash debit/credit, share
-   transfer, and Trade insert in one transaction; any exception rolls back all of it.
-2. **Idempotency keys** — duplicate order submissions with the same key return the
-   original order instead of double-filling (test 4 in the consistency suite).
-3. **Optimistic concurrency control** — every `Order` row carries a `version` column,
-   incremented on every update, so a concurrent write can't silently overwrite another.
-
-The test asserts: total shares traded == shares requested (no shares created/destroyed),
-no order ever fills beyond its requested quantity, and total cash debited exactly
-equals total trade value — across 40 simultaneous threads. Note: SQLite needed WAL
-mode + a busy-timeout to handle real concurrent writers correctly (see `models.py`)
-— in production this maps to Postgres, which handles this natively via MVCC.
-
-### Expected Deliverables
-
-- **Architecture Diagram, Order Flow, Data Model, API Design, Scalability Strategy** —
-  delivered earlier as the visual design doc; this implementation is the *proof* that
-  those designs actually work, not a replacement for them. Bring both to the viva:
-  the diagram for the big picture, this repo + test output for "does it actually work."
-
----
-
-## Known limitations (say these proactively, don't wait to be asked)
-
-- Single process, single machine — no real distributed deployment.
-- Auth is a header (`X-User-Email`), not real JWT — documented as a placeholder for
-  the `POST /auth/login` endpoint in the original API design.
-- SQLite, not Postgres — fine for a demo, WAL mode makes it concurrency-safe for this
-  scale, but production would use Postgres for proper MVCC and horizontal read replicas.
-- Market data is synthetic (randomized seed liquidity), not a real exchange feed —
-  the *mechanism* (REST snapshot + WebSocket push) is real, the *data* is simulated.
-- No risk engine beyond balance/holdings checks — no circuit breakers, no margin,
-  no short-selling rules. Out of scope for the assignment's stated requirements.
+- **Real:** the matching algorithm, settlement transactions, auth (hashed passwords, signed tokens, server-side role
+  checks), the REST/WebSocket contract, and all the tests above.
+- **Simulated:** market data. A built-in market maker quotes five symbols and random-walks the mid price; the
+  *mechanism* (REST snapshot + WebSocket push) is real, the *prices* are synthetic. The market maker re-quotes through
+  the matching engine, so the book can never cross.
+- **Single machine, SQLite (WAL).** Production would use Postgres and one engine process per symbol.
+- No risk engine beyond balance/holdings checks (no margin, circuit breakers or short selling), and the demo passwords
+  are intentionally public.
+- Sign-up has **no e-mail verification, CAPTCHA or rate limiting**, there is no password reset or refresh token, and
+  accounts cannot be deleted from the UI — fine for a demo, required before real use. The `/auth/register` response
+  also reveals whether an e-mail is already registered (needed to show "already exists"; login does not leak this).

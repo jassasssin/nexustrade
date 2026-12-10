@@ -1,0 +1,13 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="NexusTrade - 6 critical scenarios" verbose="1" preserve-order="true">
+  <test name="TC-01 .. TC-06 (Selenium, Page Object Model)" preserve-order="true">
+    <classes>
+      <class name="com.nexustrade.tests.TC01InvalidLoginTest"/>
+      <class name="com.nexustrade.tests.TC02SignInDashboardTest"/>
+      <class name="com.nexustrade.tests.TC03AddEmployeeTest"/>
+      <class name="com.nexustrade.tests.TC04SearchEmployeeTest"/>
+      <class name="com.nexustrade.tests.TC05UpdateEmployeeTest"/>
+      <class name="com.nexustrade.tests.TC06LoginValidationTest"/>
+    </classes>
+  </test>
+</suite>

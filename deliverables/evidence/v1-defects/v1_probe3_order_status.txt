@@ -1,0 +1,8 @@
+# v1 probe 3 - a fully filled resting order stays OPEN (DEF-005)
+# run: 09 Dec 2026 20:04 against the ORIGINAL v1 code, freshly started (probe runs within seconds, before the book crosses)
+AAPL: best bid 185.34 / ask 185.66. Alice rests a limit BUY 5 @ 185.64: status=OPEN
+       Bob market-sells 5: status=FILLED filled=5
+       Alice's order afterwards: status=OPEN filled_qty=5/5
+       Alice's trades: 1  | Alice's portfolio: {'detail': 'Not Found'}
+
+# NOTE: the "Alice's portfolio: Not Found" part is an error in this probe script (wrong URL for v1: the route is /api/v1/users/me/portfolio) and is NOT part of the defect.
